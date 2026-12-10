@@ -167,6 +167,12 @@ for i, block in enumerate(blocks):
     block_ids.add(bid)
     if block.get("model") not in MODELS:
         bad(where, f"model {block.get('model')!r} is not one of {sorted(MODELS)}")
+    if block.get("kind") == "ghost":
+        if block.get("renderType") != "translucent" or not block.get("noOcclusion") or not block.get("noCollision"):
+            bad(where, "a ghost block must be translucent, noOcclusion and noCollision")
+        solid = bid.replace("ghost_", "monument_")
+        if solid not in {b.get("id") for b in blocks}:
+            bad(where, f"ghost block {bid} has no solid counterpart {solid}")
     for face, ref in block.get("textures", {}).items():
         if not ref.startswith(NS + "block/"):
             bad(where, f"texture {face}={ref!r} is not in our namespace (zero vanilla)")
@@ -175,6 +181,30 @@ for i, block in enumerate(blocks):
 for need in list(nodes) + list(machines):
     if NS + need not in block_ids:
         bad("blocks.json", f"node or machine {need} has no block entry")
+
+# monument blueprints: boxes are whole, ordered, inside the footprint, and no two sections claim the same block
+claimed = {}
+for j, section in enumerate(monument.get("sections", [])):
+    where = f"monument.json.sections[{j}].blueprint"
+    blueprint = section.get("blueprint", {})
+    for key in ("ghost", "solid"):
+        if blueprint.get(key) not in block_ids:
+            bad(where, f"{key} block {blueprint.get(key)!r} is not in blocks.json")
+    for k, box in enumerate(blueprint.get("boxes", [])):
+        if len(box) != 6 or not all(isinstance(n, int) for n in box) or box[0] > box[3] or box[1] > box[4] or box[2] > box[5]:
+            bad(f"{where}.boxes[{k}]", f"needs six whole numbers x1 y1 z1 x2 y2 z2 with the first corner not above the second, got {box}")
+            continue
+        if min(box[0], box[2]) < -5 or max(box[3], box[5]) > 5 or box[1] < 0 or box[4] > 12:
+            bad(f"{where}.boxes[{k}]", f"is outside the 11 by 11 footprint and 13 block height: {box}")
+        for x in range(box[0], box[3] + 1):
+            for y in range(box[1], box[4] + 1):
+                for z in range(box[2], box[5] + 1):
+                    other = claimed.setdefault((x, y, z), section.get("id"))
+                    if other != section.get("id"):
+                        bad(f"{where}.boxes[{k}]", f"block {(x, y, z)} is also in section {other}")
+    if not blueprint.get("boxes"):
+        bad(where, "needs at least one box")
+
 
 if problems:
     print("\n".join(problems))

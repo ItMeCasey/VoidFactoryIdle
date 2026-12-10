@@ -18,7 +18,21 @@
           "count": 2500
         }
       ],
-      "unlocksMachine": "washer"
+      "unlocksMachine": "washer",
+      "blueprint": {
+        "ghost": "voidfactoryidle:ghost_foundation",
+        "solid": "voidfactoryidle:monument_foundation",
+        "boxes": [
+          [
+            -5,
+            0,
+            -5,
+            5,
+            0,
+            5
+          ]
+        ]
+      }
     },
     {
       "id": "pillars",
@@ -37,7 +51,45 @@
           "count": 6000
         }
       ],
-      "unlocksMachine": "infuser"
+      "unlocksMachine": "infuser",
+      "blueprint": {
+        "ghost": "voidfactoryidle:ghost_pillar",
+        "solid": "voidfactoryidle:monument_pillar",
+        "boxes": [
+          [
+            -4,
+            1,
+            -4,
+            -4,
+            6,
+            -4
+          ],
+          [
+            4,
+            1,
+            -4,
+            4,
+            6,
+            -4
+          ],
+          [
+            -4,
+            1,
+            4,
+            -4,
+            6,
+            4
+          ],
+          [
+            4,
+            1,
+            4,
+            4,
+            6,
+            4
+          ]
+        ]
+      }
     },
     {
       "id": "conduit_rings",
@@ -56,7 +108,45 @@
           "count": 1500
         }
       ],
-      "unlocksMachine": null
+      "unlocksMachine": null,
+      "blueprint": {
+        "ghost": "voidfactoryidle:ghost_conduit_ring",
+        "solid": "voidfactoryidle:monument_conduit_ring",
+        "boxes": [
+          [
+            -4,
+            7,
+            -4,
+            4,
+            7,
+            -4
+          ],
+          [
+            -4,
+            7,
+            4,
+            4,
+            7,
+            4
+          ],
+          [
+            -4,
+            7,
+            -3,
+            -4,
+            7,
+            3
+          ],
+          [
+            4,
+            7,
+            -3,
+            4,
+            7,
+            3
+          ]
+        ]
+      }
     },
     {
       "id": "core",
@@ -75,7 +165,21 @@
           "count": 20000
         }
       ],
-      "unlocksMachine": null
+      "unlocksMachine": null,
+      "blueprint": {
+        "ghost": "voidfactoryidle:ghost_core",
+        "solid": "voidfactoryidle:monument_core",
+        "boxes": [
+          [
+            -1,
+            2,
+            -1,
+            1,
+            4,
+            1
+          ]
+        ]
+      }
     }
   ]
 }

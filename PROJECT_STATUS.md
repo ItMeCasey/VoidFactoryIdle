@@ -29,7 +29,7 @@ Spend: PixelLab credits for textures (planned, none used yet)
 - [ ] Processing machines: Crusher, Smelter, Washer, Infuser (w:5)
 - [ ] Conveyor belts, splitters and mergers with a lightweight renderer (w:5)
 - [ ] Platform tiles bought in the shop expand the floor (w:3)
-- [ ] Monument ghost blocks, sections, input ports and quotas (w:5)
+- [~] Monument: ghost textures, 4 ghost blocks, a blueprint per section and a place function written and validated, not run; solid swap on completion, input ports and quotas not built (w:5)
 - [ ] Void Collapse prestige and Astral Shard upgrades (w:4)
 
 ## ModJS-first plan phases (see PLAN.md)

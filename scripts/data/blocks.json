@@ -228,6 +228,55 @@
       "textures": {
         "all": "voidfactoryidle:block/void_edge"
       }
+    },
+    {
+      "id": "voidfactoryidle:ghost_foundation",
+      "name": "Ghost Foundation",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/ghost_foundation"
+      },
+      "kind": "ghost",
+      "renderType": "translucent",
+      "noOcclusion": true,
+      "noCollision": true
+    },
+    {
+      "id": "voidfactoryidle:ghost_pillar",
+      "name": "Ghost Pillar",
+      "model": "cube_column",
+      "textures": {
+        "end": "voidfactoryidle:block/ghost_foundation",
+        "side": "voidfactoryidle:block/ghost_pillar_side"
+      },
+      "kind": "ghost",
+      "renderType": "translucent",
+      "noOcclusion": true,
+      "noCollision": true
+    },
+    {
+      "id": "voidfactoryidle:ghost_conduit_ring",
+      "name": "Ghost Conduit Ring",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/ghost_conduit_ring"
+      },
+      "kind": "ghost",
+      "renderType": "translucent",
+      "noOcclusion": true,
+      "noCollision": true
+    },
+    {
+      "id": "voidfactoryidle:ghost_core",
+      "name": "Ghost Core",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/ghost_core"
+      },
+      "kind": "ghost",
+      "renderType": "translucent",
+      "noOcclusion": true,
+      "noCollision": true
     }
   ]
 }
