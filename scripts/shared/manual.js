@@ -1,0 +1,37 @@
+// Manual speed up: an idle game still lets the player push it along by hand. Left-click a node and its next harvest comes closer
+// (and harvests at once when it gets there); left-click a machine that is working and it jumps ahead one second. A short cooldown
+// per block keeps a held button from beating the factory outright. Numbers: data/settings.json "manual".
+// A module (lib/): loaded with require('lib/manual').
+const logistics = require('lib/logistics');
+const nodes = require('data/nodes.json').nodes;
+const machineData = require('data/machines.json').machines;
+const settings = require('data/settings.json').manual;
+
+function cooledDown(be, now) {
+  const last = be.getData('clickAt');
+  if (last !== null && last !== undefined && now - last < settings.cooldownTicks) return false;
+  be.setData('clickAt', now);
+  return true;
+}
+
+// a click on a node: its timer runs ahead by a share of the regrow time; true when it harvested
+exports.clickNode = function (be, now, rnd, kernel) {
+  const id = logistics.nodeIdOf(be.getBlockId());
+  if (!id || !cooledDown(be, now)) return false;
+  const ready = be.getData('readyAt');
+  if (ready !== null && ready !== undefined) be.setData('readyAt', ready - Math.max(1, Math.round(nodes[id].regenTicks * settings.nodeShare)));
+  return logistics.nodeTick(be, now, rnd, kernel) > 0;
+};
+
+// a click on a working machine: its recipe moves ahead, but never past the last tick (the machine's own tick finishes it and pays out)
+exports.clickMachine = function (be, now) {
+  const max = be.getValue('max');
+  if (!max || max <= 0 || !cooledDown(be, now)) return false;
+  const progress = be.getValue('progress');
+  const next = Math.min(max - 1, progress + settings.machineTicks);
+  if (next <= progress) return false;
+  be.setValue('progress', next);
+  return true;
+};
+
+exports.machineIds = function () { return Object.keys(machineData); };

@@ -15,6 +15,7 @@
   const settings = require('data/settings.json');
   const monument = require('data/monument.json');
   const nodes = require('data/nodes.json').nodes;
+  const manual = require('lib/manual');
 
   // VoidFactoryEvents: other scripts listen with VoidFactoryEvents.sold(e => ...) (see lib/events.js); a reload starts with no handlers
   events.reset();
@@ -140,6 +141,19 @@
   BlockEvents.rightClicked(NS + 'void_harvester', event => {
     event.cancel();
     doCollapse(event.world);
+  });
+
+  // ---- manual speed up: left-click a node to bring its harvest closer, left-click a working machine to push its recipe ahead ----
+  function manualClick(event, push) {
+    const be = Utils.blockEntity(event.dimension, event.x, event.y, event.z);
+    if (!be) return;
+    if (push(be)) dirs.world('click', event.x, event.y, event.z, 0.8);
+  }
+  Object.keys(nodes).forEach(id => {
+    BlockEvents.leftClicked(NS + id, event => manualClick(event, be => manual.clickNode(be, global.vfTick || 0, () => Utils.random(), VoidFactory)));
+  });
+  manual.machineIds().forEach(id => {
+    BlockEvents.leftClicked(NS + id, event => manualClick(event, be => manual.clickMachine(be, global.vfTick || 0)));
   });
 
   // ---- falling into the void: back to the platform with a Coin penalty ----

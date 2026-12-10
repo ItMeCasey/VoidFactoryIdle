@@ -35,6 +35,27 @@
       const leftover = crusher.insert(NS + 'rubble', 20);
       check('real blocks: insert puts rubble into the crusher input and not into its output slot', leftover === 0 && crusher.getCount(0) === 20 && crusher.getCount(1) === 0);
       check('real blocks: the crusher input refuses an item it cannot use', crusher.insert(NS + 'stone_dust', 1) === 1);
+      // manual speed up: a click pushes a working machine ahead and brings a node's harvest closer, and a second click right away does nothing
+      Utils.runAfter(10, () => {
+        try {
+          const manual = require('lib/manual');
+          const tick = (global.vfTick || 0) + 1000;
+          const p0 = crusher.getValue('progress');
+          check('manual: the crusher is working before the click (progress ' + p0 + ' of ' + crusher.getValue('max') + ')', crusher.getValue('max') > 0);
+          const pushed = manual.clickMachine(crusher, tick);
+          const p1 = crusher.getValue('progress');
+          check('manual: a click pushes the working crusher ahead (' + p0 + ' to ' + p1 + ')', pushed && p1 > p0 && p1 < crusher.getValue('max'));
+          check('manual: a second click in the same tick does nothing', manual.clickMachine(crusher, tick) === false && crusher.getValue('progress') === p1);
+          world.setBlock(12, Y, 12, NS + 'stone_node');
+          const node = Utils.blockEntity(DIM, 12, Y, 12);
+          node.setData('readyAt', tick + 5000);
+          manual.clickNode(node, tick, () => 0.5, VoidFactory);
+          const moved = tick + 5000 - node.getData('readyAt');
+          check('manual: a click brings the node harvest closer (by ' + moved + ' ticks)', moved > 0);
+        } catch (e) {
+          check('manual speed up threw: ' + e, false);
+        }
+      });
       // idle play: the starter Stone Node touches the starter terminal, so Coins arrive with nobody doing anything (the crusher line needs longer)
       const earned0 = Number(VoidFactory.totalEarned());
       Utils.runAfter(35, () => check('idle: the starter node sold into the terminal on its own (earned ' + earned0 + ' to ' + VoidFactory.totalEarned() + ')',

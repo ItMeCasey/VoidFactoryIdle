@@ -176,10 +176,10 @@
         b.hardness(-1).resistance(3600000)
           .inventory({ slots: terminalSlots(), stackLimit: 64 })
           .stagger(true)
-          .onTick(10, safe('terminal', be => logistics.terminalTick(be, VoidFactory, () => dirs.at(be, 'sell', 0.25))))
+          .onTick(10, safe('terminal', be => logistics.terminalTick(be, VoidFactory, () => dirs.at(be, 'sell', 0.6))))
           .onButton((id, be, player) => {
             const ok = id.indexOf('upgrade:') === 0 ? collapse.buyUpgrade(id.slice(8), VoidFactory) : shop.buy(id, player, VoidFactory, host);
-            dirs.toPlayer(player, ok ? 'buy' : 'deny', 0.8);
+            dirs.at(be, ok ? 'buy' : 'deny', 0.9);
           })
           .screen(terminalScreen);
       } else if (block.kind === 'lab') {
@@ -187,7 +187,7 @@
           .inventory({ slots: [{ x: LAB.slotX, y: LAB.slotY, accepts: research.sourceIds() }], stackLimit: 64 })
           .stagger(true)
           .onTick(10, safe('research_lab', be => research.labTick(be, VoidFactory)))
-          .onButton((id, be, player) => { dirs.toPlayer(player, research.buy(id, VoidFactory) ? 'buy' : 'deny', 0.8); })
+          .onButton((id, be, player) => { dirs.at(be, research.buy(id, VoidFactory) ? 'buy' : 'deny', 0.9); })
           .screen(labScreen);
       } else if (machines.inputCount && block.kind === 'machine') {
         b.hardness(3).resistance(6)

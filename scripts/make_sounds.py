@@ -66,6 +66,8 @@ sounds = {
     "buy": echo(seq([tone(523.25, 0.07, vol=0.4), tone(659.25, 0.07, vol=0.4), tone(783.99, 0.12, vol=0.45)]), 0.09, 0.3, 2),
     "harvest": mix(tone(np.linspace(150, 55, int(SR * 0.2)), 0.2, vol=0.6), noise(0.12, 0.35, 0.15)),
     "complete": echo(seq([tone(f, 0.16, vol=0.4) for f in (523.25, 659.25, 783.99, 1046.5)]), 0.16, 0.45, 4),
+    "machine": mix(tone(np.linspace(140, 60, int(SR * 0.14)), 0.14, vol=0.7), noise(0.09, 0.35, 0.3), tone(1700, 0.04, vol=0.25)),
+    "whir": mix(tone(np.linspace(80, 150, int(SR * 0.7)), 0.7, "saw", 0.22), noise(0.7, 0.18, 0.05)),
     "collapse": mix(tone(np.linspace(700, 38, int(SR * 1.6)), 1.6, vol=0.55), noise(1.4, 0.4, 0.05), tone(np.linspace(350, 30, int(SR * 1.6)), 1.6, "saw", 0.18)),
 }
 

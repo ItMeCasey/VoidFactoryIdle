@@ -137,6 +137,7 @@ exports.nodeTick = function (be, now, rnd, kernel) {
   });
   if (taken === 0 && kernel && kernel.upgradeLevel('wireless_relay') > 0 && skills.sell(kernel, got.id, got.count) !== '0') taken = got.count;
   if (taken === 0) return 0;
+  dirs.at(be, 'harvest', 0.7, 0.85 + 0.05 * (nodes[id].tier || 1));
   exports.nodeHarvested(be, now, skills.regenFactor(kernel));
   skills.harvested(kernel, nodes[id].tier || 1, taken);
   return taken;

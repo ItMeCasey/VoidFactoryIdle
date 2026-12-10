@@ -41,6 +41,20 @@
       }
     ]
   },
+  "machine": {
+    "sounds": [
+      {
+        "name": "voidfactoryidle:machine"
+      }
+    ]
+  },
+  "whir": {
+    "sounds": [
+      {
+        "name": "voidfactoryidle:whir"
+      }
+    ]
+  },
   "collapse": {
     "sounds": [
       {

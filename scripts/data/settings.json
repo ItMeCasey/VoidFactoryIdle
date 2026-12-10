@@ -10,5 +10,10 @@
   "expansion": {
     "baseCost": 100,
     "costGrowthBp": 11000
+  },
+  "manual": {
+    "cooldownTicks": 4,
+    "nodeShare": 0.3,
+    "machineTicks": 20
   }
 }

@@ -109,9 +109,12 @@ exports.tick = function (be, machineId, dt, speed, kernel) {
     recipe.out.forEach((out, j) => be.setItem(outSlot + j, out.id, be.getCount(outSlot + j) + out.count));
     be.setValue('progress', 0);
     skills.crafted(kernel, recipe.ticks);
+    dirs.at(be, 'machine', 0.8);
     exports.ejectAll(be, outSlot, outs, kernel);
     return true;
   }
+  // a working machine whirs now and then
+  if (Math.floor(progress / 80) !== Math.floor((progress - step) / 80)) dirs.at(be, 'whir', 0.45);
   be.setValue('progress', progress);
   return false;
 };
