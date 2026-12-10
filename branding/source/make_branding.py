@@ -76,46 +76,83 @@ def pix_text(text, scale, color=TEXT, shadow=None):
 
 # ---- the icon ---------------------------------------------------------------------------------------------------------------
 def draw_icon():
-    random.seed(7)
-    im = Image.new("RGBA", (32, 32), NIGHT + (255,))
+    """64 x 64 pixel art in the style of the home wallpaper: a dithered violet and blue nebula with sparkle stars, and the starter platform
+    (checkered slab) floating in it with a machine and a void orb."""
+    import numpy as np
+    N = 64
+    rng = np.random.default_rng(11)
+
+    def noise(cells, seed):
+        r = np.random.default_rng(seed).random((cells, cells)).astype("float32")
+        img = Image.fromarray((r * 255).astype("uint8")).resize((N, N), Image.BICUBIC)
+        return np.asarray(img, dtype="float32") / 255
+
+    n = 0.6 * noise(4, 3) + 0.4 * noise(8, 5)
+    n = (n - n.min()) / (n.max() - n.min())
+    yy = np.linspace(0, 1, N)[:, None]
+    field = np.clip(0.55 * n + 0.45 * yy ** 1.3, 0, 1)
+    bayer = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
+    thresh = np.tile(bayer, (N // 4, N // 4))
+    ramp = [(10, 8, 22), (22, 16, 48), (38, 26, 88), (62, 44, 140), (86, 66, 180)]
+    level = np.clip(((field * (len(ramp) - 1)) + thresh - 0.5), 0, len(ramp) - 1).astype(int)
+    blue = noise(5, 9) > 0.62
+    im = Image.new("RGBA", (N, N))
     px = im.load()
-    for y in range(32):
-        for x in range(32):
-            t = y / 31
-            px[x, y] = tuple(int(NIGHT[i] * (1 - t) + NIGHT2[i] * t) for i in range(3)) + (255,)
-    for _ in range(9):
-        px[random.randrange(1, 31), random.randrange(1, 16)] = (120, 128, 170, 255)
+    for y in range(N):
+        for x in range(N):
+            c = ramp[level[y, x]]
+            if blue[y, x] and level[y, x] >= 2:
+                c = (c[0] - 14, c[1] + 6, c[2] + 14)
+            px[x, y] = tuple(max(0, min(255, v)) for v in c) + (255,)
+    # stars: dots plus a few four point sparkles
+    for _ in range(16):
+        x, y = int(rng.integers(1, N - 1)), int(rng.integers(1, 26))
+        px[x, y] = (200, 205, 235, 255)
+    for x, y in ((8, 9), (52, 6), (57, 30), (6, 40)):
+        px[x, y] = (255, 255, 255, 255)
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            px[x + dx, y + dy] = (150, 150, 215, 255)
     d = ImageDraw.Draw(im)
-    # the violet void orb
-    d.ellipse((4, 4, 10, 10), fill=VIOLET + (255,))
-    d.ellipse((6, 6, 8, 8), fill=(30, 20, 60, 255))
-    # the ghost monument on the right: two translucent teal pillars and a lintel
-    ghost = (90, 190, 205, 255)
-    d.rectangle((20, 9, 21, 20), outline=ghost)
-    d.rectangle((26, 9, 27, 20), outline=ghost)
-    d.rectangle((20, 8, 27, 9), fill=ghost)
-    # the platform: a slab with a glowing top edge and a tapered underside
-    d.rectangle((3, 21, 28, 22), fill=TEAL + (255,))
-    d.rectangle((3, 23, 28, 25), fill=(42, 47, 69, 255))
-    d.rectangle((5, 26, 26, 27), fill=(30, 33, 52, 255))
-    d.rectangle((8, 28, 23, 28), fill=(22, 24, 40, 255))
-    for x in range(5, 28, 4):
-        px[x, 24] = (62, 70, 100, 255)
-    # a machine on the platform with an amber window, and a belt to it
-    d.rectangle((7, 14, 14, 20), fill=(84, 92, 120, 255))
-    d.rectangle((7, 14, 14, 15), fill=(120, 130, 160, 255))
-    d.rectangle((9, 17, 12, 19), fill=AMBER + (255,))
-    px[10, 18] = AMBER_LIGHT + (255,)
-    d.rectangle((15, 19, 19, 20), fill=(60, 66, 92, 255))
-    for x in (16, 18):
-        px[x, 19] = AMBER + (255,)
+    cx, cy, hw, hh, th = 32, 38, 23, 11, 6
+    top = [(cx, cy - hh), (cx + hw, cy), (cx, cy + hh), (cx - hw, cy)]
+    left = [(cx - hw, cy), (cx, cy + hh), (cx, cy + hh + th), (cx - hw, cy + th)]
+    right = [(cx + hw, cy), (cx, cy + hh), (cx, cy + hh + th), (cx + hw, cy + th)]
+    # a soft shadow-glow under the slab
+    d.polygon([(cx - 14, cy + hh + th), (cx + 14, cy + hh + th), (cx, cy + hh + th + 7)], fill=(24, 24, 48, 255))
+    d.polygon(left, fill=(44, 50, 78, 255))
+    d.polygon(right, fill=(32, 36, 60, 255))
+    d.polygon(top, fill=(150, 160, 190, 255))
+    # 2 x 2 checker on the top face: iso grid of 2 tiles per side
+    for i in range(2):
+        for j in range(2):
+            def pt(u, v):
+                return (cx + (u - v) * hw / 2, cy - hh + (u + v) * hh / 2)
+            shade = (112, 122, 158, 255) if (i + j) % 2 else (170, 180, 208, 255)
+            d.polygon([pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j + 1)], fill=shade)
+    d.polygon(top, outline=TEAL + (255,))
+    d.line([(cx - hw, cy), (cx - hw, cy + th)], fill=(70, 80, 120, 255))
+    # the machine: an iso block with an amber window
+    mx, my, mw, mh, mt = 32, 31, 7, 3, 8
+    mtop = [(mx, my - mh), (mx + mw, my), (mx, my + mh), (mx - mw, my)]
+    d.polygon([(mx - mw, my), (mx, my + mh), (mx, my + mh + mt), (mx - mw, my + mt)], fill=(78, 86, 118, 255))
+    d.polygon([(mx + mw, my), (mx, my + mh), (mx, my + mh + mt), (mx + mw, my + mt)], fill=(58, 64, 94, 255))
+    d.polygon(mtop, fill=(128, 138, 172, 255))
+    d.polygon([(mx - 5, my + 3), (mx - 2, my + 4), (mx - 2, my + 8), (mx - 5, my + 7)], fill=AMBER + (255,))
+    px[mx - 4, my + 5] = AMBER_LIGHT + (255,)
+    # the void orb floating above, with a glow
+    ox, oy = 44, 14
+    for r, col in ((7, (50, 34, 110, 255)), (5, (90, 60, 190, 255))):
+        d.ellipse((ox - r, oy - r, ox + r, oy + r), fill=col)
+    d.ellipse((ox - 3, oy - 3, ox + 3, oy + 3), fill=VIOLET + (255,))
+    d.ellipse((ox - 1, oy - 1, ox + 1, oy + 1), fill=(20, 14, 44, 255))
+    px[ox - 2, oy - 3] = (210, 190, 255, 255)
     return im
 
 
 def save_icons():
     icon = draw_icon()
     (OUT / "icon").mkdir(parents=True, exist_ok=True)
-    for size in (32, 64, 128, 256, 512, 1024):
+    for size in (64, 128, 256, 512, 1024):
         icon.resize((size, size), Image.NEAREST).save(OUT / "icon" / f"icon_{size}.png")
     return icon
 
