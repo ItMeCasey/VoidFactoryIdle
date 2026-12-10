@@ -41,17 +41,6 @@
       }
     },
     {
-      "id": "auto_harvester",
-      "name": "Auto-Harvester",
-      "cost": 300,
-      "kind": "item",
-      "repeatable": true,
-      "gives": {
-        "id": "voidfactoryidle:auto_harvester",
-        "count": 1
-      }
-    },
-    {
       "id": "crusher",
       "name": "Crusher",
       "cost": 250,

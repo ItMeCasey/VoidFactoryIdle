@@ -227,7 +227,7 @@ for i, entry in enumerate(shop):
 for s in monument.get("sections", []):
     if "monument_" + s.get("id") not in shop_ids:
         bad("shop.json", f"monument section {s.get('id')} cannot be unlocked: no shop entry monument_{s.get('id')}")
-for placed in list(nodes) + list(machines) + ["conveyor_belt", "splitter", "merger", "auto_harvester", "monument_port"]:
+for placed in list(nodes) + list(machines) + ["conveyor_belt", "splitter", "merger", "monument_port"]:
     if not any(x.get("gives", {}).get("id") == NS + placed for x in shop):
         bad("shop.json", f"{placed} is never sold, and nothing else gives it, so a player can never get one")
 

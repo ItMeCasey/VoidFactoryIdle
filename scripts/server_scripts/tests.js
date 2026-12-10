@@ -164,7 +164,7 @@
     for (let i = 0; i < 3; i++) logistics.splitterTick(sp2, fakeKernel());
     check('splitter: it uses the other side when one is missing', only.getCount(0) === 1 && sp2.getCount(0) === 2);
 
-    // ---- nodes and the harvester ----
+    // ---- nodes ----
     const node = fakeBe({ slots: [{}], blockId: NS + 'stone_node' });
     check('nodes: a fresh node is ready', logistics.nodeReady(node, 0));
     logistics.nodeHarvested(node, 100, 1);
@@ -173,16 +173,28 @@
     check('nodes: the yield roll only gives items of the table', logistics.roll('copper_node', () => 0.5).id === NS + 'copper_chunk');
     check('nodes: nodeIdOf knows nodes and nothing else', logistics.nodeIdOf(NS + 'iron_node') === 'iron_node' && logistics.nodeIdOf(NS + 'crusher') === null);
 
-    const harv = fakeBe({ slots: [{ output: true }], facing: 'south' });
-    const stoneNode = fakeBe({ slots: [{}], blockId: NS + 'stone_node' });
+    // a node harvests itself into the block next to it
+    const selfNode = fakeBe({ slots: [{}], blockId: NS + 'stone_node' });
     const outBelt = fakeBe({ slots: [{}], stack: 8 });
-    linkTo(harv, 'west', stoneNode); linkTo(harv, 'north', outBelt);   // back of a south-facing block is north
-    logistics.harvesterTick(harv, 0, () => 0.1, fakeKernel());
-    check('harvester: it takes from the node next to it and passes it out of the back', outBelt.getItemId(0) === NS + 'rubble' && outBelt.getCount(0) === 1);
-    logistics.harvesterTick(harv, 1, () => 0.1, fakeKernel());
-    check('harvester: a node that has not regrown gives nothing', outBelt.getCount(0) === 1);
-    logistics.harvesterTick(harv, 1 + nodesData.stone_node.regenTicks, () => 0.1, fakeKernel());
-    check('harvester: it takes again when the node has regrown', outBelt.getCount(0) === 2);
+    linkTo(selfNode, 'west', outBelt);
+    const firstTick = logistics.nodeTick(selfNode, 0, () => 0.1, fakeKernel());
+    check('node tick: a ready node passes its item to the belt next to it (tick gave ' + firstTick + ', belt ' + outBelt.getItemId(0) + 'x' + outBelt.getCount(0) + ')', firstTick === 1
+      && outBelt.getItemId(0) === NS + 'rubble' && outBelt.getCount(0) === 1);
+    check('node tick: a node that has not regrown gives nothing', logistics.nodeTick(selfNode, 1, () => 0.1, fakeKernel()) === 0 && outBelt.getCount(0) === 1);
+    logistics.nodeTick(selfNode, nodesData.stone_node.regenTicks, () => 0.1, fakeKernel());
+    check('node tick: it harvests again when it has regrown', outBelt.getCount(0) === 2);
+    const lonely = fakeBe({ slots: [{}], blockId: NS + 'iron_node' });
+    check('node tick: with nothing next to it the node waits, still ready', logistics.nodeTick(lonely, 0, () => 0.1, fakeKernel()) === 0 && logistics.nodeReady(lonely, 0));
+    const relayKernel = fakeKernel(); relayKernel.up.wireless_relay = 1;
+    check('node tick: with the Wireless Relay it sells on the spot and starts regrowing', logistics.nodeTick(lonely, 0, () => 0.1, relayKernel) === 1
+      && relayKernel.sold.length === 1 && !logistics.nodeReady(lonely, 1));
+    const fullBelt = fakeBe({ slots: [{}], stack: 8 }); fullBelt.setItem(0, NS + 'sand_pile', 8);
+    const waiting = fakeBe({ slots: [{}], blockId: NS + 'stone_node' }); linkTo(waiting, 'east', fullBelt);
+    check('node tick: a full belt makes the node wait', logistics.nodeTick(waiting, 0, () => 0.1, fakeKernel()) === 0 && logistics.nodeReady(waiting, 0));
+    const feedTerm = fakeBe({ slots: [{}, {}, {}] });
+    const termNode = fakeBe({ slots: [{}], blockId: NS + 'stone_node' }); linkTo(termNode, 'north', feedTerm);
+    logistics.nodeTick(termNode, 0, () => 0.1, fakeKernel());
+    check('node tick: a node next to the terminal fills its slots, which it then sells', feedTerm.getCount(0) === 1 && feedTerm.getItemId(0) === NS + 'rubble');
 
     // ---- the terminal ----
     const term = fakeBe({ slots: [{}, {}, {}] });

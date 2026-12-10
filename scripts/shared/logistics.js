@@ -68,35 +68,26 @@ exports.nodeHarvested = function (nodeEntity, now, speedFactor) {
   nodeEntity.setData('readyAt', now + Math.max(1, Math.round(nodes[id].regenTicks * (speedFactor || 1))));
 };
 
-// an Auto-Harvester takes from every ready node next to it into its output slot (slot 0, an output slot), then pushes it out the back
-exports.harvesterTick = function (be, now, rnd, kernel) {
+// A node harvests itself when it is ready: what it makes goes into the first block next to it that takes it (a belt, a machine, the
+// terminal, a monument port). With nothing next to it that takes the item, the Wireless Relay upgrade sells it on the spot; without that the
+// node waits, ready, until something does. Returns how many items it made (0 when it did nothing).
+exports.nodeTick = function (be, now, rnd, kernel) {
+  const id = exports.nodeIdOf(be.getBlockId());
+  if (!id || !exports.nodeReady(be, now)) return 0;
+  const got = exports.roll(id, rnd);
+  let taken = 0;
+  // forEach, not a for loop with continue: Rhino 1.7.15 stops such a loop after its first pass
   dirs.HORIZONTAL.forEach(d => {
-    const n = dirs.neighbor(be, d);
-    if (!n) return;
-    const id = exports.nodeIdOf(n.getBlockId());
-    if (!id || !exports.nodeReady(n, now)) return;
-    const have = be.getCount(0);
-    const got = exports.roll(id, rnd);
-    if (have > 0 && be.getItemId(0) !== got.id) return;
-    if (have + got.count > 64) return;
-    be.setItem(0, got.id, have + got.count);
-    exports.nodeHarvested(n, now, 1);
+    if (taken > 0) return;
+    const next = dirs.neighbor(be, d);
+    if (!next) return;
+    const left = next.insert(got.id, got.count);
+    if (left < got.count) taken = got.count - left;
   });
-  const count = be.getCount(0);
-  if (count <= 0) return 0;
-  const id = be.getItemId(0);
-  const next = dirs.neighbor(be, dirs.opposite(dirs.facing(be)));
-  if (next) {
-    const left = next.insert(id, count);
-    if (left < count) be.shrink(0, count - left);
-    return count - left;
-  }
-  if (kernel && kernel.upgradeLevel('wireless_relay') > 0) {
-    events.sellItem(kernel, id, count);
-    be.shrink(0, count);
-    return count;
-  }
-  return 0;
+  if (taken === 0 && kernel && kernel.upgradeLevel('wireless_relay') > 0 && events.sellItem(kernel, got.id, got.count) !== '0') taken = got.count;
+  if (taken === 0) return 0;
+  exports.nodeHarvested(be, now, 1);
+  return taken;
 };
 
 // the terminal sells everything in its slots at once

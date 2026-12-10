@@ -35,6 +35,10 @@
       const leftover = crusher.insert(NS + 'rubble', 20);
       check('real blocks: insert puts rubble into the crusher input and not into its output slot', leftover === 0 && crusher.getCount(0) === 20 && crusher.getCount(1) === 0);
       check('real blocks: the crusher input refuses an item it cannot use', crusher.insert(NS + 'stone_dust', 1) === 1);
+      // idle play: the starter Stone Node touches the starter terminal, so Coins arrive with nobody doing anything (the crusher line needs longer)
+      const earned0 = Number(VoidFactory.totalEarned());
+      Utils.runAfter(35, () => check('idle: the starter node sold into the terminal on its own (earned ' + earned0 + ' to ' + VoidFactory.totalEarned() + ')',
+        Number(VoidFactory.totalEarned()) > earned0));
       const before = Number(VoidFactory.coins());
       Utils.runAfter(560, () => {
         try {
@@ -101,14 +105,14 @@
     const world = event.world;
     Utils.runAfter(40, () => {
       try {
-        check('data: 18 items and 27 blocks loaded', items.length === 18 && blocks.length === 27);
+        check('data: 18 items and 26 blocks loaded', items.length === 18 && blocks.length === 26);
         check('world: platform floor is ours', world.getBlockId(0, 63, 0) === 'voidfactoryidle:platform_tile'
           && world.getBlockId(2, 63, 2) === 'voidfactoryidle:platform_tile' && world.getBlockId(-2, 63, -2) === 'voidfactoryidle:platform_tile');
         const beside = world.getBlockId(3, 63, 0);
         const below = world.getBlockId(0, 62, 0);
         check('world: nothing around the platform (got ' + beside + ' and ' + below + ')', beside === 'minecraft:air' && below === 'minecraft:air');
         check('world: terminal and stone node stand on the platform', world.getBlockId(0, 64, -2) === 'voidfactoryidle:trade_terminal'
-          && world.getBlockId(0, 64, 2) === 'voidfactoryidle:stone_node');
+          && world.getBlockId(0, 64, -1) === 'voidfactoryidle:stone_node');
         check('world: ghost foundation, pillar, ring and core are placed', world.getBlockId(12, 63, 0) === 'voidfactoryidle:ghost_foundation'
           && world.getBlockId(16, 64, -4) === 'voidfactoryidle:ghost_pillar' && world.getBlockId(12, 70, -4) === 'voidfactoryidle:ghost_conduit_ring'
           && world.getBlockId(12, 65, 0) === 'voidfactoryidle:ghost_core');

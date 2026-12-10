@@ -1,4 +1,4 @@
-// The running game: hand harvesting, platform expansion, the monument turning solid, Void Collapse, the fall penalty, and the numbers
+// The running game: platform expansion, the monument turning solid, Void Collapse, the fall penalty, and the numbers
 // sent to the HUD. Block behavior (machines, belts, ports, the terminal) lives in the startup scripts; the logic of both is in lib/.
 (function () {
   const dirs = require('lib/dirs');
@@ -27,19 +27,6 @@
   function give(player, itemId, count) {
     Utils.runCommand('give ' + player.getName().getString() + ' ' + itemId + ' ' + count);
   }
-
-  // ---- hand harvesting: left-click a node ----
-  Object.keys(nodes).forEach(id => {
-    BlockEvents.leftClicked(NS + id, event => {
-      event.cancel();
-      const be = event.blockEntity;
-      if (!be || !logistics.nodeReady(be, global.vfTick)) return;
-      const got = logistics.roll(id, Utils.random);
-      give(event.player, got.id, got.count);
-      logistics.nodeHarvested(be, global.vfTick, 1);
-      dirs.toPlayer(event.player, 'harvest', 0.7, 0.9 + Utils.random() * 0.3);
-    });
-  });
 
   // ---- keeping the world in step with the run (every second) ----
   function syncWorld(world) {

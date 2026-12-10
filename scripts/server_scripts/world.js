@@ -34,13 +34,13 @@
     Utils.runCommand('setworldspawn 0 ' + (FLOOR_Y + 1) + ' 0');
   });
 
-  // the starter platform: a 5 by 5 floor with a Trade Terminal and a Stone Node, and the ghost monument beside it
+  // the starter platform: a 5 by 5 floor with a Trade Terminal and a Stone Node touching it, and the ghost monument beside it
   function buildStarter(world) {
     const half = Math.floor(settings.platform.startSize / 2);
     if (world.getBlockId(0, FLOOR_Y, 0) !== PLATFORM) {
       world.fill(-half, FLOOR_Y, -half, half, FLOOR_Y, half, PLATFORM);
       world.setBlock(0, FLOOR_Y + 1, -half, 'voidfactoryidle:trade_terminal[facing=south]');
-      world.setBlock(0, FLOOR_Y + 1, half, 'voidfactoryidle:stone_node');
+      world.setBlock(0, FLOOR_Y + 1, -half + 1, 'voidfactoryidle:stone_node');   // touching the terminal: it sells what the node makes from the first second
       console.log('Void Factory: built the starter platform');
     }
     const origin = monument.originFor({ x: 0, y: FLOOR_Y, z: 0 });

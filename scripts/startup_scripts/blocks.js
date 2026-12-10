@@ -1,5 +1,5 @@
 // Registers every block of the game in our namespace with the textures in assets/voidfactoryidle/textures/block, and gives the working
-// blocks their behavior: nodes hold a harvest timer, machines process, belts and splitters carry, the Auto-Harvester pulls from nodes,
+// blocks their behavior: nodes hold a harvest timer, machines process, belts and splitters carry, nodes harvest themselves,
 // ports feed the monument, and the Trade Terminal sells and runs the shop. The logic is in lib/ (shared modules) so it can be tested.
 // Data: data/blocks.json. Startup scripts share one scope, so everything here is inside a function.
 (function () {
@@ -62,14 +62,13 @@
      ['belt', 'Belt (8)', 'conveyor_belt', 'Eight conveyor belts. They carry items one block in the direction they face.'],
      ['splitter', 'Splitter', 'splitter', 'Sends the items it gets out to its left and right in turn.'],
      ['merger', 'Merger', 'merger', 'Joins two belts into one.'],
-     ['auto_harvester', 'Harvester', 'auto_harvester', 'Takes from every ready node next to it and passes the items out of its back.'],
      ['monument_port', 'Port', 'monument_port', 'Takes the items a bought, unfinished monument section still needs.']],
-    [['stone_node', 'Stone', 'stone_node', 'Stone Node. Regrows after a break and gives Rubble.'],
-     ['sand_node', 'Sand', 'sand_node', 'Sand Node. Regrows after a break and gives Sand Piles.'],
-     ['iron_node', 'Iron', 'iron_node', 'Iron Node. Regrows after a break and gives Iron Chunks.'],
-     ['copper_node', 'Copper', 'copper_node', 'Copper Node. Regrows after a break and gives Copper Chunks.'],
-     ['crystal_node', 'Crystal', 'crystal_node', 'Crystal Node. Regrows slowly and gives Crystal Shards.'],
-     ['ember_node', 'Ember', 'ember_node', 'Ember Node. Regrows very slowly and gives Ember Dust.']],
+    [['stone_node', 'Stone', 'stone_node', 'Stone Node. Harvests itself and passes Rubble to the block next to it.'],
+     ['sand_node', 'Sand', 'sand_node', 'Sand Node. Harvests itself and passes Sand Piles to the block next to it.'],
+     ['iron_node', 'Iron', 'iron_node', 'Iron Node. Harvests itself and passes Iron Chunks to the block next to it.'],
+     ['copper_node', 'Copper', 'copper_node', 'Copper Node. Harvests itself and passes Copper Chunks to the block next to it.'],
+     ['crystal_node', 'Crystal', 'crystal_node', 'Crystal Node. Harvests itself, slowly, and passes Crystal Shards to the block next to it.'],
+     ['ember_node', 'Ember', 'ember_node', 'Ember Node. Harvests itself, very slowly, and passes Ember Dust to the block next to it.']],
     [['crusher', 'Crusher', 'crusher', 'Crushes rubble and chunks into dust.'],
      ['washer', 'Washer', 'washer', 'Washes dust into clean dust.'],
      ['smelter', 'Smelter', 'smelter', 'Smelts dust into plates and refined stone.'],
@@ -122,8 +121,9 @@
         // the unbuilt monument: see-through, walk-through, placed and removed by the monument script, never an item
         b.hardness(-1).resistance(3600000).dropsNothing().noItem();
       } else if (block.kind === 'node') {
-        // indestructible: nodes are harvested by clicking, and keep their next harvest time in their own data
-        b.hardness(-1).resistance(3600000).dropsNothing().entity();
+        // indestructible; a node harvests itself into the block next to it and keeps its next harvest time in its own data
+        b.hardness(-1).resistance(3600000).dropsNothing().entity().stagger(true)
+          .onTick(10, safe('node', be => logistics.nodeTick(be, now(), rnd, VoidFactory)));
       } else if (block.kind === 'platform' || block.kind === 'monument' || block.kind === 'collapse') {
         b.hardness(-1).resistance(3600000);
         if (block.kind === 'collapse') b.noItem();
@@ -149,9 +149,6 @@
       } else if (path === 'splitter') {
         b.hardness(1).resistance(3).inventory({ slots: [{ x: 80, y: 35 }], stackLimit: 8 }).stagger(true)
           .onTick(8, safe('splitter', be => logistics.splitterTick(be, VoidFactory)));
-      } else if (path === 'auto_harvester') {
-        b.hardness(3).resistance(6).inventory({ slots: [{ x: 80, y: 35, output: true }], stackLimit: 64 }).stagger(true)
-          .onTick(10, safe('auto_harvester', be => logistics.harvesterTick(be, now(), rnd, VoidFactory)));
       } else if (path === 'monument_port') {
         b.hardness(3).resistance(6).inventory({ slots: 9, stackLimit: 64 }).stagger(true)
           .onTick(10, safe('monument_port', be => logistics.portTick(be, VoidFactory)));

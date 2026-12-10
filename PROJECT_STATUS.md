@@ -43,7 +43,7 @@ Spend: PixelLab credits for the first rejected texture drafts (30 generations); 
 - [x] Item and block art reviewed in game (seen in the hotbar, inventory and world frames) (w:1)
 
 ## Depth (docs/depth.md): idle play, chains, skills, research
-- [ ] Idle nodes: nodes harvest themselves into the block next to them, Auto Harvester removed, starter node touches the terminal (w:3)
+- [x] Idle nodes: nodes harvest themselves into the block next to them, Auto Harvester removed, starter node touches the terminal (w:3)
 - [ ] Kernel: Research Points and skill XP, saved, kept through a collapse, script API, unit tests (w:3)
 - [ ] Skills engine: four skills with levels 1 to 50, XP sources and level effects, HUD pills (w:4)
 - [ ] Production chains data: 4 new nodes, about 22 new items, 5 new machines with recipes, sell values, rebalanced monument quotas (w:5)

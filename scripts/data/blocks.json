@@ -124,18 +124,6 @@
       }
     },
     {
-      "id": "voidfactoryidle:auto_harvester",
-      "name": "Auto-Harvester",
-      "kind": "logistics",
-      "model": "orientable",
-      "textures": {
-        "front": "voidfactoryidle:block/auto_harvester_front",
-        "side": "voidfactoryidle:block/machine_casing",
-        "top": "voidfactoryidle:block/machine_top",
-        "bottom": "voidfactoryidle:block/machine_casing"
-      }
-    },
-    {
       "id": "voidfactoryidle:conveyor_belt",
       "name": "Conveyor Belt",
       "kind": "logistics",
