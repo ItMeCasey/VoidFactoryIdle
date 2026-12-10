@@ -1,0 +1,12 @@
+{
+  "itemGroup.voidfactoryidle.main": "Void Factory: Idle",
+  "block.voidfactoryidle.trade_terminal": "Trade Terminal",
+  "gui.voidfactoryidle.coins": "Coins: %s",
+  "gui.voidfactoryidle.astral_shards": "Astral Shards: %s",
+  "gui.voidfactoryidle.sell_all": "Sell all",
+  "shop.voidfactoryidle.platform_tile": "Platform Tile",
+  "shop.voidfactoryidle.monument_foundation": "Monument: Foundation",
+  "shop.voidfactoryidle.monument_pillars": "Monument: Pillars",
+  "shop.voidfactoryidle.monument_conduit_rings": "Monument: Conduit Rings",
+  "shop.voidfactoryidle.monument_core": "Monument: Core"
+}

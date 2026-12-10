@@ -1,0 +1,12 @@
+{
+  "values": {
+    "minecraft:cobblestone": { "coins": 1 },
+    "minecraft:stone": { "coins": 2 },
+    "minecraft:raw_iron": { "coins": 4 },
+    "minecraft:iron_ingot": { "coins": 12 },
+    "minecraft:raw_copper": { "coins": 3 },
+    "minecraft:copper_ingot": { "coins": 8 },
+    "minecraft:amethyst_shard": { "coins": 20 },
+    "minecraft:quartz": { "coins": 10 }
+  }
+}

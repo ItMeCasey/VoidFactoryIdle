@@ -1,0 +1,40 @@
+# Project Status
+<!-- status-format: 1 -->
+Updated: 2026-12-09
+Summary: Void Factory: Idle is scaffolded for NeoForge 26.2 with the saved run state, sell-value data map and a working Trade Terminal; the void dimension, nodes, machines, belts and monument are not started.
+Spend: none
+
+## Foundation
+- [x] Gradle module neoforge-26.2 with shared common/ and version-26.2/ source folders, builds clean (w:2)
+- [x] Unit tests for the economy, shop rules and ModJS fallback, 8 passing (w:2)
+- [ ] CI build.yml and release.yml (w:2)
+- [ ] GitHub repository created (needs Casey's public or private answer) (w:1)
+- [ ] Headless dev-server self test printing SELFTEST DONE failures=0 (w:3)
+
+## Economy (first task)
+- [x] EconomyState and SavedData for Coins, Astral Shards, shop purchases, Monument progress (w:3)
+- [x] Item sell values as a NeoForge data map (voidfactoryidle:sell_values) (w:2)
+- [x] Trade Terminal block, block entity and selling item handler (Capabilities.Item.BLOCK) (w:3)
+- [x] Trade Terminal menu and screen: shop list, sell slots, Sell all (w:3)
+- [ ] Trade Terminal seen on a real client (not run yet) (w:2)
+- [ ] Sell values synced to clients and a Void Factory sell-value rebalance pass (w:2)
+
+## World and progression
+- [ ] Zero crafting: cancel crafting menus and remove the 2x2 grid (w:3)
+- [ ] Custom void dimension, 5x5 starter platform with terminal and Stone Node (w:4)
+- [ ] Resource nodes that regenerate, manual harvest and Auto-Harvester (w:4)
+- [ ] Processing machines: Crusher, Smelter, Washer, Infuser (w:5)
+- [ ] Conveyor belts, splitters and mergers with a lightweight renderer (w:5)
+- [ ] Platform tiles bought in the shop expand the floor (w:3)
+- [ ] Monument ghost blocks, sections, input ports and quotas (w:5)
+- [ ] Void Collapse prestige and Astral Shard upgrades (w:4)
+
+## Compatibility and scripting
+- [~] ModJS VoidFactory global (read-only: coins, shards, purchases, sell values) (w:3)
+- [ ] ModJS events and content hooks for every system as it is added (w:3)
+- [ ] KubeJS bridge and datapack JSON for recipes and drops (w:2)
+- [ ] BEI, JEI, REI and EMI recipe categories and info pages (w:4)
+
+## Release
+- [ ] Branding, CurseForge description, wiki (Compatibility and Scripting pages) (w:3)
+- [ ] Command Center entry (w:1)
