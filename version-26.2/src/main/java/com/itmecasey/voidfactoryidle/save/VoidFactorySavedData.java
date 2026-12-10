@@ -25,7 +25,8 @@ public final class VoidFactorySavedData extends SavedData {
             Codec.LONG.optionalFieldOf("sell_multiplier_bp", EconomyState.BASE_MULTIPLIER_BP).forGetter(d -> d.state.sellMultiplierBp()),
             COUNTS.optionalFieldOf("purchases", Map.of()).forGetter(d -> d.state.purchases()),
             COUNTS.optionalFieldOf("monument_progress", Map.of()).forGetter(d -> d.state.monumentProgress()),
-            COUNTS.optionalFieldOf("upgrades", Map.of()).forGetter(d -> d.state.upgrades()))
+            COUNTS.optionalFieldOf("upgrades", Map.of()).forGetter(d -> d.state.upgrades()),
+            COUNTS.optionalFieldOf("counters", Map.of()).forGetter(d -> d.state.counters()))
             .apply(i, VoidFactorySavedData::new));
 
     public static final SavedDataType<VoidFactorySavedData> TYPE = new SavedDataType<>(
@@ -35,12 +36,12 @@ public final class VoidFactorySavedData extends SavedData {
     private final EconomyState state;
 
     public VoidFactorySavedData() {
-        this(0L, 0L, 0L, EconomyState.BASE_MULTIPLIER_BP, Map.of(), Map.of(), Map.of());
+        this(0L, 0L, 0L, EconomyState.BASE_MULTIPLIER_BP, Map.of(), Map.of(), Map.of(), Map.of());
     }
 
     public VoidFactorySavedData(long coins, long totalEarned, long astralShards, long sellMultiplierBp, Map<String, Long> purchases,
-            Map<String, Long> monumentProgress, Map<String, Long> upgrades) {
-        this.state = new EconomyState(coins, totalEarned, astralShards, sellMultiplierBp, purchases, monumentProgress, upgrades);
+            Map<String, Long> monumentProgress, Map<String, Long> upgrades, Map<String, Long> counters) {
+        this.state = new EconomyState(coins, totalEarned, astralShards, sellMultiplierBp, purchases, monumentProgress, upgrades, counters);
         this.state.setOnChange(this::setDirty);
     }
 

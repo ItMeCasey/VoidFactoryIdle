@@ -73,6 +73,12 @@ public final class VoidFactoryApi {
         return s == null ? 0L : s.upgradeLevel(id);
     }
 
+    /** A permanent counter (Research Points {@code rp}, skill experience {@code xp_<skill>}) as a decimal string; a collapse keeps it. */
+    public String counter(String id) {
+        EconomyState s = state();
+        return Long.toString(s == null ? 0L : s.counter(id));
+    }
+
     /** The sell multiplier in basis points: 10000 is 1.0. */
     public long sellMultiplierBp() {
         EconomyState s = state();
@@ -184,6 +190,22 @@ public final class VoidFactoryApi {
         }
         s.addMonumentProgress(sectionId, value);
         return true;
+    }
+
+    public boolean addCounter(String id, String amount) {
+        EconomyState s = state();
+        long value = lenient(amount);
+        if (s == null || value < 0 || id == null || id.isEmpty()) {
+            return false;
+        }
+        s.addCounter(id, value);
+        return true;
+    }
+
+    public boolean trySpendCounter(String id, String amount) {
+        EconomyState s = state();
+        long value = lenient(amount);
+        return s != null && value >= 0 && id != null && !id.isEmpty() && s.trySpendCounter(id, value);
     }
 
     /** Sets a permanent upgrade's level; a collapse keeps it. */

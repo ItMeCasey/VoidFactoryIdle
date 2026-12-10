@@ -274,4 +274,55 @@ class EconomyStateTest {
         assertEquals("0", api.coins());
         VoidFactoryApi.connect(() -> null, id -> 0L);
     }
+
+    @Test
+    void countersAddSpendAndSurviveACollapse() {
+        EconomyState s = new EconomyState();
+        s.addCounter("rp", 40);
+        s.addCounter("xp_harvesting", 7);
+        s.addCounter("rp", 0);
+        s.addCounter("rp", -3);
+        assertEquals(40, s.counter("rp"));
+        assertFalse(s.trySpendCounter("rp", 41));
+        assertTrue(s.trySpendCounter("rp", 15));
+        assertEquals(25, s.counter("rp"));
+        assertTrue(s.trySpendCounter("rp", 25));
+        assertTrue(s.counters().containsKey("xp_harvesting") && !s.counters().containsKey("rp"));
+        s.addCounter("rp", 9);
+        s.addCoins(500);
+        s.collapse(3);
+        assertEquals(9, s.counter("rp"));
+        assertEquals(7, s.counter("xp_harvesting"));
+        assertEquals(0, s.coins());
+    }
+
+    @Test
+    void countersSaturateAndNotify() {
+        EconomyState s = new EconomyState();
+        AtomicInteger changes = new AtomicInteger();
+        s.setOnChange(changes::incrementAndGet);
+        s.addCounter("xp_trading", Long.MAX_VALUE - 1);
+        s.addCounter("xp_trading", 10);
+        assertEquals(Long.MAX_VALUE, s.counter("xp_trading"));
+        s.trySpendCounter("xp_trading", 1);
+        assertEquals(3, changes.get());
+        assertFalse(s.trySpendCounter("never", 1));
+        assertTrue(s.trySpendCounter("never", 0));
+    }
+
+    @Test
+    void apiCountersAreStrings() {
+        EconomyState state = new EconomyState();
+        VoidFactoryApi.connect(() -> state, id -> 0L);
+        VoidFactoryApi api = new VoidFactoryApi();
+        assertTrue(api.addCounter("rp", "9007199254740993"));
+        assertEquals("9007199254740993", api.counter("rp"));
+        assertFalse(api.addCounter("rp", "-1"));
+        assertFalse(api.trySpendCounter("rp", "9007199254740994"));
+        assertTrue(api.trySpendCounter("rp", "1"));
+        assertEquals("9007199254740992", api.counter("rp"));
+        VoidFactoryApi.connect(() -> null, id -> 0L);
+        assertEquals("0", api.counter("rp"));
+        assertFalse(api.addCounter("rp", "1"));
+    }
 }

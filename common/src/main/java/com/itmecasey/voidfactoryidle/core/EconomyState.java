@@ -24,12 +24,18 @@ public final class EconomyState {
     private final Map<String, Long> purchases = new LinkedHashMap<>();
     private final Map<String, Long> monumentProgress = new LinkedHashMap<>();
     private final Map<String, Long> upgrades = new LinkedHashMap<>();
+    private final Map<String, Long> counters = new LinkedHashMap<>();
     private Runnable onChange = () -> { };
 
     public EconomyState() {}
 
     public EconomyState(long coins, long totalEarned, long astralShards, long sellMultiplierBp, Map<String, Long> purchases,
             Map<String, Long> monumentProgress, Map<String, Long> upgrades) {
+        this(coins, totalEarned, astralShards, sellMultiplierBp, purchases, monumentProgress, upgrades, Map.of());
+    }
+
+    public EconomyState(long coins, long totalEarned, long astralShards, long sellMultiplierBp, Map<String, Long> purchases,
+            Map<String, Long> monumentProgress, Map<String, Long> upgrades, Map<String, Long> counters) {
         this.coins = Math.max(0, coins);
         this.totalEarned = Math.max(0, totalEarned);
         this.astralShards = Math.max(0, astralShards);
@@ -37,6 +43,7 @@ public final class EconomyState {
         this.purchases.putAll(purchases);
         this.monumentProgress.putAll(monumentProgress);
         this.upgrades.putAll(upgrades);
+        this.counters.putAll(counters);
     }
 
     public void setOnChange(Runnable onChange) {
@@ -120,6 +127,43 @@ public final class EconomyState {
 
     public boolean isUnlocked(String id) {
         return purchases(id) > 0;
+    }
+
+    /**
+     * Named permanent counters, such as Research Points ({@code rp}) and skill experience ({@code xp_harvesting}). A Void Collapse keeps
+     * all of them. Like every amount they cross the script API as decimal strings.
+     */
+    public Map<String, Long> counters() {
+        return Collections.unmodifiableMap(counters);
+    }
+
+    public long counter(String id) {
+        return counters.getOrDefault(id, 0L);
+    }
+
+    public void addCounter(String id, long amount) {
+        if (amount <= 0) {
+            return;
+        }
+        counters.put(id, add(counter(id), amount));
+        onChange.run();
+    }
+
+    /** Takes {@code amount} from a counter if it holds that much. */
+    public boolean trySpendCounter(String id, long amount) {
+        if (amount < 0 || counter(id) < amount) {
+            return false;
+        }
+        if (amount > 0) {
+            long left = counter(id) - amount;
+            if (left == 0) {
+                counters.remove(id);
+            } else {
+                counters.put(id, left);
+            }
+            onChange.run();
+        }
+        return true;
     }
 
     public long upgradeLevel(String id) {
