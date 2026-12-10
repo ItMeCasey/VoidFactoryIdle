@@ -33,7 +33,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p devlibs run/modjs
-          gh release download v2026.12.4 --repo ItMeCasey/ModJS -p 'modjs-neoforge-mc26.2-*.jar' -D devlibs
+          gh release download v2026.12.6 --repo ItMeCasey/ModJS -p 'modjs-neoforge-mc26.2-*.jar' -D devlibs
           python ../scripts/sync_data.py
           echo 'eula=true' > run/eula.txt
           echo 'server-port=8850' > run/server.properties
