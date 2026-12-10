@@ -1,7 +1,7 @@
 name: build
 
-# Runs on every push and pull request. The headless game self test (scripts/dev_server_check.sh) needs a ModJS jar with the script-pack
-# hooks, which is not published yet, so CI covers the data validator and the Java build with its unit tests.
+# Runs on every push and pull request: the data validator, the Java build with its unit tests, and the headless game self test (the same
+# run as scripts/dev_server_check.sh, on the released ModJS jar). The self test accepts the Minecraft EULA for that throwaway dev server.
 on:
   push:
     branches: [main]
@@ -27,6 +27,23 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew build --no-daemon
+      - name: Game self test (headless dev server)
+        working-directory: neoforge-26.2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p devlibs run/modjs
+          gh release download v2026.12.4 --repo ItMeCasey/ModJS -p 'modjs-neoforge-mc26.2-*.jar' -D devlibs
+          python ../scripts/sync_data.py
+          echo 'eula=true' > run/eula.txt
+          echo 'server-port=8850' > run/server.properties
+          echo 'online-mode=false' >> run/server.properties
+          echo 'level-type=voidfactoryidle\:void_factory' >> run/server.properties
+          echo '{"selftest": true}' > run/modjs/dev.json
+          timeout 900 ./gradlew runServer --no-daemon > run/server.log 2>&1 || true
+          grep -aE 'SELFTEST (FAIL|DONE)' run/server.log || true
+          grep -aq 'SELFTEST DONE failures=0' run/server.log
+          ! grep -aq 'SELFTEST FAIL' run/server.log
       - uses: actions/upload-artifact@v5
         with:
           name: voidfactoryidle-neoforge-26.2

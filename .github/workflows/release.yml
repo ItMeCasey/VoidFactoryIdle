@@ -1,0 +1,97 @@
+name: release
+
+# Push a tag such as v2026.12.1 to build the jar when the tag matches mod_version in neoforge-26.2/gradle.properties, publish it as a GitHub
+# prerelease and upload it to CurseForge. The CurseForge step needs the repository secret CURSEFORGE_TOKEN and the repository variable
+# CURSEFORGE_PROJECT_ID (the project number); while the variable is unset the step is skipped and the release stays on GitHub.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      release_type:
+        description: CurseForge release type
+        type: choice
+        options: [beta, alpha, release]
+        default: beta
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Check the version
+        id: version
+        run: |
+          own=$(sed -n 's/^mod_version=//p' neoforge-26.2/gradle.properties)
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME#v}" != "$own" ]; then
+            echo "The tag ${GITHUB_REF_NAME} does not match mod_version $own"; exit 1
+          fi
+          echo "version=$own" >> "$GITHUB_OUTPUT"
+
+      - name: Validate the game data
+        run: python scripts/validate_data.py
+
+      - name: Build and test
+        working-directory: neoforge-26.2
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Pick the jar
+        id: jar
+        run: |
+          jar=$(ls neoforge-26.2/build/libs/voidfactoryidle-neoforge-mc26.2-${{ steps.version.outputs.version }}.jar)
+          echo "path=$jar" >> "$GITHUB_OUTPUT"
+
+      - name: Write the release notes
+        run: |
+          previous=$(git describe --tags --abbrev=0 --match 'v*' "${GITHUB_SHA}^" 2>/dev/null || true)
+          {
+            echo "Needs ModJS: https://www.curseforge.com/minecraft/mc-mods/modjs"
+            echo
+            echo "Changes:"
+            if [ -n "$previous" ]; then git log --no-merges --pretty='format:- %s' "$previous..${GITHUB_SHA}"; else git log --no-merges -n 20 --pretty='format:- %s'; fi
+            echo
+          } > notes.md
+          cat notes.md
+
+      - name: GitHub release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "${{ steps.jar.outputs.path }}" \
+            --title "Void Factory: Idle ${{ steps.version.outputs.version }}" \
+            --notes-file notes.md \
+            --prerelease
+
+      - name: Upload to CurseForge
+        if: github.ref_type == 'tag' && vars.CURSEFORGE_PROJECT_ID != ''
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID }}
+        run: |
+          python .github/scripts/publish_curseforge.py \
+            --jar "${{ steps.jar.outputs.path }}" \
+            --version "${{ steps.version.outputs.version }}" \
+            --changelog-file notes.md \
+            --release-type "${{ inputs.release_type || 'beta' }}"
+
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: release-jar
+          path: neoforge-26.2/build/libs/*.jar
