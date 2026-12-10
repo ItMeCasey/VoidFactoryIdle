@@ -48,10 +48,12 @@
           check('manual: a second click in the same tick does nothing', manual.clickMachine(crusher, tick) === false && crusher.getValue('progress') === p1);
           world.setBlock(12, Y, 12, NS + 'stone_node');
           const node = Utils.blockEntity(DIM, 12, Y, 12);
-          node.setData('readyAt', tick + 5000);
+          node.setData('readyAt', tick + 30);
           manual.clickNode(node, tick, () => 0.5, VoidFactory);
-          const moved = tick + 5000 - node.getData('readyAt');
+          const moved = tick + 30 - node.getData('readyAt');
           check('manual: a click brings the node harvest closer (by ' + moved + ' ticks)', moved > 0);
+          node.setData('readyAt', tick + 90000);   // left over from an earlier launch (the tick counter restarts at 0)
+          check('a node time left over from an earlier launch does not stall the node', require('lib/logistics').nodeReady(node, tick));
         } catch (e) {
           check('manual speed up threw: ' + e, false);
         }

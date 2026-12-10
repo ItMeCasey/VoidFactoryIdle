@@ -33,6 +33,7 @@ public final class NeoForgeVoidFactory {
             ModJsBridge.installClient("VoidFactoryClient", new com.itmecasey.voidfactoryidle.neoforge.client.ClientApi());
             com.itmecasey.voidfactoryidle.neoforge.client.MenuBackground.install();
             com.itmecasey.voidfactoryidle.neoforge.client.UiShell.install();
+            com.itmecasey.voidfactoryidle.neoforge.client.ManualSwing.install();
         }
     }
 

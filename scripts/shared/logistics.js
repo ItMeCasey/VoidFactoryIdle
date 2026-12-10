@@ -109,9 +109,14 @@ exports.nodeIdOf = function (blockId) {
 };
 
 // a node is ready when the game time has passed the time stored in it; harvesting sets the next time
+// The tick counter restarts at 0 with every launch while a node keeps its time in the save, so a time further ahead than the node's own regrow time
+// can only be left over from an earlier launch: the node is ready.
 exports.nodeReady = function (nodeEntity, now) {
-  const t = nodeEntity.getData('readyAt');
-  return t === null || t === undefined || now >= t;
+  const t = Number(nodeEntity.getData('readyAt'));
+  if (nodeEntity.getData('readyAt') === null || nodeEntity.getData('readyAt') === undefined || isNaN(t)) return true;
+  const id = exports.nodeIdOf(nodeEntity.getBlockId());
+  const longest = id ? nodes[id].regenTicks : 0;
+  return now >= t || t - now > longest + 40;
 };
 exports.nodeHarvested = function (nodeEntity, now, speedFactor) {
   const id = exports.nodeIdOf(nodeEntity.getBlockId());

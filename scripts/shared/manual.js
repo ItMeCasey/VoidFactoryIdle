@@ -9,7 +9,7 @@ const settings = require('data/settings.json').manual;
 
 function cooledDown(be, now) {
   const last = be.getData('clickAt');
-  if (last !== null && last !== undefined && now - last < settings.cooldownTicks) return false;
+  if (last !== null && last !== undefined && now >= last && now - last < settings.cooldownTicks) return false;
   be.setData('clickAt', now);
   return true;
 }
@@ -18,8 +18,8 @@ function cooledDown(be, now) {
 exports.clickNode = function (be, now, rnd, kernel) {
   const id = logistics.nodeIdOf(be.getBlockId());
   if (!id || !cooledDown(be, now)) return false;
-  const ready = be.getData('readyAt');
-  if (ready !== null && ready !== undefined) be.setData('readyAt', ready - Math.max(1, Math.round(nodes[id].regenTicks * settings.nodeShare)));
+  if (logistics.nodeReady(be, now)) return false;   // already due: it harvests on its next tick
+  be.setData('readyAt', Number(be.getData('readyAt')) - Math.max(1, Math.round(nodes[id].regenTicks * settings.nodeShare)));
   return true;   // the node's own tick (twice a second) does the harvest once its time has come
 };
 
