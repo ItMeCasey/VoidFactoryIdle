@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-10
-Summary: The whole game loop is built as ModJS scripts plus a small Java kernel and verified headless (world, nodes, machines, belts, terminal and shop, expansion, monument, collapse); the custom UI shell is built and seen in a real client; the terminal screen in use, running machines and sounds are not yet seen.
+Summary: The game is built and checked: idle nodes, 11 machines with moving parts, turning belts, 38 recipes, research, skills, mastery, a name-only New Game, and the branding, description and wiki for it; what is left needs Casey (ModJS release in every build, push and CI, wiki deploy, CurseForge project, release).
 Spend: PixelLab credits for the first rejected texture drafts (30 generations); the kept art is Unify-generated and synthesized sounds, no spend
 
 ## Foundation
@@ -51,7 +51,7 @@ Spend: PixelLab credits for the first rejected texture drafts (30 generations); 
 - [x] Research tree: 20 nodes in three branches (industry, automation, economy), exclusive choices, Research Lab block and screen, shop gating, effects, validator and 25 tests (w:5)
 - [x] UI states: owned, locked and unaffordable buttons, live platform price, balances on the terminal and lab, RP pill, skills list, clean pause menu (w:3)
 - [x] Tests for every new system: unit tests, self test (about 200 checks incl. all 30 recipes, skills, research), and real-client frames of every screen (w:3)
-- [ ] Gallery, banners and wiki refreshed for the finished game (last step) (w:2)
+- [x] Gallery, banners, CurseForge description and wiki pages refreshed for the finished game (wiki written locally, not deployed) (w:2)
 
 ## More depth (second pass)
 - [x] New Game asks only for a name, always a Void Factory world on the void platform, no other choices (w:3)
@@ -71,9 +71,9 @@ Spend: PixelLab credits for the first rejected texture drafts (30 generations); 
 ## Release
 - [x] Branding kit (icon, banner, headers, gallery with real frames), CurseForge description and listing (w:3)
 - [x] Wiki pages written in the site folder (home, first steps, nodes and machines, belts and ports, monument, scripting, compatibility, known gaps) (w:2)
-- [ ] Wiki deployed to itmecasey.com (needs Casey's OK) (w:1)
+- [ ] Wiki deployed to itmecasey.com (needs Casey's OK; pages are written in the site folder) (w:1)
 - [x] Command Center entry (w:1)
 - [x] release.yml and upload script (the dry run resolves the game version ids; the upload needs the project id) (w:2)
 - [ ] CurseForge project created by Casey, then the repository variable CURSEFORGE_PROJECT_ID set (w:1)
-- [ ] GitHub repository pushed and CI green, including the self test on the released ModJS jar (w:2)
+- [ ] ModJS released with the pack-model change in every build (the ModJS session is doing it), then Void Factory's CI pointed at that release, pushed and green (w:2)
 - [ ] First release tag, upload and post-release checks (w:2)
