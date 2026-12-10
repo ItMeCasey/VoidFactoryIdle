@@ -14,11 +14,14 @@ function inputCount(m) {
   return n;
 }
 
+// where the input slots stand for a machine with n inputs (the output is at 116)
+exports.inputXs = function (n) { return n === 1 ? [56] : n === 2 ? [45, 67] : [27, 49, 71]; };
+
 // the slots of a machine for inventory({ slots }): one or two inputs that only take what a recipe needs there, and an output
 exports.slots = function (machineId) {
   const m = machines[machineId];
   const n = inputCount(m);
-  const xs = n === 1 ? [56] : [45, 67];
+  const xs = exports.inputXs(n);
   const slots = [];
   for (let i = 0; i < n; i++) {
     let accepts = [];

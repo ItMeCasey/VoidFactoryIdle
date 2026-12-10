@@ -179,6 +179,226 @@
         "material": "ember_alloy",
         "kind": "ingot"
       }
+    },
+    {
+      "id": "voidfactoryidle:carbon_lump",
+      "name": "Carbon Lump",
+      "tier": "raw",
+      "value": 5,
+      "art": {
+        "material": "carbon",
+        "kind": "raw"
+      }
+    },
+    {
+      "id": "voidfactoryidle:carbon_dust",
+      "name": "Carbon Dust",
+      "tier": "crushed",
+      "value": 12,
+      "art": {
+        "material": "carbon",
+        "kind": "dust"
+      }
+    },
+    {
+      "id": "voidfactoryidle:tin_chunk",
+      "name": "Tin Chunk",
+      "tier": "raw",
+      "value": 14,
+      "art": {
+        "material": "tin_chunk",
+        "kind": "raw"
+      }
+    },
+    {
+      "id": "voidfactoryidle:tin_dust",
+      "name": "Tin Dust",
+      "tier": "crushed",
+      "value": 31,
+      "art": {
+        "material": "tin",
+        "kind": "dust"
+      }
+    },
+    {
+      "id": "voidfactoryidle:clean_tin_dust",
+      "name": "Clean Tin Dust",
+      "tier": "washed",
+      "value": 68,
+      "art": {
+        "material": "tin",
+        "kind": "clump"
+      }
+    },
+    {
+      "id": "voidfactoryidle:tin_plate",
+      "name": "Tin Plate",
+      "tier": "refined",
+      "value": 150,
+      "art": {
+        "material": "tin",
+        "kind": "plate"
+      }
+    },
+    {
+      "id": "voidfactoryidle:silver_chunk",
+      "name": "Silver Chunk",
+      "tier": "raw",
+      "value": 40,
+      "art": {
+        "material": "silver_chunk",
+        "kind": "raw"
+      }
+    },
+    {
+      "id": "voidfactoryidle:silver_dust",
+      "name": "Silver Dust",
+      "tier": "crushed",
+      "value": 88,
+      "art": {
+        "material": "silver",
+        "kind": "dust"
+      }
+    },
+    {
+      "id": "voidfactoryidle:clean_silver_dust",
+      "name": "Clean Silver Dust",
+      "tier": "washed",
+      "value": 190,
+      "art": {
+        "material": "silver",
+        "kind": "clump"
+      }
+    },
+    {
+      "id": "voidfactoryidle:silver_plate",
+      "name": "Silver Plate",
+      "tier": "refined",
+      "value": 420,
+      "art": {
+        "material": "silver",
+        "kind": "plate"
+      }
+    },
+    {
+      "id": "voidfactoryidle:void_shard",
+      "name": "Void Shard",
+      "tier": "raw",
+      "value": 120,
+      "art": {
+        "material": "void",
+        "kind": "shard"
+      }
+    },
+    {
+      "id": "voidfactoryidle:void_dust",
+      "name": "Void Dust",
+      "tier": "crushed",
+      "value": 270,
+      "art": {
+        "material": "void",
+        "kind": "dust"
+      }
+    },
+    {
+      "id": "voidfactoryidle:bronze_ingot",
+      "name": "Bronze Ingot",
+      "tier": "refined",
+      "value": 130,
+      "art": {
+        "material": "bronze",
+        "kind": "ingot"
+      }
+    },
+    {
+      "id": "voidfactoryidle:steel_plate",
+      "name": "Steel Plate",
+      "tier": "refined",
+      "value": 60,
+      "art": {
+        "material": "steel",
+        "kind": "plate"
+      }
+    },
+    {
+      "id": "voidfactoryidle:electrum_plate",
+      "name": "Electrum Plate",
+      "tier": "refined",
+      "value": 560,
+      "art": {
+        "material": "electrum",
+        "kind": "plate"
+      }
+    },
+    {
+      "id": "voidfactoryidle:iron_gear",
+      "name": "Iron Gear",
+      "tier": "refined",
+      "value": 110,
+      "art": {
+        "material": "iron",
+        "kind": "gear"
+      }
+    },
+    {
+      "id": "voidfactoryidle:bronze_sheet",
+      "name": "Bronze Sheet",
+      "tier": "refined",
+      "value": 160,
+      "art": {
+        "material": "bronze",
+        "kind": "plate"
+      }
+    },
+    {
+      "id": "voidfactoryidle:steel_beam",
+      "name": "Steel Beam",
+      "tier": "refined",
+      "value": 80,
+      "art": {
+        "material": "steel",
+        "kind": "rod"
+      }
+    },
+    {
+      "id": "voidfactoryidle:machine_core",
+      "name": "Machine Core",
+      "tier": "refined",
+      "value": 520,
+      "art": {
+        "material": "machine_core",
+        "kind": "gear"
+      }
+    },
+    {
+      "id": "voidfactoryidle:circuit",
+      "name": "Circuit",
+      "tier": "refined",
+      "value": 900,
+      "art": {
+        "material": "circuit",
+        "kind": "wire"
+      }
+    },
+    {
+      "id": "voidfactoryidle:data_chip",
+      "name": "Data Chip",
+      "tier": "refined",
+      "value": 2100,
+      "art": {
+        "material": "data",
+        "kind": "coin"
+      }
+    },
+    {
+      "id": "voidfactoryidle:void_core",
+      "name": "Void Core",
+      "tier": "refined",
+      "value": 1800,
+      "art": {
+        "material": "void_core",
+        "kind": "gem"
+      }
     }
   ],
   "colors": {
@@ -190,6 +410,19 @@
     "iron": "#C9B79A",
     "copper": "#E77C56",
     "iron_chunk": "#C9B79A",
-    "copper_chunk": "#E77C56"
+    "copper_chunk": "#E77C56",
+    "carbon": "#2E2E38",
+    "tin": "#C9D3D9",
+    "tin_chunk": "#C9D3D9",
+    "silver": "#E6EDF5",
+    "silver_chunk": "#E6EDF5",
+    "void": "#6B3FD6",
+    "bronze": "#B97A3E",
+    "steel": "#7F8793",
+    "electrum": "#E4C25A",
+    "machine_core": "#D0A23A",
+    "circuit": "#3DAE6B",
+    "data": "#35B6C4",
+    "void_core": "#8A5CFF"
   }
 }

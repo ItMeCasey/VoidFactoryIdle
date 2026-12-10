@@ -71,6 +71,54 @@
           "weight": 1
         }
       ]
+    },
+    "carbon_node": {
+      "name": "Carbon Node",
+      "tier": 2,
+      "regenTicks": 80,
+      "yield": [
+        {
+          "id": "voidfactoryidle:carbon_lump",
+          "count": 1,
+          "weight": 1
+        }
+      ]
+    },
+    "tin_node": {
+      "name": "Tin Node",
+      "tier": 3,
+      "regenTicks": 120,
+      "yield": [
+        {
+          "id": "voidfactoryidle:tin_chunk",
+          "count": 1,
+          "weight": 1
+        }
+      ]
+    },
+    "silver_node": {
+      "name": "Silver Node",
+      "tier": 4,
+      "regenTicks": 220,
+      "yield": [
+        {
+          "id": "voidfactoryidle:silver_chunk",
+          "count": 1,
+          "weight": 1
+        }
+      ]
+    },
+    "void_node": {
+      "name": "Void Node",
+      "tier": 5,
+      "regenTicks": 400,
+      "yield": [
+        {
+          "id": "voidfactoryidle:void_shard",
+          "count": 1,
+          "weight": 1
+        }
+      ]
     }
   }
 }

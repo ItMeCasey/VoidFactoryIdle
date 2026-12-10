@@ -105,7 +105,7 @@
     const world = event.world;
     Utils.runAfter(40, () => {
       try {
-        check('data: 18 items and 26 blocks loaded', items.length === 18 && blocks.length === 26);
+        check('data: 40 items and 34 blocks loaded', items.length === 40 && blocks.length === 34);
         check('world: platform floor is ours', world.getBlockId(0, 63, 0) === 'voidfactoryidle:platform_tile'
           && world.getBlockId(2, 63, 2) === 'voidfactoryidle:platform_tile' && world.getBlockId(-2, 63, -2) === 'voidfactoryidle:platform_tile');
         const beside = world.getBlockId(3, 63, 0);
@@ -121,7 +121,7 @@
         const Identifier = Java.loadClass('net.minecraft.resources.Identifier');
         const has = id => Registries.ITEM.getOptional(Identifier.parse(id)).isPresent();
         const missing = items.filter(i => !has(i.id)).map(i => i.id);
-        check('registry: all 18 items exist (missing: ' + missing.join(', ') + ')', missing.length === 0);
+        check('registry: all 40 items exist (missing: ' + missing.join(', ') + ')', missing.length === 0);
         const blockMissing = blocks.filter(b => b.kind !== 'ghost' && b.kind !== 'collapse' && !has(b.id)).map(b => b.id);
         check('registry: every block that has an item exists as one (missing: ' + blockMissing.join(', ') + ')', blockMissing.length === 0);
         const noItem = blocks.filter(b => (b.kind === 'ghost' || b.kind === 'collapse') && has(b.id)).map(b => b.id);

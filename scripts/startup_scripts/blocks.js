@@ -44,44 +44,49 @@
 
   // The terminal panel: four columns of buttons. ModJS puts the player's inventory at (width - 176) / 2 + 8, and the sell slots use the same
   // left edge so the two rows line up.
-  const TERMINAL = { colW: 104, rowH: 16, gap: 2, left: 8, top: 18, height: 232 };
+  const TERMINAL = { colW: 104, rowH: 13, gap: 2, left: 8, top: 18, rows: 8, height: 240 };
   TERMINAL.width = TERMINAL.left * 2 + 4 * TERMINAL.colW + 3 * TERMINAL.gap;
+  TERMINAL.sellY = TERMINAL.top + TERMINAL.rows * TERMINAL.rowH + 4;
   const SLOT_LEFT = Math.floor((TERMINAL.width - 176) / 2) + 8;
 
   function terminalSlots() {
     const slots = [];
-    for (let i = 0; i < 9; i++) slots.push({ x: SLOT_LEFT + i * 18, y: 118 });
+    for (let i = 0; i < 9; i++) slots.push({ x: SLOT_LEFT + i * 18, y: TERMINAL.sellY });
     return slots;
   }
 
-  // The terminal's buttons, in four columns. Each cell: [entry id, short name, icon item, tooltip]. The icon is drawn by the Java UiShell
-  // (an isometric block icon at the left, the name beside it, the price at the right); it reads the button label, which is
+  // The terminal's buttons, in four columns of up to eight. Each cell: [entry id, short name, icon item, tooltip]. The icon is drawn by the
+  // Java UiShell (an isometric block icon at the left, the name beside it, the price at the right); it reads the button label, which is
   // icon|name|price|shards|tooltip, so a label never needs changing in two places.
   const NS_ = NAMESPACE + ':';
+  function nodeCell(id, name, makes, speed) { return [id + '_node', name, id + '_node', name + ' Node. Harvests itself' + (speed ? ', ' + speed + ',' : '') + ' and passes ' + makes + ' to the block next to it.']; }
   const TERMINAL_COLUMNS = [
+    [nodeCell('stone', 'Stone', 'Rubble'), nodeCell('sand', 'Sand', 'Sand Piles'), nodeCell('iron', 'Iron', 'Iron Chunks'), nodeCell('copper', 'Copper', 'Copper Chunks'),
+     nodeCell('carbon', 'Carbon', 'Carbon Lumps'), nodeCell('tin', 'Tin', 'Tin Chunks'), nodeCell('crystal', 'Crystal', 'Crystal Shards', 'slowly'),
+     nodeCell('silver', 'Silver', 'Silver Chunks', 'slowly')],
     [['platform_tile', 'Platform', 'platform_tile', 'Adds a tile to your platform. Each one costs a little more than the last.'],
      ['belt', 'Belt (8)', 'conveyor_belt', 'Eight conveyor belts. They carry items one block in the direction they face.'],
      ['splitter', 'Splitter', 'splitter', 'Sends the items it gets out to its left and right in turn.'],
      ['merger', 'Merger', 'merger', 'Joins two belts into one.'],
-     ['monument_port', 'Port', 'monument_port', 'Takes the items a bought, unfinished monument section still needs.']],
-    [['stone_node', 'Stone', 'stone_node', 'Stone Node. Harvests itself and passes Rubble to the block next to it.'],
-     ['sand_node', 'Sand', 'sand_node', 'Sand Node. Harvests itself and passes Sand Piles to the block next to it.'],
-     ['iron_node', 'Iron', 'iron_node', 'Iron Node. Harvests itself and passes Iron Chunks to the block next to it.'],
-     ['copper_node', 'Copper', 'copper_node', 'Copper Node. Harvests itself and passes Copper Chunks to the block next to it.'],
-     ['crystal_node', 'Crystal', 'crystal_node', 'Crystal Node. Harvests itself, slowly, and passes Crystal Shards to the block next to it.'],
-     ['ember_node', 'Ember', 'ember_node', 'Ember Node. Harvests itself, very slowly, and passes Ember Dust to the block next to it.']],
-    [['crusher', 'Crusher', 'crusher', 'Crushes rubble and chunks into dust.'],
+     ['monument_port', 'Port', 'monument_port', 'Takes the items a bought, unfinished monument section still needs.'],
+     nodeCell('ember', 'Ember', 'Ember Dust', 'very slowly'),
+     nodeCell('void', 'Void', 'Void Shards', 'very slowly')],
+    [['crusher', 'Crusher', 'crusher', 'Crushes raw materials into dust.'],
      ['washer', 'Washer', 'washer', 'Washes dust into clean dust.'],
      ['smelter', 'Smelter', 'smelter', 'Smelts dust into plates and refined stone.'],
-     ['infuser', 'Infuser', 'infuser', 'Combines two inputs into crystals, alloy and lenses.'],
-     ['upgrade:wireless_relay', 'Relay', 'lens', 'Wireless Relay. Machine output sells at once, with no belts. Costs Astral Shards.'],
-     ['upgrade:new_game_plus', 'Harder', 'monument_core', 'Harder Monument. Raises the monument quotas for your next run. Costs Astral Shards.']],
+     ['infuser', 'Infuser', 'infuser', 'Combines two inputs into crystals and alloy.'],
+     ['alloy_furnace', 'Alloy Furn.', 'alloy_furnace', 'Alloy Furnace. Melts two plates into bronze, steel or electrum.'],
+     ['press', 'Press', 'press', 'Presses plates and ingots into gears, sheets and beams.'],
+     ['assembler', 'Assembler', 'assembler', 'Builds machine cores, circuits and data chips from three parts.'],
+     ['void_reactor', 'Reactor', 'void_reactor', 'Void Reactor. Turns void dust and ember alloy into void cores.']],
     [['monument_foundation', 'Foundation', 'monument_foundation', 'Monument section 1. Buy it, then feed its quota into Monument Ports.'],
      ['monument_pillars', 'Pillars', 'monument_pillar', 'Monument section 2. Needs the Foundation.'],
      ['monument_conduit_rings', 'Conduits', 'monument_conduit_ring', 'Monument section 3. Needs the Pillars.'],
      ['monument_core', 'Core', 'monument_core', 'Monument section 4. Needs the Conduit Rings.'],
      ['upgrade:belt_speed', 'Belt Speed', 'conveyor_belt', 'Belt Speed. Belts carry more items per step. Costs Astral Shards.'],
-     ['upgrade:sell_multiplier', 'Sell Mult.', 'trade_terminal', 'Sell Multiplier. Everything sells for more. Costs Astral Shards.']]
+     ['upgrade:sell_multiplier', 'Sell Mult.', 'trade_terminal', 'Sell Multiplier. Everything sells for more. Costs Astral Shards.'],
+     ['upgrade:wireless_relay', 'Relay', 'lens', 'Wireless Relay. Output sells at once with no belts. Costs Astral Shards.'],
+     ['upgrade:new_game_plus', 'Harder', 'monument_core', 'Harder Monument. Raises the monument quotas for your next run. Costs Astral Shards.']]
   ];
 
   function terminalScreen(screen) {
@@ -91,21 +96,25 @@
     screen.text('Trade Terminal', { x: 8, y: 6, left: true, color: 0xE8ECF2 });
     const byId = {};
     terminalEntries.forEach(e => { byId[e.id] = e; });
+    const placed = {};
     TERMINAL_COLUMNS.forEach((column, c) => {
       column.forEach((cell, r) => {
         const entry = byId[cell[0]];
         if (!entry) { console.log('Void Factory: the terminal layout names an entry that does not exist: ' + cell[0]); return; }
+        placed[entry.id] = true;
         const label = [NS_ + cell[2], cell[1], entry.cost, entry.shards ? '1' : '0', cell[3]].join('|');
         screen.button(label, { id: entry.id, x: left + c * (colW + gap), y: top + r * rowH, width: colW, height: rowH - 1 });
       });
     });
+    terminalEntries.forEach(e => { if (!placed[e.id]) console.log('Void Factory: the terminal layout has no button for ' + e.id); });
   }
 
-  function machineScreen(name) {
+  function machineScreen(name, inputs) {
     return function (screen) {
       screen.background(0x181426);
       screen.text(name, { x: 8, y: 6, left: true, color: 0xE8ECF2 });
-      screen.bar({ value: 'progress', max: 'max', x: 84, y: 38, width: 28, height: 8, color: 0x35B6C4, background: 0x2A2640 });
+      const xs = machines.inputXs(inputs), barX = xs[xs.length - 1] + 22;
+      screen.bar({ value: 'progress', max: 'max', x: barX, y: 38, width: 112 - barX, height: 8, color: 0x35B6C4, background: 0x2A2640 });
     };
   }
 
@@ -143,7 +152,7 @@
           .inventory({ slots: machines.slots(path), stackLimit: 64, values: ['progress', 'max'] })
           .stagger(true)
           .onTick(5, safe(path, be => machines.tick(be, path, 5, skills.machineSpeed(VoidFactory), VoidFactory)))
-          .screen(machineScreen(block.name));
+          .screen(machineScreen(block.name, machines.inputCount(path)));
       } else if (path === 'conveyor_belt' || path === 'merger') {
         b.hardness(1).resistance(3).inventory({ slots: [{ x: 80, y: 35 }], stackLimit: 8 }).stagger(true)
           .onTick(8, safe(path, be => logistics.beltTick(be, VoidFactory)));

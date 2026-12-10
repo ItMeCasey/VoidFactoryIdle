@@ -49,6 +49,10 @@
         {
           "id": "voidfactoryidle:copper_plate",
           "count": 6000
+        },
+        {
+          "id": "voidfactoryidle:bronze_sheet",
+          "count": 3000
         }
       ],
       "unlocksMachine": "infuser",
@@ -106,6 +110,10 @@
         {
           "id": "voidfactoryidle:ember_crystal",
           "count": 1500
+        },
+        {
+          "id": "voidfactoryidle:steel_beam",
+          "count": 4000
         }
       ],
       "unlocksMachine": null,
@@ -163,6 +171,14 @@
         {
           "id": "voidfactoryidle:lens",
           "count": 20000
+        },
+        {
+          "id": "voidfactoryidle:machine_core",
+          "count": 1500
+        },
+        {
+          "id": "voidfactoryidle:void_core",
+          "count": 300
         }
       ],
       "unlocksMachine": null,

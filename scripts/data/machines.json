@@ -62,6 +62,66 @@
             }
           ],
           "ticks": 80
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:carbon_lump",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:carbon_dust",
+              "count": 1
+            }
+          ],
+          "ticks": 50
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:tin_chunk",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:tin_dust",
+              "count": 1
+            }
+          ],
+          "ticks": 70
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:silver_chunk",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:silver_dust",
+              "count": 1
+            }
+          ],
+          "ticks": 90
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:void_shard",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:void_dust",
+              "count": 1
+            }
+          ],
+          "ticks": 120
         }
       ]
     },
@@ -97,6 +157,36 @@
             }
           ],
           "ticks": 50
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:tin_dust",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:clean_tin_dust",
+              "count": 1
+            }
+          ],
+          "ticks": 60
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:silver_dust",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:clean_silver_dust",
+              "count": 1
+            }
+          ],
+          "ticks": 70
         }
       ]
     },
@@ -162,6 +252,36 @@
             }
           ],
           "ticks": 70
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:clean_tin_dust",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:tin_plate",
+              "count": 1
+            }
+          ],
+          "ticks": 90
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:clean_silver_dust",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:silver_plate",
+              "count": 1
+            }
+          ],
+          "ticks": 100
         }
       ]
     },
@@ -205,6 +325,216 @@
             }
           ],
           "ticks": 160
+        }
+      ]
+    },
+    "alloy_furnace": {
+      "name": "Alloy Furnace",
+      "recipes": [
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:copper_plate",
+              "count": 2
+            },
+            {
+              "id": "voidfactoryidle:tin_plate",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:bronze_ingot",
+              "count": 2
+            }
+          ],
+          "ticks": 140
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:iron_plate",
+              "count": 2
+            },
+            {
+              "id": "voidfactoryidle:carbon_dust",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:steel_plate",
+              "count": 2
+            }
+          ],
+          "ticks": 150
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:silver_plate",
+              "count": 1
+            },
+            {
+              "id": "voidfactoryidle:copper_plate",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:electrum_plate",
+              "count": 1
+            }
+          ],
+          "ticks": 160
+        }
+      ]
+    },
+    "press": {
+      "name": "Press",
+      "recipes": [
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:iron_plate",
+              "count": 2
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:iron_gear",
+              "count": 1
+            }
+          ],
+          "ticks": 60
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:bronze_ingot",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:bronze_sheet",
+              "count": 1
+            }
+          ],
+          "ticks": 50
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:steel_plate",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:steel_beam",
+              "count": 1
+            }
+          ],
+          "ticks": 80
+        }
+      ]
+    },
+    "assembler": {
+      "name": "Assembler",
+      "recipes": [
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:iron_gear",
+              "count": 1
+            },
+            {
+              "id": "voidfactoryidle:steel_beam",
+              "count": 1
+            },
+            {
+              "id": "voidfactoryidle:lens",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:machine_core",
+              "count": 1
+            }
+          ],
+          "ticks": 200
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:electrum_plate",
+              "count": 1
+            },
+            {
+              "id": "voidfactoryidle:lens",
+              "count": 1
+            },
+            {
+              "id": "voidfactoryidle:carbon_dust",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:circuit",
+              "count": 1
+            }
+          ],
+          "ticks": 180
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:circuit",
+              "count": 1
+            },
+            {
+              "id": "voidfactoryidle:silver_plate",
+              "count": 1
+            },
+            {
+              "id": "voidfactoryidle:lens",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:data_chip",
+              "count": 1
+            }
+          ],
+          "ticks": 220
+        }
+      ]
+    },
+    "void_reactor": {
+      "name": "Void Reactor",
+      "recipes": [
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:void_dust",
+              "count": 2
+            },
+            {
+              "id": "voidfactoryidle:ember_alloy",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:void_core",
+              "count": 1
+            }
+          ],
+          "ticks": 300
         }
       ]
     }

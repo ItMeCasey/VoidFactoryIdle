@@ -196,6 +196,94 @@
       "kind": "monument",
       "repeatable": false,
       "requires": "monument_conduit_rings"
+    },
+    {
+      "id": "carbon_node",
+      "name": "Carbon Node",
+      "cost": 800,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:carbon_node",
+        "count": 1
+      }
+    },
+    {
+      "id": "tin_node",
+      "name": "Tin Node",
+      "cost": 4000,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:tin_node",
+        "count": 1
+      }
+    },
+    {
+      "id": "silver_node",
+      "name": "Silver Node",
+      "cost": 25000,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:silver_node",
+        "count": 1
+      }
+    },
+    {
+      "id": "void_node",
+      "name": "Void Node",
+      "cost": 120000,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:void_node",
+        "count": 1
+      }
+    },
+    {
+      "id": "alloy_furnace",
+      "name": "Alloy Furnace",
+      "cost": 6000,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:alloy_furnace",
+        "count": 1
+      }
+    },
+    {
+      "id": "press",
+      "name": "Press",
+      "cost": 9000,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:press",
+        "count": 1
+      }
+    },
+    {
+      "id": "assembler",
+      "name": "Assembler",
+      "cost": 30000,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:assembler",
+        "count": 1
+      }
+    },
+    {
+      "id": "void_reactor",
+      "name": "Void Reactor",
+      "cost": 150000,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:void_reactor",
+        "count": 1
+      }
     }
   ]
 }

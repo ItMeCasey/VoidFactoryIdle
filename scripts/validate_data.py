@@ -231,6 +231,22 @@ for placed in list(nodes) + list(machines) + ["conveyor_belt", "splitter", "merg
     if not any(x.get("gives", {}).get("id") == NS + placed for x in shop):
         bad("shop.json", f"{placed} is never sold, and nothing else gives it, so a player can never get one")
 
+# every item a recipe asks for must be obtainable: a node's yield or another recipe's output
+obtainable = {y.get("id") for n in nodes.values() for y in n.get("yield", [])}
+for mach in machines.values():
+    for recipe in mach.get("recipes", []):
+        for out in recipe.get("out", []):
+            obtainable.add(out.get("id"))
+for mid, mach in machines.items():
+    for ri, recipe in enumerate(mach.get("recipes", [])):
+        for entry in recipe.get("in", []):
+            if entry.get("id") not in obtainable:
+                bad(f"machines.json[{mid}].recipes[{ri}]", f"input {entry.get('id')} cannot be made or harvested")
+for sec in monument.get("sections", []):
+    for q in sec.get("quota", []):
+        if q.get("id") not in obtainable:
+            bad(f"monument.json[{sec.get('id')}]", f"quota item {q.get('id')} cannot be made or harvested")
+
 if problems:
     print("\n".join(problems))
     print(f"{len(problems)} problem(s)")

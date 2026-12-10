@@ -53,6 +53,72 @@
     },
     "voidfactoryidle:ember_alloy": {
       "coins": 260
+    },
+    "voidfactoryidle:carbon_lump": {
+      "coins": 5
+    },
+    "voidfactoryidle:carbon_dust": {
+      "coins": 12
+    },
+    "voidfactoryidle:tin_chunk": {
+      "coins": 14
+    },
+    "voidfactoryidle:tin_dust": {
+      "coins": 31
+    },
+    "voidfactoryidle:clean_tin_dust": {
+      "coins": 68
+    },
+    "voidfactoryidle:tin_plate": {
+      "coins": 150
+    },
+    "voidfactoryidle:silver_chunk": {
+      "coins": 40
+    },
+    "voidfactoryidle:silver_dust": {
+      "coins": 88
+    },
+    "voidfactoryidle:clean_silver_dust": {
+      "coins": 190
+    },
+    "voidfactoryidle:silver_plate": {
+      "coins": 420
+    },
+    "voidfactoryidle:void_shard": {
+      "coins": 120
+    },
+    "voidfactoryidle:void_dust": {
+      "coins": 270
+    },
+    "voidfactoryidle:bronze_ingot": {
+      "coins": 130
+    },
+    "voidfactoryidle:steel_plate": {
+      "coins": 60
+    },
+    "voidfactoryidle:electrum_plate": {
+      "coins": 560
+    },
+    "voidfactoryidle:iron_gear": {
+      "coins": 110
+    },
+    "voidfactoryidle:bronze_sheet": {
+      "coins": 160
+    },
+    "voidfactoryidle:steel_beam": {
+      "coins": 80
+    },
+    "voidfactoryidle:machine_core": {
+      "coins": 520
+    },
+    "voidfactoryidle:circuit": {
+      "coins": 900
+    },
+    "voidfactoryidle:data_chip": {
+      "coins": 2100
+    },
+    "voidfactoryidle:void_core": {
+      "coins": 1800
     }
   }
 }

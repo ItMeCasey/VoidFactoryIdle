@@ -74,6 +74,32 @@
   global.voidFactoryTests.push(function (check) {
 
 
+    // ---- every recipe of every machine, from the data ----
+    const machineData = require('data/machines.json').machines;
+    let recipeCount = 0, recipeFailures = [];
+    Object.keys(machineData).forEach(mid => {
+      machineData[mid].recipes.forEach((recipe, ri) => {
+        recipeCount++;
+        const mb = fakeBe({ slots: machines.slots(mid) });
+        recipe.in.forEach((input, i) => mb.setItem(i, input.id, input.count));
+        let steps = 0; let done = false;
+        while (steps < 200 && !done) { done = machines.tick(mb, mid, 5, 1, fakeKernel()); steps++; }
+        const outSlot = machines.inputCount(mid);
+        const expected = recipe.out[0];
+        const leftover = recipe.in.every((input, i) => mb.getCount(i) === 0);
+        if (!(done && mb.getItemId(outSlot) === expected.id && mb.getCount(outSlot) === expected.count && leftover && steps === Math.ceil(recipe.ticks / 5))) {
+          recipeFailures.push(mid + '#' + ri + ' (' + steps + ' steps, made ' + mb.getItemId(outSlot) + 'x' + mb.getCount(outSlot) + ')');
+        }
+      });
+    });
+    check('recipes: all ' + recipeCount + ' recipes finish in their time, use their inputs up and make their output (bad: ' + recipeFailures.join('; ') + ')', recipeFailures.length === 0 && recipeCount >= 27);
+    check('machines: three input machines get three input slots and one output', machines.slots('assembler').length === 4 && machines.slots('assembler')[3].output === true
+      && machines.slots('assembler')[0].accepts.indexOf(NS + 'iron_gear') >= 0 && machines.slots('assembler')[1].accepts.indexOf(NS + 'steel_beam') >= 0);
+    const alloySlots = machines.slots('alloy_furnace');
+    check('machines: the alloy furnace first slot takes plates and its second takes tin, carbon dust or copper, not iron',
+      alloySlots[0].accepts.indexOf(NS + 'copper_plate') >= 0 && alloySlots[1].accepts.indexOf(NS + 'tin_plate') >= 0
+      && alloySlots[1].accepts.indexOf(NS + 'carbon_dust') >= 0 && alloySlots[1].accepts.indexOf(NS + 'iron_plate') < 0);
+
     // ---- skills ----
     check('skills: level 1 at no experience, level 2 at its threshold, the cap at 50', skills.levelForXp(0) === 1 && skills.levelForXp(skills.threshold(2) - 1) === 1
       && skills.levelForXp(skills.threshold(2)) === 2 && skills.levelForXp(skills.threshold(50)) === 50 && skills.levelForXp(1e12) === 50);

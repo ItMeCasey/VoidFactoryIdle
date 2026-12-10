@@ -274,6 +274,90 @@
       "textures": {
         "all": "voidfactoryidle:block/monument_core"
       }
+    },
+    {
+      "id": "voidfactoryidle:carbon_node",
+      "name": "Carbon Node",
+      "kind": "node",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/carbon_node"
+      }
+    },
+    {
+      "id": "voidfactoryidle:tin_node",
+      "name": "Tin Node",
+      "kind": "node",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/tin_node"
+      }
+    },
+    {
+      "id": "voidfactoryidle:silver_node",
+      "name": "Silver Node",
+      "kind": "node",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/silver_node"
+      }
+    },
+    {
+      "id": "voidfactoryidle:void_node",
+      "name": "Void Node",
+      "kind": "node",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/void_node"
+      }
+    },
+    {
+      "id": "voidfactoryidle:alloy_furnace",
+      "name": "Alloy Furnace",
+      "kind": "machine",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/alloy_furnace_front",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/machine_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      }
+    },
+    {
+      "id": "voidfactoryidle:press",
+      "name": "Press",
+      "kind": "machine",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/press_front",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/machine_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      }
+    },
+    {
+      "id": "voidfactoryidle:assembler",
+      "name": "Assembler",
+      "kind": "machine",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/assembler_front",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/machine_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      }
+    },
+    {
+      "id": "voidfactoryidle:void_reactor",
+      "name": "Void Reactor",
+      "kind": "machine",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/void_reactor_front",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/machine_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      }
     }
   ]
 }
