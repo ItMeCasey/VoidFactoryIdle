@@ -183,29 +183,29 @@
           })
           .screen(terminalScreen);
       } else if (block.kind === 'lab') {
-        b.hardness(3).resistance(6)
+        b.hardness(0.3).resistance(6)
           .inventory({ slots: [{ x: LAB.slotX, y: LAB.slotY, accepts: research.sourceIds() }], stackLimit: 64 })
           .stagger(true)
           .onTick(10, safe('research_lab', be => research.labTick(be, VoidFactory)))
           .onButton((id, be, player) => { dirs.at(be, research.buy(id, VoidFactory) ? 'buy' : 'deny', 0.9); })
           .screen(labScreen);
       } else if (machines.inputCount && block.kind === 'machine') {
-        b.hardness(3).resistance(6)
+        b.hardness(0.3).resistance(6)
           .inventory({ slots: machines.slots(path), stackLimit: 64, values: ['progress', 'max'] })
           .stagger(true)
           .onTick(5, safe(path, be => machines.tick(be, path, 5, skills.machineSpeed(VoidFactory), VoidFactory)))
           .screen(machineScreen(block.name, machines.inputCount(path)));
       } else if (path.indexOf('conveyor_belt') === 0 || path === 'merger') {
-        b.hardness(1).resistance(3).inventory({ slots: [{ x: 80, y: 35 }], stackLimit: 8 }).stagger(true)
+        b.hardness(0.1).resistance(3).inventory({ slots: [{ x: 80, y: 35 }], stackLimit: 8 }).stagger(true)
           .onTick(8, safe(path, be => logistics.beltTick(be, VoidFactory)));
       } else if (path === 'splitter') {
-        b.hardness(1).resistance(3).inventory({ slots: [{ x: 80, y: 35 }], stackLimit: 8 }).stagger(true)
+        b.hardness(0.1).resistance(3).inventory({ slots: [{ x: 80, y: 35 }], stackLimit: 8 }).stagger(true)
           .onTick(8, safe('splitter', be => logistics.splitterTick(be, VoidFactory)));
       } else if (path === 'monument_port') {
-        b.hardness(3).resistance(6).inventory({ slots: 9, stackLimit: 64 }).stagger(true)
+        b.hardness(0.3).resistance(6).inventory({ slots: 9, stackLimit: 64 }).stagger(true)
           .onTick(10, safe('monument_port', be => logistics.portTick(be, VoidFactory)));
       } else {
-        b.hardness(3).resistance(6);
+        b.hardness(0.3).resistance(6);
       }
     });
   });
