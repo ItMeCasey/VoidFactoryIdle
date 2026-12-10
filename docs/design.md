@@ -46,8 +46,10 @@ VoidFactory.collapse("17")                // reset the run, award 17 Astral Shar
 Reads: `coins`, `totalEarned`, `astralShards`, `monumentProgress`, `purchases`, `upgradeLevel`, `sellMultiplierBp`, `sellValue`.
 Writes also include `buyEntry`, `sellItem` (count times value times the multiplier), `penalize` (a percentage of the Coins) and `trySpendShards`. A call before a world exists answers `"0"` or false and never throws; a bad amount is logged once.
 
-Events (`VoidFactoryEvents.sold`, `purchased`, `sectionCompleted`, `collapsed`) come after ModJS settles: they register a native ModJS
-event group, which touches ModJS code that another session is working on.
+Events: `VoidFactoryEvents.sold`, `purchased`, `sectionCompleted` and `collapsed` are a script-level event bus (`scripts/shared/events.js`), a global
+in server scripts. A listener gets `sold` (`item`, `count`, `coins`), `purchased` (`id`, `cost`, `count`), `sectionCompleted` (`id`) or `collapsed`
+(`shards`, `earned`); amounts are text. The game scripts emit them where the run changes, a listener that throws is logged and skipped, and a
+reload clears the listeners. (A native ModJS event group would mean reflection into ModJS internals, so the bus lives in the scripts.)
 
 ## Data
 

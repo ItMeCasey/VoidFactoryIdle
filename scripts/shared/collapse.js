@@ -4,6 +4,7 @@ const upgrades = require('data/upgrades.json').upgrades;
 const settings = require('data/settings.json');
 const monument = require('data/monument.json');
 const logistics = require('lib/logistics');
+const events = require('lib/events');
 
 // shards a collapse would give for these earnings: (earned / divisor) ^ exponent, rounded down, at least 1 once the run is finished
 exports.shardsFor = function (totalEarned) {
@@ -46,8 +47,10 @@ exports.buyUpgrade = function (id, kernel) {
 // the caller clears and rebuilds the world. Returns the shards awarded, or -1 when the run is not finished.
 exports.collapse = function (kernel) {
   if (!exports.finished(kernel)) return -1;
-  const shards = exports.shardsFor(kernel.totalEarned());
+  const earned = kernel.totalEarned();
+  const shards = exports.shardsFor(earned);
   kernel.collapse(String(shards));
   exports.applyUpgrades(kernel);
+  events.emit('collapsed', { shards: shards, earned: String(earned) });
   return shards;
 };

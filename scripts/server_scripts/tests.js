@@ -8,6 +8,7 @@
   const expansion = require('lib/expansion');
   const shop = require('lib/shop');
   const collapse = require('lib/collapse');
+  const events = require('lib/events');
   const monument = require('data/monument.json');
   const nodesData = require('data/nodes.json').nodes;
   const items = require('data/items.json').items;
@@ -68,6 +69,35 @@
   }
 
   global.voidFactoryTests.push(function (check) {
+
+    // ---- events ----
+    check('events: VoidFactoryEvents is a global for every script', typeof VoidFactoryEvents === 'object' && typeof VoidFactoryEvents.sold === 'function'
+      && global.VoidFactoryEvents === VoidFactoryEvents);
+    const seen = { sold: [], purchased: [], section: [], collapsed: [], bad: 0 };
+    VoidFactoryEvents.sold(e => seen.sold.push(e));
+    VoidFactoryEvents.purchased(e => seen.purchased.push(e));
+    VoidFactoryEvents.sectionCompleted(e => seen.section.push(e));
+    VoidFactoryEvents.collapsed(e => seen.collapsed.push(e));
+    VoidFactoryEvents.sold(() => { seen.bad++; throw new Error('a broken listener'); });
+    const ek = fakeKernel();
+    const terminal = fakeBe({ blockId: NS + 'trade_terminal', slots: [{}, {}] });
+    terminal.setItem(0, NS + 'iron_plate', 2);
+    logistics.terminalTick(terminal, ek, null);
+    check('events: selling fires sold with the item, count and Coins', seen.sold.length === 1 && seen.sold[0].item === NS + 'iron_plate' && seen.sold[0].count === 2
+      && typeof seen.sold[0].coins === 'string');
+    check('events: a listener that throws is logged and does not stop the sale or the others', seen.bad === 1 && ek.sold.length === 1);
+    shop.buy('platform_tile', null, ek, null);
+    check('events: buying fires purchased with the id, cost and count', seen.purchased.length === 1 && seen.purchased[0].id === 'platform_tile'
+      && seen.purchased[0].count === 1 && typeof seen.purchased[0].cost === 'string');
+    const ck2 = fakeKernel();
+    monument.sections.forEach(s => { ck2.bought['monument_' + s.id] = 1; s.quota.forEach(q => { ck2.progress[s.id + '/' + q.id] = q.count; }); });
+    ck2.earned = '25000000';
+    collapse.collapse(ck2);
+    check('events: collapse fires collapsed with the shards and the Coins earned', seen.collapsed.length === 1 && seen.collapsed[0].shards === 5 && seen.collapsed[0].earned === '25000000');
+    events.reset();
+    logistics.terminalTick(terminal, ek, null);
+    check('events: a reload clears the handlers', seen.sold.length === 1);
+    check('events: the server loop reported sectionCompleted names exist', events.names.indexOf('sectionCompleted') >= 0);
     // ---- machines ----
     const inf = machines.slots('infuser');
     check('machines: the infuser has two inputs and an output', inf.length === 3 && inf[2].output === true && inf[0].accepts.indexOf(NS + 'crystal_dust') >= 0

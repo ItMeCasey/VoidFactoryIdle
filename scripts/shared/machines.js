@@ -4,6 +4,7 @@
 // A module (lib/): loaded with require('lib/machines').
 const machines = require('data/machines.json').machines;
 const dirs = require('lib/dirs');
+const events = require('lib/events');
 const AIR = 'minecraft:air';
 const STACK = 64;
 
@@ -51,7 +52,7 @@ exports.eject = function (be, outSlot, kernel) {
     return count - left;
   }
   if (kernel && kernel.upgradeLevel('wireless_relay') > 0) {
-    kernel.sellItem(id, count);
+    events.sellItem(kernel, id, count);
     be.shrink(outSlot, count);
     return count;
   }

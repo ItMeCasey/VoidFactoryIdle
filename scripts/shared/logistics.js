@@ -2,6 +2,7 @@
 // calling insert on the next block. `kernel` is the run state (pass a fake in tests).
 // A module (lib/): loaded with require('lib/logistics').
 const dirs = require('lib/dirs');
+const events = require('lib/events');
 const nodes = require('data/nodes.json').nodes;
 const monument = require('data/monument.json');
 const AIR = 'minecraft:air';
@@ -91,7 +92,7 @@ exports.harvesterTick = function (be, now, rnd, kernel) {
     return count - left;
   }
   if (kernel && kernel.upgradeLevel('wireless_relay') > 0) {
-    kernel.sellItem(id, count);
+    events.sellItem(kernel, id, count);
     be.shrink(0, count);
     return count;
   }
@@ -104,7 +105,7 @@ exports.terminalTick = function (be, kernel, onSold) {
   for (let i = 0; i < be.getSize(); i++) {
     let count = be.getCount(i);
     if (count <= 0) continue;
-    if (kernel.sellItem(be.getItemId(i), count) !== '0') { be.shrink(i, count); sold += count; }
+    if (events.sellItem(kernel, be.getItemId(i), count) !== '0') { be.shrink(i, count); sold += count; }
   }
   if (sold > 0 && onSold) onSold(sold);
   return sold;

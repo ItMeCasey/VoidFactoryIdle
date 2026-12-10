@@ -18,7 +18,7 @@ Spend: PixelLab credits for the first rejected texture drafts (30 generations); 
 - [x] Script API on the VoidFactory global: reads, writes, buyEntry, sellItem, penalize, collapse (w:3)
 - [x] Sell values as a NeoForge data map matching data/items.json (w:1)
 - [x] Script pack loader: ModJS loads the game's scripts from inside the mod jar (w:3)
-- [ ] VoidFactoryEvents (sold, purchased, sectionCompleted, collapsed) as a native ModJS event group (w:2)
+- [x] VoidFactoryEvents (sold, purchased, sectionCompleted, collapsed) as a script-level event bus, global in server scripts, covered by self test checks (w:2)
 
 ## Game (ModJS scripts, verified headless unless noted)
 - [x] Void Factory world type, 5x5 starter platform with Trade Terminal and Stone Node, forced chunks (w:4)

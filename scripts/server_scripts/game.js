@@ -5,10 +5,16 @@
   const logistics = require('lib/logistics');
   const expansion = require('lib/expansion');
   const collapse = require('lib/collapse');
+  const events = require('lib/events');
   const monumentLib = require('lib/monument');
   const settings = require('data/settings.json');
   const monument = require('data/monument.json');
   const nodes = require('data/nodes.json').nodes;
+
+  // VoidFactoryEvents: other scripts listen with VoidFactoryEvents.sold(e => ...) (see lib/events.js); a reload starts with no handlers
+  events.reset();
+  VoidFactoryEvents = events.api;
+  global.VoidFactoryEvents = events.api;
 
   const NS = 'voidfactoryidle:';
   const FLOOR_Y = 63;
@@ -48,6 +54,7 @@
       if (!global.vfSolid[id]) {
         monumentLib.place(world, ORIGIN, id, 'solid');
         global.vfSolid[id] = true;
+        events.emit('sectionCompleted', { id: id });
         dirs.world('complete', ORIGIN.x, ORIGIN.y + 2, ORIGIN.z, 2);
       }
     });
