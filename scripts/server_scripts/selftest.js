@@ -15,6 +15,44 @@
 
   global.voidFactoryTests = global.voidFactoryTests || [];
 
+  function finish() {
+    console.log('SELFTEST DONE failures=' + failures);
+    Utils.runAfter(20, () => Utils.runCommand('stop'));
+  }
+
+  // real scripted blocks in the real world: a crusher full of rubble hands dust to a belt, the belt to a terminal, and the terminal sells it
+  function integration(world) {
+    const DIM = 'minecraft:overworld';
+    const NS = 'voidfactoryidle:';
+    const Y = 70;
+    try {
+      world.setBlock(5, Y, 9, NS + 'crusher[facing=north]');
+      world.setBlock(5, Y, 10, NS + 'conveyor_belt[facing=east]');
+      world.setBlock(6, Y, 10, NS + 'trade_terminal[facing=north]');
+      const crusher = Utils.blockEntity(DIM, 5, Y, 9);
+      check('real blocks: the crusher has a block entity with 2 slots and faces north', !!crusher && crusher.getSize() === 2 && crusher.getFacing() === 'north');
+      check('real blocks: the belt faces east and the terminal has 9 slots', Utils.blockEntity(DIM, 5, Y, 10).getFacing() === 'east' && Utils.blockEntity(DIM, 6, Y, 10).getSize() === 9);
+      const leftover = crusher.insert(NS + 'rubble', 20);
+      check('real blocks: insert puts rubble into the crusher input and not into its output slot', leftover === 0 && crusher.getCount(0) === 20 && crusher.getCount(1) === 0);
+      check('real blocks: the crusher input refuses an item it cannot use', crusher.insert(NS + 'stone_dust', 1) === 1);
+      const before = Number(VoidFactory.coins());
+      Utils.runAfter(560, () => {
+        try {
+          const after = Number(VoidFactory.coins());
+          check('real blocks: dust made by the crusher travelled by belt into the terminal and sold (coins ' + before + ' to ' + after + ')', after > before);
+          check('real blocks: the crusher used up rubble (' + crusher.getCount(0) + ' left)', crusher.getCount(0) < 20);
+          check('real blocks: the sold coins count as earned', Number(VoidFactory.totalEarned()) >= after - before);
+        } catch (e) {
+          check('integration check threw: ' + e, false);
+        }
+        finish();
+      });
+    } catch (e) {
+      check('integration threw: ' + e, false);
+      finish();
+    }
+  }
+
   LevelEvents.loaded(event => {
     if (event.dimension !== 'minecraft:overworld' || !event.world) return;
     const world = event.world;
@@ -36,8 +74,7 @@
       } catch (e) {
         check('self test threw: ' + e, false);
       }
-      console.log('SELFTEST DONE failures=' + failures);
-      Utils.runAfter(20, () => Utils.runCommand('stop'));
+      integration(world);
     });
   });
 })();
