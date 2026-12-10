@@ -1,0 +1,33 @@
+name: build
+
+# Runs on every push and pull request. The headless game self test (scripts/dev_server_check.sh) needs a ModJS jar with the script-pack
+# hooks, which is not published yet, so CI covers the data validator and the Java build with its unit tests.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', 'PROJECT_STATUS.md', 'README.md', 'PLAN.md']
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate the game data
+        run: python scripts/validate_data.py
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build and test
+        working-directory: neoforge-26.2
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+      - uses: actions/upload-artifact@v5
+        with:
+          name: voidfactoryidle-neoforge-26.2
+          path: neoforge-26.2/build/libs/*.jar

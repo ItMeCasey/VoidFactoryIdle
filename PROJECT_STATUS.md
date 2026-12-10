@@ -1,48 +1,51 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-09
-Summary: Void Factory: Idle has its economy kernel, script API, game data and a Trade Terminal on NeoForge 26.2; the ModJS hooks it needs are on an unmerged ModJS branch, and the world, nodes, machines, belts and monument are not built.
-Spend: PixelLab credits for textures (planned, none used yet)
+Summary: The whole game loop is built as ModJS scripts plus a small Java kernel and verified headless (world, nodes, machines, belts, terminal and shop, expansion, monument, collapse); the custom UI shell and everything seen on a real client are not done.
+Spend: PixelLab credits for the first rejected texture drafts (30 generations); the kept art is Unify-generated and synthesized sounds, no spend
 
 ## Foundation
 - [x] Gradle module neoforge-26.2 with shared common/ and version-26.2/ source folders, builds clean (w:2)
-- [x] Unit tests for the economy, shop rules and ModJS fallback, 8 passing (w:2)
-- [ ] CI build.yml and release.yml (w:2)
+- [x] Unit tests for the kernel, shop rules and script API, 22 passing (w:2)
+- [x] CI build.yml: data validator, build and unit tests (the game self test needs a ModJS jar with the hooks) (w:2)
+- [ ] release.yml and CurseForge upload (w:2)
 - [x] GitHub repository created, public (w:1)
 - [x] Build plan written and decisions recorded (PLAN.md) (w:2)
-- [x] Headless dev-server self test printing SELFTEST DONE failures=0 (scripts/dev_server_check.sh, 6 checks so far) (w:3)
+- [x] Headless dev-server self test, scripts/dev_server_check.sh, about 90 checks, prints SELFTEST DONE failures=0 (w:4)
 
-## Economy (first task)
-- [x] EconomyState and SavedData for Coins, Astral Shards, shop purchases, Monument progress (w:3)
-- [x] Item sell values as a NeoForge data map (voidfactoryidle:sell_values) (w:2)
-- [x] Trade Terminal block, block entity and selling item handler (Capabilities.Item.BLOCK) (w:3)
-- [x] Trade Terminal menu and screen: shop list, sell slots, Sell all (w:3)
-- [ ] Trade Terminal seen on a real client (not run yet) (w:2)
-- [x] Sell multiplier, lifetime earnings, permanent upgrades, 64 bit amounts as strings (19 tests) (w:3)
-- [x] Game data JSON (items, machines, nodes, monument, upgrades, settings) with a zero-vanilla validator (w:3)
-- [ ] Shop catalog moved from Java to JSON (w:2)
-
-## World and progression
-- [ ] Zero crafting: cancel crafting menus and remove the 2x2 grid (w:3)
-- [x] Void Factory world type, 5x5 starter platform with terminal and Stone Node, ghost monument, forced chunks, verified headless (w:4)
-- [ ] Resource nodes that regenerate, manual harvest and Auto-Harvester (w:4)
-- [ ] Processing machines: Crusher, Smelter, Washer, Infuser (w:5)
-- [ ] Conveyor belts, splitters and mergers with a lightweight renderer (w:5)
-- [ ] Platform tiles bought in the shop expand the floor (w:3)
-- [~] Monument: ghost textures, 4 ghost blocks, a blueprint per section and a place function written and validated, not run; solid swap on completion, input ports and quotas not built (w:5)
-- [ ] Void Collapse prestige and Astral Shard upgrades (w:4)
-
-## ModJS-first plan phases (see PLAN.md)
-- [~] Phase 0: nine ModJS capability probes: static pass done (docs/probes.md), runtime checks pending (w:3)
-- [ ] Phase 9: custom UI shell: own hotbar, inventory, font, GUI textures, sounds (w:5)
-- [x] Item art: our 18 items registered in our namespace with ModJS Unify art (real vanilla shading, tinted); script written, not run yet (w:3)
-- [~] Block art: the 25 generated block textures are in assets and wired to 22 blocks in blocks.js, validator checks every face exists; not run in a game, washer and infuser fronts and ghost variants done, ghost blocks still to do (w:3)
-
-## Scripting (ModJS only; no recipe viewers and no KubeJS, per Casey 2026-12-09)
-- [x] ModJS VoidFactory global with read and write calls, amounts as strings (w:3)
+## Kernel (Java)
+- [x] Coins, Astral Shards, purchases, monument progress, lifetime earnings, permanent upgrades, sell multiplier as 64 bit values (strings in scripts) (w:3)
+- [x] Script API on the VoidFactory global: reads, writes, buyEntry, sellItem, penalize, collapse (w:3)
+- [x] Sell values as a NeoForge data map matching data/items.json (w:1)
+- [x] Script pack loader: ModJS loads the game's scripts from inside the mod jar (w:3)
 - [ ] VoidFactoryEvents (sold, purchased, sectionCompleted, collapsed) as a native ModJS event group (w:2)
-- [ ] ModJS events and content hooks for every system as it is added (w:3)
+
+## Game (ModJS scripts, verified headless unless noted)
+- [x] Void Factory world type, 5x5 starter platform with Trade Terminal and Stone Node, forced chunks (w:4)
+- [x] Zero crafting: no recipes at all, all loot tables empty (w:3)
+- [x] Resource nodes (6), hand harvesting and regrow timers (the click itself needs a player: not run) (w:4)
+- [x] Machines: Crusher, Washer, Smelter, Infuser with recipes from data/machines.json (w:5)
+- [x] Conveyor belt, splitter, merger, Auto-Harvester, belt speed upgrade (w:5)
+- [x] Trade Terminal: auto-sell, shop with 20 entries and 4 shard upgrades (the screen itself not seen) (w:4)
+- [x] Platform expansion in a spiral around the monument (w:3)
+- [x] Monument: ghost and solid blocks, input ports, quotas, sections turn solid, Void Harvester appears (w:5)
+- [x] Void Collapse: Astral Shards from lifetime earnings, run reset, upgrades kept, New Game Plus quotas (w:4)
+- [x] Fall penalty back to the platform (needs a player: not run) (w:1)
+- [x] Wireless Relay upgrade sells machine output with no belts (w:2)
+- [ ] Custom UI shell: own hotbar, inventory screen without a crafting grid, font, GUI textures (needs ModJS client hooks) (w:5)
+- [ ] Anything seen on a real client: HUD, terminal screen, textures, translucent ghost blocks, sounds (w:3)
+
+## Art and sound
+- [x] 25 block textures (generated, kept by Casey's decision) wired to 27 blocks (w:3)
+- [x] 18 item icons from ModJS Unify (real vanilla shading, tinted), registered in our namespace (w:3)
+- [x] 4 ghost textures, 7 sounds synthesized from scratch (w:2)
+- [ ] Item and block art reviewed in game (w:1)
+
+## ModJS dependencies
+- [x] Hooks merged and pushed to ModJS main (script packs, block entity neighbors, tick stagger, block look, fill, forceLoad, tab removal) (w:3)
+- [~] Slot rules and be.getFacing: on ModJS branch vf-slots-facing, committed, not merged or pushed; the game needs them (w:2)
+- [ ] ModJS release that includes both, so CI and players can run the game (w:2)
 
 ## Release
-- [ ] Branding, CurseForge description, wiki (Compatibility and Scripting pages) (w:3)
+- [ ] Branding, CurseForge description, wiki (w:3)
 - [ ] Command Center entry (w:1)
