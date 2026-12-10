@@ -10,7 +10,7 @@ Spend: PixelLab credits for textures (planned, none used yet)
 - [ ] CI build.yml and release.yml (w:2)
 - [x] GitHub repository created, public (w:1)
 - [x] Build plan written and decisions recorded (PLAN.md) (w:2)
-- [ ] Headless dev-server self test printing SELFTEST DONE failures=0 (w:3)
+- [x] Headless dev-server self test printing SELFTEST DONE failures=0 (scripts/dev_server_check.sh, 6 checks so far) (w:3)
 
 ## Economy (first task)
 - [x] EconomyState and SavedData for Coins, Astral Shards, shop purchases, Monument progress (w:3)
@@ -24,7 +24,7 @@ Spend: PixelLab credits for textures (planned, none used yet)
 
 ## World and progression
 - [ ] Zero crafting: cancel crafting menus and remove the 2x2 grid (w:3)
-- [ ] Custom void dimension, 5x5 starter platform with terminal and Stone Node (w:4)
+- [x] Void Factory world type, 5x5 starter platform with terminal and Stone Node, ghost monument, forced chunks, verified headless (w:4)
 - [ ] Resource nodes that regenerate, manual harvest and Auto-Harvester (w:4)
 - [ ] Processing machines: Crusher, Smelter, Washer, Infuser (w:5)
 - [ ] Conveyor belts, splitters and mergers with a lightweight renderer (w:5)

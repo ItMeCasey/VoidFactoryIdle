@@ -2,6 +2,7 @@
 // Behavior (nodes that regenerate, machines that process, belts that move items) comes in the server scripts and later steps; this file
 // only creates the blocks, their faces and their names. Data: data/blocks.json (copied here by scripts/sync_data.py). NOT RUN YET.
 
+(function () {
 const blocks = require('data/blocks.json').blocks;
 const NAMESPACE = 'voidfactoryidle';
 
@@ -25,3 +26,4 @@ StartupEvents.registry('block', event => {
     }
   });
 });
+})();

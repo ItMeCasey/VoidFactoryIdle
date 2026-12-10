@@ -66,8 +66,23 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 }
 sourceSets.main.resources.srcDir generateModMetadata
 
+// The game's ModJS scripts ship inside the jar as a script pack (modjs_pack/), loaded through ScriptManager.addRoot when the mod starts.
+// scripts/data/*.json is copied next to each script folder so require('data/...') works in startup, server and client scripts.
+tasks.named('processResources') {
+    def scriptsDir = file('../scripts')
+    ['startup_scripts', 'server_scripts', 'client_scripts'].each { folder ->
+        from(new File(scriptsDir, folder)) { into "modjs_pack/${folder}"; exclude 'data/**' }
+        from(new File(scriptsDir, 'data')) { into "modjs_pack/${folder}/data" }
+    }
+    from(new File(scriptsDir, 'assets')) { into 'modjs_pack/assets' }
+}
+
+configurations { localRuntime; runtimeClasspath.extendsFrom localRuntime }
+
 repositories { mavenCentral() }
 dependencies {
+    // ModJS runs the game's scripts; the dev runs load the jar built from ModJS main (see devlibs/)
+    fileTree('devlibs').matching { include 'modjs-*.jar' }.each { f -> localRuntime files(f) }
     testImplementation platform("org.junit:junit-bom:5.11.4")
     testImplementation "org.junit.jupiter:junit-jupiter"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"

@@ -7,6 +7,7 @@
 //
 // Data: data/items.json is copied next to this folder by scripts/sync_data.py. NOT RUN YET: ModJS is not set up for a game run.
 
+(function () {
 const data = require('data/items.json');
 
 const NAMESPACE = 'voidfactoryidle';
@@ -46,3 +47,4 @@ StartupEvents.registry('item', event => {
       .texture(UNIFY + ':item/' + unifyId(item.art.material, item.art.kind));
   });
 });
+})();

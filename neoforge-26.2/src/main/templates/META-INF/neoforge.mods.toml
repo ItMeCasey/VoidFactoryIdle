@@ -23,10 +23,10 @@ description='''${mod_description}'''
     ordering="NONE"
     side="BOTH"
 
-# ModJS scripts read the VoidFactory global while ModJS loads, so this mod is constructed first.
+# The game is ModJS scripts: this mod adds its bundled script pack and the VoidFactory global before ModJS loads, so it is constructed first.
 [[dependencies.${mod_id}]]
     modId="modjs"
-    type="optional"
+    type="required"
     versionRange="[0,)"
     ordering="BEFORE"
     side="BOTH"

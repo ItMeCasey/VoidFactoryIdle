@@ -1,5 +1,6 @@
 // The creative tab of the game, and removing everything that is not ours from the creative inventory.
 // Needs the voidfactory-hooks changes in ModJS (CreativeTab remove and removeAll); NOT RUN YET.
+(function () {
 const data = require('data/items.json');
 
 StartupEvents.registry('creative_tab', event => {
@@ -22,3 +23,4 @@ const helperIds = data.items.map(item => 'modjs:' + (function (a) {
   StartupEvents.modifyCreativeTab(tab, event => { event.removeAll(); });
 });
 StartupEvents.modifyCreativeTab('voidfactoryidle:main', event => { event.remove.apply(event, helperIds); });
+})();
