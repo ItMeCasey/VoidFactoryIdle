@@ -4,10 +4,14 @@ import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
@@ -48,6 +52,7 @@ public final class UiShell {
     public static void install() {
         NeoForge.EVENT_BUS.addListener(UiShell::onLayer);
         NeoForge.EVENT_BUS.addListener(UiShell::onScreenOpening);
+        NeoForge.EVENT_BUS.addListener(UiShell::onScreenForeground);
     }
 
     private static void onLayer(RenderGuiLayerEvent.Pre event) {
@@ -65,6 +70,46 @@ public final class UiShell {
         Player player = Minecraft.getInstance().player;
         if (player != null && event.getNewScreen() instanceof InventoryScreen && !player.hasInfiniteMaterials()) {
             event.setNewScreen(new VoidInventoryScreen(player));
+        }
+    }
+
+    private static final String SCRIPT_SCREEN = "com.itmecasey.modjs.client.ScriptContainerScreen";
+
+    /**
+     * The screens of scripted blocks (the Trade Terminal and the machines) are drawn by ModJS with grey vanilla slots. After the screen's
+     * contents are drawn, the slots are painted again in the game's own dark style, with their items on top, and the panel gets an edge.
+     */
+    private static void onScreenForeground(ScreenEvent.Render.Foreground event) {
+        Screen screen = event.getScreen();
+        if (!(screen instanceof AbstractContainerScreen<?> container) || !screen.getClass().getName().equals(SCRIPT_SCREEN)) {
+            return;
+        }
+        GuiGraphicsExtractor graphics = event.getGuiGraphics();
+        Font font = Minecraft.getInstance().font;
+        int left = container.getLeftPos();
+        int top = container.getTopPos();
+        graphics.outline(left - 1, top - 1, container.getImageWidth() + 2, container.getImageHeight() + 2, EDGE);
+        // ModJS draws the "Inventory" label in the vanilla dark grey, which is unreadable on the dark panel: draw it again in the light text
+        int labelX = (container.getImageWidth() - 176) / 2 + 8;
+        int labelY = container.getImageHeight() - 94;
+        graphics.fill(left + labelX - 1, top + labelY - 1, left + labelX + 52, top + labelY + 9, 0xFF181426);
+        graphics.text(font, Component.literal("Inventory"), left + labelX, top + labelY, TEXT, false);
+        graphics.fill(left + 7, top + 5, left + 7 + font.width(container.getTitle()) + 2, top + 15, 0xFF181426);
+        graphics.text(font, container.getTitle(), left + 8, top + 6, TEXT, false);
+        Slot hovered = container.getHoveredSlot();
+        for (Slot slot : container.getMenu().slots) {
+            int x = left + slot.x;
+            int y = top + slot.y;
+            graphics.fill(x - 1, y - 1, x + 17, y + 17, SLOT_EDGE);
+            graphics.fill(x, y, x + 16, y + 16, SLOT);
+            ItemStack stack = slot.getItem();
+            if (!stack.isEmpty()) {
+                graphics.item(stack, x, y);
+                graphics.itemDecorations(font, stack, x, y);
+            }
+            if (slot == hovered) {
+                graphics.fill(x, y, x + 16, y + 16, 0x50FFFFFF);
+            }
         }
     }
 

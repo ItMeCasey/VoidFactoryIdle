@@ -21,7 +21,15 @@
           if (worldTicks === 320 + i * 30) mc.player.setYRot(looks[i][0]), mc.player.setXRot(looks[i][1]);
           if (worldTicks === 340 + i * 30) Client.screenshot('vf_look' + i + '.png');
         }
-        if (worldTicks === 500) console.log('VF-SHOTS world done');
+        // use the Trade Terminal two blocks away, the way a right click does, and look at its screen
+        if (worldTicks === 520) {
+          mc.player.setYRot(0); mc.player.setXRot(10);
+          mc.gameMode.useItemOn(mc.player, J('net.minecraft.world.InteractionHand').MAIN_HAND,
+            new (J('net.minecraft.world.phys.BlockHitResult'))(new (J('net.minecraft.world.phys.Vec3'))(0.5, 64.5, -1.5), J('net.minecraft.core.Direction').SOUTH,
+              new (J('net.minecraft.core.BlockPos'))(0, 64, -2), false));
+        }
+        if (worldTicks === 600) Client.screenshot('vf_terminal.png');
+        if (worldTicks === 610) console.log('VF-SHOTS world done');
         return;
       }
       if (ticks === 140) Client.screenshot('vf_title.png');

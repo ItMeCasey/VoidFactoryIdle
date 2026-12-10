@@ -38,29 +38,44 @@
   };
 
   // the terminal's buttons: every shop entry, then every Astral Shard upgrade (ids 'upgrade:<id>')
-  const terminalEntries = shop.entries.map(e => ({ id: e.id, label: e.name + ' ' + e.cost }))
-    .concat(Object.keys(upgrades).map(id => ({ id: 'upgrade:' + id, label: upgrades[id].name + ' ' + upgrades[id].shardCost[0] })));
+  const terminalEntries = shop.entries.map(e => ({ id: e.id, name: e.name, cost: String(e.cost), shards: false }))
+    .concat(Object.keys(upgrades).map(id => ({ id: 'upgrade:' + id, name: upgrades[id].name, cost: String(upgrades[id].shardCost[0]), shards: true })));
 
   function terminalSlots() {
     const slots = [];
-    for (let i = 0; i < 9; i++) slots.push({ x: 54 + i * 18, y: 146 });
+    for (let i = 0; i < 9; i++) slots.push({ x: 128 + i * 18, y: 114 });
     return slots;
   }
 
+  // four columns of short names with the price at the right edge; the price is violet for Astral Shard upgrades
+  const TERMINAL_COLUMNS = [
+    [['platform_tile', 'Platform Tile'], ['belt', 'Belt (8)'], ['splitter', 'Splitter'], ['merger', 'Merger'], ['auto_harvester', 'Harvester'], ['monument_port', 'Input Port']],
+    [['stone_node', 'Stone Node'], ['sand_node', 'Sand Node'], ['iron_node', 'Iron Node'], ['copper_node', 'Copper Node'], ['crystal_node', 'Crystal Node'], ['ember_node', 'Ember Node']],
+    [['crusher', 'Crusher'], ['washer', 'Washer'], ['smelter', 'Smelter'], ['infuser', 'Infuser'], ['upgrade:wireless_relay', 'Relay'], ['upgrade:new_game_plus', 'Harder']],
+    [['monument_foundation', 'Foundation'], ['monument_pillars', 'Pillars'], ['monument_conduit_rings', 'Conduits'], ['monument_core', 'Core'], ['upgrade:belt_speed', 'Belt Speed'], ['upgrade:sell_multiplier', 'Sell Mult.']]
+  ];
+
   function terminalScreen(screen) {
-    const columns = 3, colW = 86, rowH = 14, left = 8, top = 20;
-    screen.size(270, 252);
-    screen.text('Trade Terminal', { x: 8, y: 6, left: true, color: 0x404040 });
-    terminalEntries.forEach((entry, i) => {
-      const col = i % columns, row = Math.floor(i / columns);
-      screen.button(entry.label, { id: entry.id, x: left + col * (colW + 2), y: top + row * rowH, width: colW, height: rowH - 1 });
+    const colW = 104, rowH = 13, gap = 2, left = 8, top = 18;
+    screen.size(left * 2 + 4 * colW + 3 * gap, 232);
+    screen.background(0x181426);   // a color without the alpha byte: ModJS adds it
+    screen.text('Trade Terminal', { x: 8, y: 6, left: true, color: 0xE8ECF2 });
+    const byId = {};
+    terminalEntries.forEach(e => { byId[e.id] = e; });
+    TERMINAL_COLUMNS.forEach((column, c) => {
+      column.forEach((cell, r) => {
+        const entry = byId[cell[0]];
+        if (!entry) { console.log('Void Factory: the terminal layout names an entry that does not exist: ' + cell[0]); return; }
+        screen.button(cell[1] + ' ' + entry.cost, { id: entry.id, x: left + c * (colW + gap), y: top + r * rowH, width: colW, height: rowH - 1 });
+      });
     });
   }
 
   function machineScreen(name) {
     return function (screen) {
-      screen.text(name, { x: 8, y: 6, left: true, color: 0x404040 });
-      screen.bar({ value: 'progress', max: 'max', x: 84, y: 38, width: 28, height: 8, color: 0x35B6C4 });
+      screen.background(0x181426);
+      screen.text(name, { x: 8, y: 6, left: true, color: 0xE8ECF2 });
+      screen.bar({ value: 'progress', max: 'max', x: 84, y: 38, width: 28, height: 8, color: 0x35B6C4, background: 0x2A2640 });
     };
   }
 
