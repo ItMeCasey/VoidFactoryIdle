@@ -1,5 +1,5 @@
-// Manual speed up: an idle game still lets the player push it along by hand. Left-click a node and its next harvest comes closer
-// (and harvests at once when it gets there); left-click a machine that is working and it jumps ahead one second. A short cooldown
+// Manual speed up: an idle game still lets the player push it along by hand. Right-click a node (empty hand) and its next harvest comes closer;
+// crouch and right-click a machine that is working and it jumps ahead one second. Left-click stays for picking blocks up. A short cooldown
 // per block keeps a held button from beating the factory outright. Numbers: data/settings.json "manual".
 // A module (lib/): loaded with require('lib/manual').
 const logistics = require('lib/logistics');
