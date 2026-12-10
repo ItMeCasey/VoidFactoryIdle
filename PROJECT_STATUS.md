@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-09
+Updated: 2026-12-10
 Summary: The whole game loop is built as ModJS scripts plus a small Java kernel and verified headless (world, nodes, machines, belts, terminal and shop, expansion, monument, collapse); the custom UI shell and everything seen on a real client are not done.
 Spend: PixelLab credits for the first rejected texture drafts (30 generations); the kept art is Unify-generated and synthesized sounds, no spend
 
@@ -43,8 +43,8 @@ Spend: PixelLab credits for the first rejected texture drafts (30 generations); 
 
 ## ModJS dependencies
 - [x] Hooks merged and pushed to ModJS main (script packs, block entity neighbors, tick stagger, block look, fill, forceLoad, tab removal) (w:3)
-- [~] Slot rules, be.getFacing and title screen button sprites: on ModJS branch vf-slots-facing, committed, not merged or pushed; the game needs them (w:2)
-- [ ] ModJS release that includes both, so CI and players can run the game (w:2)
+- [x] Slot rules, be.getFacing and title screen button sprites merged and pushed to ModJS main (w:2)
+- [x] ModJS 2026.12.4 released (GitHub prerelease and CurseForge file id 10182264, NeoForge 26.2) with every hook the game needs (w:2)
 
 ## Release
 - [ ] Branding, CurseForge description, wiki (w:3)

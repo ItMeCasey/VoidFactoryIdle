@@ -22,8 +22,7 @@ common/ version-26.2/      the Java kernel: Coins, Shards, purchases, progress a
 neoforge-26.2/             the NeoForge build; the scripts ship inside the jar and ModJS loads them as a script pack
 ```
 
-Needs ModJS with script packs, slot rules and `be.getFacing()` (ModJS main has the first; the others are on its branch
-`vf-slots-facing`, not merged yet). See `PROJECT_STATUS.md`.
+Needs ModJS 2026.12.4 or newer (script packs, slot rules, `be.getFacing()`, title screen button sprites). See `PROJECT_STATUS.md`.
 
 ## Working on it
 
