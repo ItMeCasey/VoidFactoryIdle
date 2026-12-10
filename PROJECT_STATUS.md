@@ -53,6 +53,11 @@ Spend: PixelLab credits for the first rejected texture drafts (30 generations); 
 - [x] Tests for every new system: unit tests, self test (about 200 checks incl. all 30 recipes, skills, research), and real-client frames of every screen (w:3)
 - [ ] Gallery, banners and wiki refreshed for the finished game (last step) (w:2)
 
+## More depth (second pass)
+- [x] New Game asks only for a name, always a Void Factory world on the void platform, no other choices (w:3)
+- [x] Tier 6: Aether Node, Aether chain, Singularity Core in the monument core; Centrifuge with two output slots and byproducts; 2 research nodes (w:4)
+- [x] Item mastery: levels from items sold, extra pay per level, HUD list, announcements, tested (w:3)
+
 ## ModJS dependencies
 - [x] Hooks merged and pushed to ModJS main (script packs, block entity neighbors, tick stagger, block look, fill, forceLoad, tab removal) (w:3)
 - [x] Slot rules, be.getFacing and title screen button sprites merged and pushed to ModJS main (w:2)

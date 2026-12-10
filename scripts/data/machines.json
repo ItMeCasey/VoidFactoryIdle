@@ -122,6 +122,21 @@
             }
           ],
           "ticks": 120
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:aether_mote",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:aether_dust",
+              "count": 1
+            }
+          ],
+          "ticks": 150
         }
       ]
     },
@@ -282,6 +297,21 @@
             }
           ],
           "ticks": 100
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:slag",
+              "count": 4
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:refined_stone",
+              "count": 2
+            }
+          ],
+          "ticks": 80
         }
       ]
     },
@@ -325,6 +355,25 @@
             }
           ],
           "ticks": 160
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:aether_dust",
+              "count": 2
+            },
+            {
+              "id": "voidfactoryidle:rare_earth",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:aether_crystal",
+              "count": 1
+            }
+          ],
+          "ticks": 240
         }
       ]
     },
@@ -535,6 +584,106 @@
             }
           ],
           "ticks": 300
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:aether_crystal",
+              "count": 1
+            },
+            {
+              "id": "voidfactoryidle:void_core",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:singularity_core",
+              "count": 1
+            }
+          ],
+          "ticks": 400
+        }
+      ]
+    },
+    "centrifuge": {
+      "name": "Centrifuge",
+      "recipes": [
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:iron_dust",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:clean_iron_dust",
+              "count": 1
+            },
+            {
+              "id": "voidfactoryidle:slag",
+              "count": 1
+            }
+          ],
+          "ticks": 80
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:copper_dust",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:clean_copper_dust",
+              "count": 1
+            },
+            {
+              "id": "voidfactoryidle:slag",
+              "count": 1
+            }
+          ],
+          "ticks": 80
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:tin_dust",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:clean_tin_dust",
+              "count": 1
+            },
+            {
+              "id": "voidfactoryidle:slag",
+              "count": 1
+            }
+          ],
+          "ticks": 100
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:silver_dust",
+              "count": 2
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:clean_silver_dust",
+              "count": 2
+            },
+            {
+              "id": "voidfactoryidle:rare_earth",
+              "count": 1
+            }
+          ],
+          "ticks": 200
         }
       ]
     }

@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
  * because ModJS screens only know plain labels; {@link UiShell} swaps each such button for this class.
  */
 final class TerminalButton extends Button.Plain {
-    private static final int ICON = 12;
+    private static final int ICON = 11;
     private static final int PRICE_COIN = 0xFFF2A03D;
     private static final int PRICE_SHARDS = 0xFF8A5CFF;
     private static final int PRICE_RESEARCH = 0xFF35B6C4;

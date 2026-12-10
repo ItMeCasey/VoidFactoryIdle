@@ -119,6 +119,24 @@
     },
     "voidfactoryidle:void_core": {
       "coins": 1800
+    },
+    "voidfactoryidle:aether_mote": {
+      "coins": 300
+    },
+    "voidfactoryidle:aether_dust": {
+      "coins": 680
+    },
+    "voidfactoryidle:slag": {
+      "coins": 2
+    },
+    "voidfactoryidle:rare_earth": {
+      "coins": 90
+    },
+    "voidfactoryidle:aether_crystal": {
+      "coins": 1700
+    },
+    "voidfactoryidle:singularity_core": {
+      "coins": 12000
     }
   }
 }

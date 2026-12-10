@@ -62,10 +62,13 @@
     [1120, mc => useBlock(mc, 1, 64, 1)],
     [1190, mc => Client.screenshot('vf_machine_alloy_furnace.png')],
     [1200, mc => mc.gui.setScreen(null)],
-    [1210, mc => mc.pauseGame(false)],
-    [1280, mc => Client.screenshot('vf_pause.png')],
-    [1290, mc => mc.gui.setScreen(null)],
-    [1300, mc => console.log('VF-SHOTS world done')]
+    [1205, mc => useBlock(mc, 2, 64, 0)],
+    [1250, mc => Client.screenshot('vf_machine_centrifuge.png')],
+    [1255, mc => mc.gui.setScreen(null)],
+    [1260, mc => mc.pauseGame(false)],
+    [1320, mc => Client.screenshot('vf_pause.png')],
+    [1330, mc => mc.gui.setScreen(null)],
+    [1340, mc => console.log('VF-SHOTS world done')]
   ];
   // the menu schedule
   const menu = [

@@ -71,3 +71,13 @@ cost and state). Skills have a screen opened with a key and level pills on the H
 3. Skills engine and effects. 4. Data: new nodes, items, machines, recipes, sell values, monument quotas. 5. New machine blocks and textures.
 6. Research tree, Research Lab and shop gating. 7. UI states and screens. 8. Tests for every system, headless and on a real client.
 9. Gallery, banners and wiki last, once the game is complete.
+
+## 6. Second pass: more depth
+
+- **Tier 6 and byproducts:** an Aether Node (tier 6) and the Centrifuge, which splits dust into a product and a byproduct (machines can now
+  have two outputs). Slag is a cheap byproduct the Smelter turns back into refined stone; Rare Earth comes from silver and, with Aether Dust,
+  makes Aether Crystals in the Infuser. The Void Reactor turns an Aether Crystal and a Void Core into a Singularity Core, which the monument core
+  now asks for. Two new research nodes (Centrifugation, Aether Tuning) gate them.
+- **Item mastery:** every item has a Mastery level from how many of it were sold (level n at 25 * n^2 sold, up to 20); each level pays 0.5%
+  more for that item. Mastery shows on the HUD for the four most sold items, and levels are announced on the action bar.
+- **New game:** the New Game screen asks only for a name and always makes a Void Factory world.

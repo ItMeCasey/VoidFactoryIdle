@@ -45,7 +45,7 @@
 
   // The terminal panel: four columns of buttons. ModJS puts the player's inventory at (width - 176) / 2 + 8, and the sell slots use the same
   // left edge so the two rows line up.
-  const TERMINAL = { colW: 104, rowH: 13, gap: 2, left: 8, top: 18, rows: 8, height: 240 };
+  const TERMINAL = { colW: 104, rowH: 12, gap: 2, left: 8, top: 18, rows: 9, height: 244 };
   TERMINAL.width = TERMINAL.left * 2 + 4 * TERMINAL.colW + 3 * TERMINAL.gap;
   TERMINAL.sellY = TERMINAL.top + TERMINAL.rows * TERMINAL.rowH + 4;
   const SLOT_LEFT = Math.floor((TERMINAL.width - 176) / 2) + 8;
@@ -64,15 +64,15 @@
   const TERMINAL_COLUMNS = [
     [nodeCell('stone', 'Stone', 'Rubble'), nodeCell('sand', 'Sand', 'Sand Piles'), nodeCell('iron', 'Iron', 'Iron Chunks'), nodeCell('copper', 'Copper', 'Copper Chunks'),
      nodeCell('carbon', 'Carbon', 'Carbon Lumps'), nodeCell('tin', 'Tin', 'Tin Chunks'), nodeCell('crystal', 'Crystal', 'Crystal Shards', 'slowly'),
-     nodeCell('silver', 'Silver', 'Silver Chunks', 'slowly')],
+     nodeCell('silver', 'Silver', 'Silver Chunks', 'slowly'), nodeCell('ember', 'Ember', 'Ember Dust', 'very slowly')],
     [['platform_tile', 'Platform', 'platform_tile', 'Adds a tile to your platform. Each one costs a little more than the last.'],
      ['belt', 'Belt (8)', 'conveyor_belt', 'Eight conveyor belts. They carry items one block in the direction they face.'],
      ['splitter', 'Splitter', 'splitter', 'Sends the items it gets out to its left and right in turn.'],
      ['merger', 'Merger', 'merger', 'Joins two belts into one.'],
      ['monument_port', 'Port', 'monument_port', 'Takes the items a bought, unfinished monument section still needs.'],
      ['research_lab', 'Lab', 'research_lab', 'Turns lenses, crystal dust, circuits and more into Research Points. Research unlocks machines and bonuses.'],
-     nodeCell('ember', 'Ember', 'Ember Dust', 'very slowly'),
-     nodeCell('void', 'Void', 'Void Shards', 'very slowly')],
+     nodeCell('void', 'Void', 'Void Shards', 'very slowly'),
+     nodeCell('aether', 'Aether', 'Aether Motes', 'extremely slowly')],
     [['crusher', 'Crusher', 'crusher', 'Crushes raw materials into dust.'],
      ['washer', 'Washer', 'washer', 'Washes dust into clean dust.'],
      ['smelter', 'Smelter', 'smelter', 'Smelts dust into plates and refined stone.'],
@@ -80,7 +80,8 @@
      ['alloy_furnace', 'Alloys', 'alloy_furnace', 'Alloy Furnace. Melts two plates into bronze, steel or electrum.'],
      ['press', 'Press', 'press', 'Presses plates and ingots into gears, sheets and beams.'],
      ['assembler', 'Assembly', 'assembler', 'Builds machine cores, circuits and data chips from three parts.'],
-     ['void_reactor', 'Reactor', 'void_reactor', 'Void Reactor. Turns void dust and ember alloy into void cores.']],
+     ['void_reactor', 'Reactor', 'void_reactor', 'Void Reactor. Turns void dust and ember alloy into void cores, and void cores into singularity cores.'],
+     ['centrifuge', 'Centrifuge', 'centrifuge', 'Splits dust into a product and a byproduct: slag, or rare earth from silver.']],
     [['monument_foundation', 'Foundation', 'monument_foundation', 'Monument section 1. Buy it, then feed its quota into Monument Ports.'],
      ['monument_pillars', 'Pillars', 'monument_pillar', 'Monument section 2. Needs the Foundation.'],
      ['monument_conduit_rings', 'Conduits', 'monument_conduit_ring', 'Monument section 3. Needs the Pillars.'],

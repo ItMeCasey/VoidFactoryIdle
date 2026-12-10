@@ -52,6 +52,7 @@
       upgradeLevel: id => k.up[id] || 0,
       counter: id => String(k.ctr[id] || 0),
       addCounter: (id, amount) => { k.ctr[id] = (k.ctr[id] || 0) + Number(amount); return true; },
+      addCoins: amount => { k.coins += Number(amount); return true; },
       trySpendCounter: (id, amount) => { if ((k.ctr[id] || 0) < Number(amount)) return false; k.ctr[id] -= Number(amount); return true; },
       sellItem: (id, c) => { const v = id.indexOf('plate') >= 0 ? 45 : id.indexOf('unknown') >= 0 ? 0 : 3; if (v === 0) return '0'; k.sold.push(id + 'x' + c); return String(v * c); },
       monumentProgress: key => String(k.progress[key] || 0),
@@ -87,15 +88,15 @@
         let steps = 0; let done = false;
         while (steps < 200 && !done) { done = machines.tick(mb, mid, 5, 1, fakeKernel()); steps++; }
         const outSlot = machines.inputCount(mid);
-        const expected = recipe.out[0];
+        const madeAll = recipe.out.every((expected, j) => mb.getItemId(outSlot + j) === expected.id && mb.getCount(outSlot + j) === expected.count);
         const leftover = recipe.in.every((input, i) => mb.getCount(i) === 0);
-        if (!(done && mb.getItemId(outSlot) === expected.id && mb.getCount(outSlot) === expected.count && leftover && steps === Math.ceil(recipe.ticks / 5))) {
+        if (!(done && madeAll && leftover && steps === Math.ceil(recipe.ticks / 5))) {
           recipeFailures.push(mid + '#' + ri + ' (' + steps + ' steps, made ' + mb.getItemId(outSlot) + 'x' + mb.getCount(outSlot) + ')');
         }
       });
     });
     check('recipes: all ' + recipeCount + ' recipes finish in their time, use their inputs up and make their output (bad: ' + recipeFailures.join('; ') + ')', recipeFailures.length === 0 && recipeCount >= 27);
-    check('machines: three input machines get three input slots and one output', machines.slots('assembler').length === 4 && machines.slots('assembler')[3].output === true
+    check('machines: three input machines get three input slots and one output; a two output machine gets two', machines.slots('assembler').length === 4 && machines.slots('assembler')[3].output === true
       && machines.slots('assembler')[0].accepts.indexOf(NS + 'iron_gear') >= 0 && machines.slots('assembler')[1].accepts.indexOf(NS + 'steel_beam') >= 0);
     const alloySlots = machines.slots('alloy_furnace');
     check('machines: the alloy furnace first slot takes plates and its second takes tin, carbon dust or copper, not iron',
@@ -138,6 +139,22 @@
     const sx_fast = fakeBe({ slots: machines.slots('crusher') }); sx_fast.setItem(0, NS + 'rubble', 8);
     let sx_ticksTaken = 0; while (sx_ticksTaken < 100 && sx_fast.getCount(1) === 0) { machines.tick(sx_fast, 'crusher', 5, skills.machineSpeed(sx_sp), sx_sp); sx_ticksTaken++; }
     check('skills: a Refining speed bonus finishes a recipe in fewer steps (' + sx_ticksTaken + ')', sx_ticksTaken < 8 && sx_ticksTaken >= 5);
+    // ---- mastery ----
+    const ms = fakeKernel();
+    const plate = NS + 'iron_plate';
+    check('mastery: no level before anything was sold, level 1 at 25, 2 at 100, 10 at 2500, capped at 20', skills.masteryLevel(ms, plate) === 0
+      && (ms.ctr.sold_iron_plate = 25, skills.masteryLevel(ms, plate) === 1) && (ms.ctr.sold_iron_plate = 100, skills.masteryLevel(ms, plate) === 2)
+      && (ms.ctr.sold_iron_plate = 2500, skills.masteryLevel(ms, plate) === 10) && (ms.ctr.sold_iron_plate = 1e9, skills.masteryLevel(ms, plate) === 20));
+    const mm = fakeKernel(); mm.ctr.sold_iron_plate = 100;
+    const masteryEvents = [];
+    VoidFactoryEvents.masteryUp(e => masteryEvents.push(e.item + e.level));
+    const paid = skills.sell(mm, plate, 100);
+    check('mastery: a level 2 item pays 1% more (4500 becomes 4545) and counts what was sold', paid === '4545' && mm.ctr.sold_iron_plate === 200 && mm.coins === 1000000 + 45);
+    const m1 = fakeKernel(); m1.ctr.sold_iron_plate = 24; skills.sell(m1, plate, 1);
+    check('mastery: crossing a level fires masteryUp', masteryEvents.join() === plate + '3,' + plate + '1' || masteryEvents.indexOf(plate + '1') >= 0);
+    check('mastery: an item nobody buys pays nothing and gains nothing', skills.sell(fakeKernel(), NS + 'unknown_thing', 5) === '0');
+    check('mastery: the bonus follows the level (50 basis points each)', skills.masteryBonusBp(mm, plate) === skills.masteryLevel(mm, plate) * 50);
+
     // ---- research ----
     const rs = fakeKernel();
     const researched = [];

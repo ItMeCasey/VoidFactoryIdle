@@ -179,6 +179,10 @@
         {
           "id": "voidfactoryidle:void_core",
           "count": 300
+        },
+        {
+          "id": "voidfactoryidle:singularity_core",
+          "count": 40
         }
       ],
       "unlocksMachine": null,

@@ -299,6 +299,30 @@
         "id": "voidfactoryidle:research_lab",
         "count": 1
       }
+    },
+    {
+      "id": "centrifuge",
+      "name": "Centrifuge",
+      "cost": 18000,
+      "kind": "item",
+      "repeatable": true,
+      "requiresResearch": "ind_centrifuge",
+      "gives": {
+        "id": "voidfactoryidle:centrifuge",
+        "count": 1
+      }
+    },
+    {
+      "id": "aether_node",
+      "name": "Aether Node",
+      "cost": 400000,
+      "kind": "item",
+      "repeatable": true,
+      "requiresResearch": "ind_aether",
+      "gives": {
+        "id": "voidfactoryidle:aether_node",
+        "count": 1
+      }
     }
   ]
 }

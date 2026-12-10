@@ -26,5 +26,10 @@
       "coinsPerXp": 10,
       "sellBpPerLevel": 50
     }
+  },
+  "mastery": {
+    "itemsPerLevelBase": 25,
+    "maxLevel": 20,
+    "bpPerLevel": 50
   }
 }

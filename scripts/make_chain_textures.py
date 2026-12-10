@@ -44,6 +44,7 @@ NODES = {
     "carbon_node": ("iron_node", [(0.0, (14, 14, 20)), (0.15, (22, 22, 30)), (0.4, (58, 60, 74)), (0.75, (96, 100, 120)), (1.0, (150, 156, 176))]),
     "tin_node": ("iron_node", [(0.0, (22, 26, 34)), (0.15, (34, 40, 52)), (0.4, (120, 134, 150)), (0.75, (190, 202, 214)), (1.0, (240, 246, 250))]),
     "silver_node": ("copper_node", [(0.0, (22, 26, 36)), (0.2, (36, 42, 58)), (0.45, (120, 140, 176)), (0.75, (200, 214, 240)), (1.0, (255, 255, 255))]),
+    "aether_node": ("crystal_node", [(0.0, (14, 24, 34)), (0.2, (24, 44, 62)), (0.45, (90, 170, 210)), (0.75, (170, 236, 255)), (1.0, (255, 250, 220))]),
     "void_node": ("crystal_node", [(0.0, (10, 6, 22)), (0.2, (24, 12, 52)), (0.45, (92, 40, 190)), (0.75, (170, 96, 255)), (1.0, (240, 200, 255))]),
 }
 
@@ -127,6 +128,23 @@ def void_reactor():
     return im
 
 
+def centrifuge():
+    im = load("machine_casing")
+    rect(im, 2, 2, 13, 13, DARK)
+    cx, cy = 7.5, 7.5
+    for y in range(16):
+        for x in range(16):
+            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            if 4.6 <= d <= 5.6:
+                px(im, x, y, STEEL)
+            elif d < 4.6:
+                px(im, x, y, (30, 34, 52))
+    for (x, y) in ((7, 4), (8, 4), (7, 11), (8, 11), (4, 7), (4, 8), (11, 7), (11, 8)):
+        px(im, x, y, AMBER)
+    rect(im, 7, 7, 8, 8, (210, 220, 236))
+    return im
+
+
 def research_lab():
     im = load("machine_casing")
     rect(im, 2, 3, 13, 11, DARK)
@@ -145,9 +163,9 @@ def main():
     for name, (source, stops) in NODES.items():
         recolor(load(source), stops).save(DIR / f"{name}.png")
     for name, draw in (("alloy_furnace_front", alloy_furnace), ("press_front", press), ("assembler_front", assembler),
-                       ("void_reactor_front", void_reactor), ("research_lab_front", research_lab)):
+                       ("void_reactor_front", void_reactor), ("research_lab_front", research_lab), ("centrifuge_front", centrifuge)):
         draw().save(DIR / f"{name}.png")
-    print("wrote", len(NODES), "node textures and 5 machine fronts")
+    print("wrote", len(NODES), "node textures and 6 machine fronts")
 
 
 if __name__ == "__main__":

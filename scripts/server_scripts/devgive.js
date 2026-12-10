@@ -19,5 +19,7 @@
     event.runCommand('setblock 1 64 1 voidfactoryidle:alloy_furnace');
     event.runCommand('setblock 2 64 1 voidfactoryidle:assembler');
     event.runCommand('setblock 0 64 1 voidfactoryidle:research_lab');
+    event.runCommand('setblock 2 64 0 voidfactoryidle:centrifuge');
+    ['rubble:80', 'iron_dust:40', 'silver_dust:30'].forEach(x => VoidFactory.addCounter('sold_' + x.split(':')[0], String(Number(x.split(':')[1]) * 10)));   // some Mastery to show
   });
 })();

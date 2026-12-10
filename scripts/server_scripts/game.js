@@ -10,6 +10,7 @@
   const research = require('lib/research');
   const shop = require('lib/shop');
   const upgradesData = require('data/upgrades.json').upgrades;
+  const itemsData = require('data/items.json').items;
   const monumentLib = require('lib/monument');
   const settings = require('data/settings.json');
   const monument = require('data/monument.json');
@@ -27,6 +28,7 @@
   function notice(text) { Utils.runCommand('title @a actionbar {"text":"' + text + '","color":"gold"}'); }
   events.api.levelUp(e => notice(skills.data.skills[e.skill].name + ' level ' + e.level));
   events.api.researched(e => notice('Research finished: ' + e.name));
+  events.api.masteryUp(e => notice('Mastery ' + e.level + ': ' + (itemsData.find(i => i.id === e.item) || { name: e.item }).name));
 
   const NS = 'voidfactoryidle:';
   const FLOOR_Y = 63;
@@ -91,6 +93,7 @@
     });
     Object.keys(upgradesData).forEach(id => { if (VoidFactory.upgradeLevel(id) >= upgradesData[id].maxLevel) owned.push('upgrade:' + id); });
     return {
+      mastery: itemsData.map(i => ({ name: i.name, level: skills.masteryLevel(VoidFactory, i.id) })).filter(m => m.level > 0).sort((a, b) => b.level - a.level).slice(0, 4),
       owned: owned.join(','), locked: locked.join(','), rp: VoidFactory.counter('rp'),
       tile: shop.priceOf(shop.byId('platform_tile'), VoidFactory),
       skills: skills.names.map(n => ({ id: n, name: skills.data.skills[n].name, level: skills.level(VoidFactory, n), pct: Math.round(100 * skills.progress(VoidFactory, n)) })),

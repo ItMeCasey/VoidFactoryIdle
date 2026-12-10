@@ -119,6 +119,18 @@
           "weight": 1
         }
       ]
+    },
+    "aether_node": {
+      "name": "Aether Node",
+      "tier": 6,
+      "regenTicks": 700,
+      "yield": [
+        {
+          "id": "voidfactoryidle:aether_mote",
+          "count": 1,
+          "weight": 1
+        }
+      ]
     }
   }
 }

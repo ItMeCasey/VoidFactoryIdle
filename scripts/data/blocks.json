@@ -370,6 +370,27 @@
         "top": "voidfactoryidle:block/machine_top",
         "bottom": "voidfactoryidle:block/machine_casing"
       }
+    },
+    {
+      "id": "voidfactoryidle:aether_node",
+      "name": "Aether Node",
+      "kind": "node",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/aether_node"
+      }
+    },
+    {
+      "id": "voidfactoryidle:centrifuge",
+      "name": "Centrifuge",
+      "kind": "machine",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/centrifuge_front",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/machine_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      }
     }
   ]
 }

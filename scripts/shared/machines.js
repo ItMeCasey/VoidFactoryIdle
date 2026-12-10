@@ -8,6 +8,13 @@ const skills = require('lib/skills');
 const AIR = 'minecraft:air';
 const STACK = 64;
 
+// a machine has as many output slots as its recipe with the most outputs (a Centrifuge splits one input into a product and a byproduct)
+function outputCount(m) {
+  let n = 1;
+  m.recipes.forEach(r => { if (r.out.length > n) n = r.out.length; });
+  return n;
+}
+
 function inputCount(m) {
   let n = 1;
   m.recipes.forEach(r => { if (r.in.length > n) n = r.in.length; });
@@ -28,19 +35,23 @@ exports.slots = function (machineId) {
     m.recipes.forEach(r => { if (r.in.length > i && accepts.indexOf(r.in[i].id) < 0) accepts.push(r.in[i].id); });
     slots.push({ x: xs[i], y: 35, accepts: accepts });
   }
-  slots.push({ x: 116, y: 35, output: true });
+  for (let j = 0; j < outputCount(m); j++) slots.push({ x: 116 + j * 24, y: 35, output: true });
   return slots;
 };
 
 exports.inputCount = function (machineId) { return inputCount(machines[machineId]); };
+exports.outputCount = function (machineId) { return outputCount(machines[machineId]); };
 
 function matches(be, recipe, outSlot) {
   for (let i = 0; i < recipe.in.length; i++) {
     if (be.getItemId(i) !== recipe.in[i].id || be.getCount(i) < recipe.in[i].count) return false;
   }
-  const out = recipe.out[0];
-  const have = be.getCount(outSlot);
-  return have === 0 || (be.getItemId(outSlot) === out.id && have + out.count <= STACK);
+  for (let j = 0; j < recipe.out.length; j++) {
+    const out = recipe.out[j];
+    const have = be.getCount(outSlot + j);
+    if (!(have === 0 || (be.getItemId(outSlot + j) === out.id && have + out.count <= STACK))) return false;
+  }
+  return true;
 }
 
 // pushes the output slot out of the back; returns how many items left the machine
@@ -62,11 +73,19 @@ exports.eject = function (be, outSlot, kernel) {
   return 0;
 };
 
+// pushes every output slot out of the back
+exports.ejectAll = function (be, firstOut, outs, kernel) {
+  let moved = 0;
+  for (let j = 0; j < outs; j++) moved += exports.eject(be, firstOut + j, kernel);
+  return moved;
+};
+
 // one tick of work: `dt` is the number of game ticks since the last call, `speed` a multiplier
 exports.tick = function (be, machineId, dt, speed, kernel) {
   const m = machines[machineId];
   const outSlot = inputCount(m);
-  exports.eject(be, outSlot, kernel);
+  const outs = outputCount(m);
+  exports.ejectAll(be, outSlot, outs, kernel);
   let r = -1;
   for (let i = 0; i < m.recipes.length; i++) {
     if (matches(be, m.recipes[i], outSlot)) { r = i; break; }
@@ -87,11 +106,10 @@ exports.tick = function (be, machineId, dt, speed, kernel) {
   const progress = be.getValue('progress') + step;
   if (progress >= recipe.ticks) {
     for (let i = 0; i < recipe.in.length; i++) be.shrink(i, recipe.in[i].count);
-    const out = recipe.out[0];
-    be.setItem(outSlot, out.id, be.getCount(outSlot) + out.count);
+    recipe.out.forEach((out, j) => be.setItem(outSlot + j, out.id, be.getCount(outSlot + j) + out.count));
     be.setValue('progress', 0);
     skills.crafted(kernel, recipe.ticks);
-    exports.eject(be, outSlot, kernel);
+    exports.ejectAll(be, outSlot, outs, kernel);
     return true;
   }
   be.setValue('progress', progress);

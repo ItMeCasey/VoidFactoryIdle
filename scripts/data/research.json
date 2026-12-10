@@ -12,7 +12,10 @@
     "voidfactoryidle:circuit": 30,
     "voidfactoryidle:machine_core": 40,
     "voidfactoryidle:data_chip": 80,
-    "voidfactoryidle:void_core": 120
+    "voidfactoryidle:void_core": 120,
+    "voidfactoryidle:rare_earth": 4,
+    "voidfactoryidle:aether_crystal": 150,
+    "voidfactoryidle:singularity_core": 400
   },
   "nodes": [
     {
@@ -59,6 +62,31 @@
         "ind_assembly"
       ],
       "unlocks": "void_reactor"
+    },
+    {
+      "id": "ind_centrifuge",
+      "name": "Centrifugation",
+      "branch": "industry",
+      "cost": 200,
+      "icon": "centrifuge",
+      "tip": "Unlocks the Centrifuge in the shop. It splits dust into a product and a byproduct.",
+      "requires": [
+        "ind_assembly"
+      ],
+      "unlocks": "centrifuge"
+    },
+    {
+      "id": "ind_aether",
+      "name": "Aether Tuning",
+      "branch": "industry",
+      "cost": 900,
+      "icon": "aether_node",
+      "tip": "Unlocks the Aether Node in the shop.",
+      "requires": [
+        "ind_void",
+        "ind_centrifuge"
+      ],
+      "unlocks": "aether_node"
     },
     {
       "id": "auto_oc1",

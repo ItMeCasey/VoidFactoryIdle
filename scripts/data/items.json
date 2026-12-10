@@ -399,6 +399,66 @@
         "material": "void_core",
         "kind": "gem"
       }
+    },
+    {
+      "id": "voidfactoryidle:aether_mote",
+      "name": "Aether Mote",
+      "tier": "raw",
+      "value": 300,
+      "art": {
+        "material": "aether",
+        "kind": "shard"
+      }
+    },
+    {
+      "id": "voidfactoryidle:aether_dust",
+      "name": "Aether Dust",
+      "tier": "crushed",
+      "value": 680,
+      "art": {
+        "material": "aether",
+        "kind": "dust"
+      }
+    },
+    {
+      "id": "voidfactoryidle:slag",
+      "name": "Slag",
+      "tier": "crushed",
+      "value": 2,
+      "art": {
+        "material": "slag",
+        "kind": "dust"
+      }
+    },
+    {
+      "id": "voidfactoryidle:rare_earth",
+      "name": "Rare Earth",
+      "tier": "crushed",
+      "value": 90,
+      "art": {
+        "material": "rare_earth",
+        "kind": "clump"
+      }
+    },
+    {
+      "id": "voidfactoryidle:aether_crystal",
+      "name": "Aether Crystal",
+      "tier": "refined",
+      "value": 1700,
+      "art": {
+        "material": "aether",
+        "kind": "gem"
+      }
+    },
+    {
+      "id": "voidfactoryidle:singularity_core",
+      "name": "Singularity Core",
+      "tier": "refined",
+      "value": 12000,
+      "art": {
+        "material": "singularity",
+        "kind": "gem"
+      }
     }
   ],
   "colors": {
@@ -423,6 +483,10 @@
     "machine_core": "#D0A23A",
     "circuit": "#3DAE6B",
     "data": "#35B6C4",
-    "void_core": "#8A5CFF"
+    "void_core": "#8A5CFF",
+    "aether": "#B8F0FF",
+    "slag": "#4A4650",
+    "rare_earth": "#C06AD0",
+    "singularity": "#7A2CF0"
   }
 }

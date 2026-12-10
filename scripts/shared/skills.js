@@ -61,9 +61,27 @@ exports.harvested = function (kernel, tier, count) { exports.addXp(kernel, 'harv
 exports.crafted = function (kernel, ticks) { exports.addXp(kernel, 'refining', data.skills.refining.xpBase + Math.floor(ticks / data.skills.refining.xpPerTicks)); };
 exports.moved = function (kernel, count) { exports.addXp(kernel, 'logistics', count * data.skills.logistics.xpPerItem); };
 
-// kernel.sellItem with the sold event and Trading experience: returns the Coins credited as text ('0' when nothing sold)
+// ---- item mastery: every item gets a level from how many have been sold, and each level pays a little more for that item ----
+function masteryId(item) { return 'sold_' + item.split(':').pop(); }
+exports.sold = function (kernel, item) { return kernel && kernel.counter ? Number(kernel.counter(masteryId(item))) : 0; };
+exports.masteryLevel = function (kernel, item) {
+  const m = data.mastery;
+  return Math.min(m.maxLevel, Math.floor(Math.sqrt(exports.sold(kernel, item) / m.itemsPerLevelBase)));
+};
+exports.masteryBonusBp = function (kernel, item) { return exports.masteryLevel(kernel, item) * data.mastery.bpPerLevel; };
+
+// kernel.sellItem with the sold event, the item's Mastery bonus and Trading experience: returns the Coins credited as text ('0' when nothing sold)
 exports.sell = function (kernel, item, count) {
-  const coins = events.sellItem(kernel, item, count);
-  if (coins !== '0') exports.addXp(kernel, 'trading', Math.max(1, Math.ceil(Number(coins) / data.skills.trading.coinsPerXp)));
+  const before = exports.masteryLevel(kernel, item);
+  let coins = events.sellItem(kernel, item, count);
+  if (coins === '0') return coins;
+  const bonus = Math.floor(Number(coins) * before * data.mastery.bpPerLevel / 10000);
+  if (bonus > 0 && kernel.addCoins && kernel.addCoins(String(bonus))) coins = String(Number(coins) + bonus);
+  exports.addXp(kernel, 'trading', Math.max(1, Math.ceil(Number(coins) / data.skills.trading.coinsPerXp)));
+  if (kernel.addCounter) {
+    kernel.addCounter(masteryId(item), String(count));
+    const after = exports.masteryLevel(kernel, item);
+    for (let l = before + 1; l <= after; l++) events.emit('masteryUp', { item: item, level: l });
+  }
   return coins;
 };

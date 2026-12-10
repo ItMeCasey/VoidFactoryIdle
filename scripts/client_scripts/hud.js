@@ -1,7 +1,7 @@
 // The HUD: Coins with the income per second, Astral Shards, and the progress of the monument section being built. The server sends the
 // numbers once a second on the channel voidfactoryidle:state (amounts are text, because they can be bigger than JavaScript numbers hold).
 (function () {
-  const state = { coins: '0', shards: '0', rate: '0', sections: 0, sectionTotal: 4, section: '', sectionPct: 0, mult: 10000, rp: '0', skills: [], owned: '', locked: '', tile: '' };
+  const state = { coins: '0', shards: '0', rate: '0', sections: 0, sectionTotal: 4, section: '', sectionPct: 0, mult: 10000, rp: '0', skills: [], mastery: [], owned: '', locked: '', tile: '' };
 
   NetworkEvents.dataReceived('voidfactoryidle:state', event => {
     const d = event.data;
@@ -49,6 +49,14 @@
       event.text(sk.name + ' ' + sk.level, x + 3, y + 1, TEXT);
       event.fill(x + 82, y + 4, 30, 3, 0xFF2A2640);
       event.fill(x + 82, y + 4, Math.floor(30 * sk.pct / 100), 3, AMBER);
+    });
+    // the items sold most, with their Mastery level
+    (state.mastery || []).forEach((m, i) => {
+      const y = top + 4 * 14 + 4 + i * 12;
+      event.fill(x - 1, y - 1, 118, 12, EDGE);
+      event.fill(x, y, 116, 10, GLASS);
+      event.text(m.name.slice(0, 15), x + 3, y + 1, MUTED);
+      event.text('M' + m.level, x + 98, y + 1, TEAL);
     });
   }
 
