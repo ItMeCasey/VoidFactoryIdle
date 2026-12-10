@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-10
-Summary: The game is built and checked: idle nodes, 11 machines with moving parts, turning belts, 38 recipes, research, skills, mastery, a name-only New Game, and the branding, description and wiki for it; what is left needs Casey (ModJS release in every build, push and CI, wiki deploy, CurseForge project, release).
+Summary: The game is built and checked: idle nodes, 11 machines with moving parts, turning belts, 38 recipes, research, skills, mastery, a name-only New Game, and the branding, description and wiki for it; what is left needs Casey (ModJS release in every build, push and CI, CurseForge project, release).
 Spend: PixelLab credits for the first rejected texture drafts (30 generations); the kept art is Unify-generated and synthesized sounds, no spend
 
 ## Foundation
@@ -71,7 +71,7 @@ Spend: PixelLab credits for the first rejected texture drafts (30 generations); 
 ## Release
 - [x] Branding kit (icon, banner, headers, gallery with real frames), CurseForge description and listing (w:3)
 - [x] Wiki pages written in the site folder (home, first steps, nodes and machines, belts and ports, monument, scripting, compatibility, known gaps) (w:2)
-- [ ] Wiki deployed to itmecasey.com (needs Casey's OK; pages are written in the site folder) (w:1)
+- [x] Wiki deployed to itmecasey.com (all ten pages return 200) (w:1)
 - [x] Command Center entry (w:1)
 - [x] release.yml and upload script (the dry run resolves the game version ids; the upload needs the project id) (w:2)
 - [ ] CurseForge project created by Casey, then the repository variable CURSEFORGE_PROJECT_ID set (w:1)
