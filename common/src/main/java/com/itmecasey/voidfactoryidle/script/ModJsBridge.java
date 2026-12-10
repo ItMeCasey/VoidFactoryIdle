@@ -19,8 +19,17 @@ public final class ModJsBridge {
         return type != null && "CLIENT".equals(String.valueOf(type));
     }
 
-    /** Installs the global when ModJS is on the classpath; returns whether it did. */
+    /** Installs a global for server and startup scripts when ModJS is on the classpath; returns whether it did. */
     public static boolean install(String globalName, Object api) {
+        return install(globalName, api, false);
+    }
+
+    /** Installs a global for client scripts only (menus, screens); returns whether it did. */
+    public static boolean installClient(String globalName, Object api) {
+        return install(globalName, api, true);
+    }
+
+    private static boolean install(String globalName, Object api, boolean forClient) {
         try {
             Class<?> provider = Class.forName("com.itmecasey.modjs.script.BindingProvider");
             Class<?> extra = Class.forName("com.itmecasey.modjs.script.ExtraBindings");
@@ -31,7 +40,7 @@ public final class ModJsBridge {
             Method put = scriptableObject.getMethod("putProperty", scriptable, String.class, Object.class);
             InvocationHandler handler = (proxy, method, args) -> {
                 if (method.getName().equals("install") && args != null && args.length == 3) {
-                    if (clientScript(args[0])) {
+                    if (clientScript(args[0]) != forClient) {
                         return null;
                     }
                     put.invoke(null, args[2], globalName, javaToJs.invoke(null, api, args[2]));

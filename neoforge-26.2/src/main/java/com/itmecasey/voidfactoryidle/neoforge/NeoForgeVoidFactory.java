@@ -6,8 +6,10 @@ import com.itmecasey.voidfactoryidle.save.VoidFactorySavedData;
 import com.itmecasey.voidfactoryidle.script.ModJsBridge;
 import com.itmecasey.voidfactoryidle.script.VoidFactoryApi;
 import net.minecraft.server.MinecraftServer;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
@@ -26,6 +28,10 @@ public final class NeoForgeVoidFactory {
             return server == null ? null : VoidFactorySavedData.of(server).state();
         }, SellValues::valueOfId);
         ModJsBridge.install("VoidFactory", new VoidFactoryApi());
+        if (FMLEnvironment.getDist() == Dist.CLIENT) {
+            ModJsBridge.installClient("VoidFactoryClient", new com.itmecasey.voidfactoryidle.neoforge.client.ClientApi());
+            com.itmecasey.voidfactoryidle.neoforge.client.MenuBackground.install();
+        }
     }
 
     private static void registerDataMaps(RegisterDataMapTypesEvent event) {

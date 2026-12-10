@@ -32,7 +32,7 @@ Spend: PixelLab credits for the first rejected texture drafts (30 generations); 
 - [x] Void Collapse: Astral Shards from lifetime earnings, run reset, upgrades kept, New Game Plus quotas (w:4)
 - [x] Fall penalty back to the platform (needs a player: not run) (w:1)
 - [x] Wireless Relay upgrade sells machine output with no belts (w:2)
-- [ ] Custom UI shell: own hotbar, inventory screen without a crafting grid, font, GUI textures (needs ModJS client hooks) (w:5)
+- [~] Custom UI shell: main menu done and seen in a real client (isometric wallpaper, logo, Continue / New Game / Load Game / Mods / Settings / Accessibility / Exit in rows, custom square button chrome with idle, hover and pressed, sliders, text fields, tabs, space background on every other menu screen); own hotbar, inventory screen without a crafting grid and font not done (w:5)
 - [ ] Anything seen on a real client: HUD, terminal screen, textures, translucent ghost blocks, sounds (w:3)
 
 ## Art and sound
@@ -43,7 +43,7 @@ Spend: PixelLab credits for the first rejected texture drafts (30 generations); 
 
 ## ModJS dependencies
 - [x] Hooks merged and pushed to ModJS main (script packs, block entity neighbors, tick stagger, block look, fill, forceLoad, tab removal) (w:3)
-- [~] Slot rules and be.getFacing: on ModJS branch vf-slots-facing, committed, not merged or pushed; the game needs them (w:2)
+- [~] Slot rules, be.getFacing and title screen button sprites: on ModJS branch vf-slots-facing, committed, not merged or pushed; the game needs them (w:2)
 - [ ] ModJS release that includes both, so CI and players can run the game (w:2)
 
 ## Release
