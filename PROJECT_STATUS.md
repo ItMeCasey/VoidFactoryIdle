@@ -29,11 +29,9 @@ Spend: none
 - [ ] Monument ghost blocks, sections, input ports and quotas (w:5)
 - [ ] Void Collapse prestige and Astral Shard upgrades (w:4)
 
-## Compatibility and scripting
+## Scripting (ModJS only; no recipe viewers and no KubeJS, per Casey 2026-12-09)
 - [~] ModJS VoidFactory global (read-only: coins, shards, purchases, sell values) (w:3)
 - [ ] ModJS events and content hooks for every system as it is added (w:3)
-- [ ] KubeJS bridge and datapack JSON for recipes and drops (w:2)
-- [ ] BEI, JEI, REI and EMI recipe categories and info pages (w:4)
 
 ## Release
 - [ ] Branding, CurseForge description, wiki (Compatibility and Scripting pages) (w:3)
