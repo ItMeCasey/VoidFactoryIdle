@@ -31,10 +31,10 @@
     }));
     event.button('Exit', 'quit', Object.assign(at(left, 3), { width: total }));
 
-    // the versions stacked in the lower left corner (Minecraft, NeoForge, ModJS), the game's own copyright line in the lower right
+    // the versions stacked in the lower left corner (Minecraft, NeoForge, ModJS), the copyright line in the lower right
     String(VoidFactoryClient.versions()).split('\n').reverse().forEach((line, i) => {
       event.text(line, { anchor: 'bottomleft', x: 4, y: -4 - i * 11, color: 0xFF9AA6BC });
     });
-    event.text(String(VoidFactoryClient.copyright()), { anchor: 'bottomright', x: -4, y: -4, color: 0xFF9AA6BC });
+    event.text('Copyright Mojang AB. All Rights Reserved.', { anchor: 'bottomright', x: -4, y: -4, color: 0xFF9AA6BC });
   });
 })();

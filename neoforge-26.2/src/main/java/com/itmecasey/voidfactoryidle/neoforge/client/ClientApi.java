@@ -53,11 +53,6 @@ public final class ClientApi {
         return line.toString();
     }
 
-    /** The game's own copyright line from the vanilla main menu (the title.credits text), in the player's language. */
-    public String copyright() {
-        return net.minecraft.client.resources.language.I18n.get("title.credits");
-    }
-
     public void accessibility() {
         Minecraft mc = Minecraft.getInstance();
         mc.gui.setScreen(new AccessibilityOptionsScreen(mc.gui.screen(), mc.options));
