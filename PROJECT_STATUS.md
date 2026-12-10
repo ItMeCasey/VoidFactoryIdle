@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-10
-Summary: The game is built and checked: idle nodes, 11 machines with moving parts, turning belts, 38 recipes, research, skills, mastery, a name-only New Game, and the branding, description and wiki for it; what is left needs Casey (ModJS release in every build, push and CI, CurseForge project, release).
+Summary: The game is built and checked: idle nodes, 11 machines with moving parts, turning belts, 38 recipes, research, skills, mastery, a name-only New Game, and the branding, description and wiki for it; what is left needs Casey (ModJS release in every build, push and CI, release).
 Spend: PixelLab credits for the first rejected texture drafts (30 generations); the kept art is Unify-generated and synthesized sounds, no spend
 
 ## Foundation
@@ -74,6 +74,6 @@ Spend: PixelLab credits for the first rejected texture drafts (30 generations); 
 - [x] Wiki deployed to itmecasey.com (all ten pages return 200) (w:1)
 - [x] Command Center entry (w:1)
 - [x] release.yml and upload script (the dry run resolves the game version ids; the upload needs the project id) (w:2)
-- [ ] CurseForge project created by Casey, then the repository variable CURSEFORGE_PROJECT_ID set (w:1)
+- [x] CurseForge project created (id 1865868) and the repository variable CURSEFORGE_PROJECT_ID set (w:1)
 - [ ] ModJS released with the pack-model change in every build (the ModJS session is doing it), then Void Factory's CI pointed at that release, pushed and green (w:2)
 - [ ] First release tag, upload and post-release checks (w:2)
