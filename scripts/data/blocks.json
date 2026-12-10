@@ -544,6 +544,177 @@
         ]
       ],
       "variantOf": "voidfactoryidle:conveyor_belt"
+    },
+    {
+      "id": "voidfactoryidle:centrifuge_drum",
+      "name": "Centrifuge Drum",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:crusher_roller_a",
+      "name": "Crusher Roller A",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:crusher_roller_b",
+      "name": "Crusher Roller B",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:washer_paddle",
+      "name": "Washer Paddle",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:smelter_bellows",
+      "name": "Smelter Bellows",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:smelter_glow",
+      "name": "Smelter Glow",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:infuser_crystal",
+      "name": "Infuser Crystal",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:infuser_ring",
+      "name": "Infuser Ring",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:alloy_stirrer",
+      "name": "Alloy Stirrer",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:alloy_ladle",
+      "name": "Alloy Ladle",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:press_piston",
+      "name": "Press Piston",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:assembler_turntable",
+      "name": "Assembler Turntable",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:assembler_arm",
+      "name": "Assembler Arm",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:void_reactor_core",
+      "name": "Void Reactor Core",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:void_reactor_ring_a",
+      "name": "Void Reactor Ring A",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:void_reactor_ring_b",
+      "name": "Void Reactor Ring B",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:research_lab_ring",
+      "name": "Research Lab Ring",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:research_lab_cube",
+      "name": "Research Lab Cube",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:trade_terminal_coin",
+      "name": "Trade Terminal Coin",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/mach_steel"
+      }
     }
   ]
 }

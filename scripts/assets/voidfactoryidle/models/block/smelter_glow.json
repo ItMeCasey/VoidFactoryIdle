@@ -1,0 +1,148 @@
+{
+  "credit": "Made with Blockbench; written by scripts/make_machine_models.py",
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "voidfactoryidle:block/mach_steel",
+    "5": "voidfactoryidle:block/mach_amber"
+  },
+  "elements": [
+    {
+      "name": "embers",
+      "from": [
+        5,
+        4.4,
+        1.2
+      ],
+      "to": [
+        11,
+        6.4,
+        3.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            6,
+            2.0
+          ],
+          "texture": "#5"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            6,
+            2.0
+          ],
+          "texture": "#5"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2.5999999999999996,
+            2.0
+          ],
+          "texture": "#5"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.5999999999999996,
+            2.0
+          ],
+          "texture": "#5"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            6,
+            2.5999999999999996
+          ],
+          "texture": "#5"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            6,
+            2.5999999999999996
+          ],
+          "texture": "#5"
+        }
+      }
+    },
+    {
+      "name": "spark",
+      "from": [
+        6.5,
+        6.4,
+        2
+      ],
+      "to": [
+        9.5,
+        7.2,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            0.7999999999999998
+          ],
+          "texture": "#5"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            0.7999999999999998
+          ],
+          "texture": "#5"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1,
+            0.7999999999999998
+          ],
+          "texture": "#5"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1,
+            0.7999999999999998
+          ],
+          "texture": "#5"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            1
+          ],
+          "texture": "#5"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            3.0,
+            1
+          ],
+          "texture": "#5"
+        }
+      }
+    }
+  ]
+}

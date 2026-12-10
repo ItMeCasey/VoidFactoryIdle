@@ -1,0 +1,149 @@
+{
+  "credit": "Made with Blockbench; written by scripts/make_machine_models.py",
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "voidfactoryidle:block/mach_steel",
+    "0": "voidfactoryidle:block/mach_steel",
+    "2": "voidfactoryidle:block/mach_brass"
+  },
+  "elements": [
+    {
+      "name": "plate",
+      "from": [
+        14.6,
+        4,
+        5
+      ],
+      "to": [
+        16.6,
+        7,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2.0000000000000018,
+            3
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            2.0000000000000018,
+            3
+          ],
+          "texture": "#2"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            6,
+            3
+          ],
+          "texture": "#2"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            3
+          ],
+          "texture": "#2"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2.0000000000000018,
+            6
+          ],
+          "texture": "#2"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2.0000000000000018,
+            6
+          ],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "name": "rod",
+      "from": [
+        14.2,
+        5,
+        7.2
+      ],
+      "to": [
+        14.8,
+        6,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            0.6000000000000014,
+            1
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            0.6000000000000014,
+            1
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1.6000000000000005,
+            1
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            1.6000000000000005,
+            1
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            0.6000000000000014,
+            1.6000000000000005
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            0.6000000000000014,
+            1.6000000000000005
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

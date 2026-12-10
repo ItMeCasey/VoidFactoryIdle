@@ -19,7 +19,16 @@
     event.runCommand('setblock 1 64 1 voidfactoryidle:alloy_furnace');
     event.runCommand('setblock 2 64 1 voidfactoryidle:assembler');
     event.runCommand('setblock 0 64 1 voidfactoryidle:research_lab');
-    event.runCommand('setblock 2 64 0 voidfactoryidle:centrifuge');
+    // a showroom of every machine in a row north of the platform, fronts toward the spawn, each one fed so it is working
+    const row = [['crusher', -10, [['rubble', 60]]], ['washer', -8, [['iron_dust', 40]]], ['smelter', -6, [['clean_iron_dust', 40]]],
+      ['infuser', -4, [['crystal_dust', 30], ['ember_dust', 30]]], ['alloy_furnace', -2, [['copper_plate', 30], ['tin_plate', 20]]],
+      ['press', 0, [['iron_plate', 40]]], ['assembler', 2, [['iron_gear', 20], ['steel_beam', 20], ['lens', 20]]],
+      ['void_reactor', 4, [['void_dust', 30], ['ember_alloy', 15]]], ['centrifuge', 6, [['iron_dust', 60]]], ['research_lab', 8, []], ['trade_terminal', 10, []]];
+    row.forEach(m => event.runCommand('setblock ' + m[1] + ' 64 -6 voidfactoryidle:' + m[0] + '[facing=south]'));
+    Utils.runAfter(60, () => row.forEach(m => {
+      const be = Utils.blockEntity('minecraft:overworld', m[1], 64, -6);
+      if (be) m[2].forEach(i => be.insert('voidfactoryidle:' + i[0], i[1]));
+    }));
     // belts in the open past the south edge of the platform, to look at them: a line that turns right and runs south, a line that turns
     // left and runs north, a splitter with its outputs, and a merger with its inputs. Every belt is placed as the plain belt; the belts
     // change their own shape from what is next to them.

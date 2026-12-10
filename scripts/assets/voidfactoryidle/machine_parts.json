@@ -1,0 +1,222 @@
+{
+  "crusher": [
+    {
+      "part": "voidfactoryidle:crusher_roller_a",
+      "mode": "spin",
+      "axis": "x",
+      "pivot": [
+        8,
+        7.5,
+        5.5
+      ],
+      "speed": 42,
+      "idle": 2
+    },
+    {
+      "part": "voidfactoryidle:crusher_roller_b",
+      "mode": "spin",
+      "axis": "x",
+      "pivot": [
+        8,
+        7.5,
+        10.5
+      ],
+      "speed": -42,
+      "idle": -2
+    }
+  ],
+  "washer": [
+    {
+      "part": "voidfactoryidle:washer_paddle",
+      "mode": "spin",
+      "axis": "y",
+      "pivot": [
+        8,
+        8,
+        8
+      ],
+      "speed": 26,
+      "idle": 2
+    }
+  ],
+  "smelter": [
+    {
+      "part": "voidfactoryidle:smelter_bellows",
+      "mode": "slide",
+      "axis": "x",
+      "amplitude": 0.09,
+      "speed": 36,
+      "idle": 0
+    },
+    {
+      "part": "voidfactoryidle:smelter_glow",
+      "mode": "slide",
+      "axis": "y",
+      "amplitude": 0.04,
+      "speed": 80,
+      "idle": 12
+    }
+  ],
+  "infuser": [
+    {
+      "part": "voidfactoryidle:infuser_crystal",
+      "mode": "spin",
+      "axis": "y",
+      "pivot": [
+        8,
+        9.5,
+        8
+      ],
+      "speed": 20,
+      "idle": 6
+    },
+    {
+      "part": "voidfactoryidle:infuser_ring",
+      "mode": "spin",
+      "axis": "y",
+      "pivot": [
+        8,
+        9.5,
+        8
+      ],
+      "speed": -34,
+      "idle": -8
+    }
+  ],
+  "alloy_furnace": [
+    {
+      "part": "voidfactoryidle:alloy_stirrer",
+      "mode": "spin",
+      "axis": "y",
+      "pivot": [
+        4.5,
+        9,
+        11
+      ],
+      "speed": 38,
+      "idle": 4
+    },
+    {
+      "part": "voidfactoryidle:alloy_ladle",
+      "mode": "swing",
+      "axis": "y",
+      "pivot": [
+        8,
+        10,
+        8.5
+      ],
+      "amplitude": 22,
+      "speed": 14,
+      "idle": 3
+    }
+  ],
+  "press": [
+    {
+      "part": "voidfactoryidle:press_piston",
+      "mode": "slide",
+      "axis": "y",
+      "amplitude": 0.2,
+      "speed": 55,
+      "idle": 0
+    }
+  ],
+  "assembler": [
+    {
+      "part": "voidfactoryidle:assembler_turntable",
+      "mode": "spin",
+      "axis": "y",
+      "pivot": [
+        7,
+        5.8,
+        6.3
+      ],
+      "speed": 18,
+      "idle": 3
+    },
+    {
+      "part": "voidfactoryidle:assembler_arm",
+      "mode": "swing",
+      "axis": "y",
+      "pivot": [
+        8,
+        12,
+        13
+      ],
+      "amplitude": 32,
+      "speed": 15,
+      "idle": 2
+    }
+  ],
+  "void_reactor": [
+    {
+      "part": "voidfactoryidle:void_reactor_core",
+      "mode": "spin",
+      "axis": "y",
+      "speed": 24,
+      "idle": 10
+    },
+    {
+      "part": "voidfactoryidle:void_reactor_ring_a",
+      "mode": "spin",
+      "axis": "x",
+      "speed": 60,
+      "idle": 20
+    },
+    {
+      "part": "voidfactoryidle:void_reactor_ring_b",
+      "mode": "spin",
+      "axis": "z",
+      "speed": -44,
+      "idle": -16
+    }
+  ],
+  "centrifuge": [
+    {
+      "part": "voidfactoryidle:centrifuge_drum",
+      "mode": "spin",
+      "axis": "y",
+      "speed": 34,
+      "idle": 1.5
+    }
+  ],
+  "research_lab": [
+    {
+      "part": "voidfactoryidle:research_lab_ring",
+      "mode": "spin",
+      "axis": "y",
+      "pivot": [
+        8,
+        11.5,
+        4
+      ],
+      "speed": 22,
+      "idle": 22
+    },
+    {
+      "part": "voidfactoryidle:research_lab_cube",
+      "mode": "spin",
+      "axis": "y",
+      "pivot": [
+        8,
+        11.5,
+        4
+      ],
+      "speed": -30,
+      "idle": -30
+    }
+  ],
+  "trade_terminal": [
+    {
+      "part": "voidfactoryidle:trade_terminal_coin",
+      "mode": "spin",
+      "axis": "y",
+      "pivot": [
+        8,
+        18,
+        8
+      ],
+      "speed": 40,
+      "idle": 40
+    }
+  ]
+}

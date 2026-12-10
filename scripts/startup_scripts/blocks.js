@@ -159,7 +159,10 @@
       if (block.noCollision) b.noCollision();
       if (block.renderType) b.renderType(block.renderType);
 
-      if (block.kind === 'ghost') {
+      if (block.kind === 'part') {
+        // a moving part of a machine: never placed in the world, only drawn by the machine's renderer (MachineRenderer.java)
+        b.hardness(-1).resistance(3600000).dropsNothing().noItem().noOcclusion().noCollision();
+      } else if (block.kind === 'ghost') {
         // the unbuilt monument: see-through, walk-through, placed and removed by the monument script, never an item
         b.hardness(-1).resistance(3600000).dropsNothing().noItem();
       } else if (block.kind === 'node') {

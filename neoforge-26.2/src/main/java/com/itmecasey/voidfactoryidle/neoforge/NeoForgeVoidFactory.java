@@ -29,6 +29,7 @@ public final class NeoForgeVoidFactory {
         }, SellValues::valueOfId);
         ModJsBridge.install("VoidFactory", new VoidFactoryApi());
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
+            modBus.addListener(com.itmecasey.voidfactoryidle.neoforge.client.MachineRenderers::register);
             ModJsBridge.installClient("VoidFactoryClient", new com.itmecasey.voidfactoryidle.neoforge.client.ClientApi());
             com.itmecasey.voidfactoryidle.neoforge.client.MenuBackground.install();
             com.itmecasey.voidfactoryidle.neoforge.client.UiShell.install();
