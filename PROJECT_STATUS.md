@@ -34,7 +34,7 @@ Spend: PixelLab credits for the first rejected texture drafts (30 generations); 
 - [x] Wireless Relay upgrade sells machine output with no belts (w:2)
 - [x] Custom UI shell: main menu, own hotbar (no health, food, armor or experience bars), own inventory screen without the crafting grid, armor and off-hand slots, and own 5x7 font, all seen in a real client in a world (hotbar and inventory frames; the menu and options screens earlier) (w:5)
 - [~] Hover and pressed button states, clicks on the menu buttons and the inventory slots are not exercised (no click simulation); the vanilla slot highlight sprite is still used (w:1)
-- [~] Seen on a real client in a world: platform tiles, stone node, terminal block, translucent ghost monument, HUD pills, hotbar, inventory. Not yet seen: the terminal screen in use, belts and machines running, item art in a belt, sounds (w:3)
+- [~] Seen on a real client in a world: platform tiles, stone node, terminal block, translucent ghost monument, HUD pills, hotbar, inventory. The Trade Terminal screen (icon, name and price buttons with tooltips) is seen too. Not yet seen: clicking a shop button, belts and machines running with a player, sounds (w:3)
 
 ## Art and sound
 - [x] 25 block textures (generated, kept by Casey's decision) wired to 27 blocks (w:3)

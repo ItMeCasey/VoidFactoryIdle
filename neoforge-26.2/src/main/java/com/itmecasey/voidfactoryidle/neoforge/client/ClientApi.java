@@ -14,6 +14,26 @@ import net.minecraft.world.level.storage.LevelSummary;
  * a new one, and open the accessibility options. Each falls back to a screen the player can use, so a button never does nothing.
  */
 public final class ClientApi {
+    /**
+     * Development only: moves the game's own mouse position (window pixels) so a screenshot run can hover a button. It does nothing unless
+     * run/modjs/dev_client.json exists, and it never touches the operating system's cursor.
+     */
+    public void devMouse(double x, double y) {
+        if (!java.nio.file.Files.exists(net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("modjs").resolve("dev_client.json"))) {
+            return;
+        }
+        try {
+            Object handler = Minecraft.getInstance().mouseHandler;
+            for (String[] field : new String[][] {{"xpos"}, {"ypos"}}) {
+                java.lang.reflect.Field f = handler.getClass().getDeclaredField(field[0]);
+                f.setAccessible(true);
+                f.setDouble(handler, field[0].equals("xpos") ? x : y);
+            }
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            VoidFactory.LOGGER.warn("devMouse failed: {}", e.toString());
+        }
+    }
+
     /** Loads the world played most recently; with no world to continue, opens the new game screen. */
     public void continueGame() {
         Minecraft mc = Minecraft.getInstance();

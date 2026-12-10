@@ -29,7 +29,10 @@
               new (J('net.minecraft.core.BlockPos'))(0, 64, -2), false));
         }
         if (worldTicks === 600) Client.screenshot('vf_terminal.png');
-        if (worldTicks === 610) console.log('VF-SHOTS world done');
+        // hover the Crusher button: the game's own mouse position (not the operating system's cursor), then wait for the tooltip delay
+        if (worldTicks >= 620 && worldTicks < 700 && worldTicks % 10 === 0) VoidFactoryClient.devMouse(550, 60);
+        if (worldTicks === 720) Client.screenshot('vf_terminal_tip.png');
+        if (worldTicks === 730) console.log('VF-SHOTS world done');
         return;
       }
       if (ticks === 140) Client.screenshot('vf_title.png');

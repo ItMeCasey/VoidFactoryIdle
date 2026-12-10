@@ -43,20 +43,43 @@
 
   function terminalSlots() {
     const slots = [];
-    for (let i = 0; i < 9; i++) slots.push({ x: 128 + i * 18, y: 114 });
+    for (let i = 0; i < 9; i++) slots.push({ x: 128 + i * 18, y: 118 });
     return slots;
   }
 
-  // four columns of short names with the price at the right edge; the price is violet for Astral Shard upgrades
+  // The terminal's buttons, in four columns. Each cell: [entry id, short name, icon item, tooltip]. The icon is drawn by the Java UiShell
+  // (an isometric block icon at the left, the name beside it, the price at the right); it reads the button label, which is
+  // icon|name|price|shards|tooltip, so a label never needs changing in two places.
+  const NS_ = NAMESPACE + ':';
   const TERMINAL_COLUMNS = [
-    [['platform_tile', 'Platform Tile'], ['belt', 'Belt (8)'], ['splitter', 'Splitter'], ['merger', 'Merger'], ['auto_harvester', 'Harvester'], ['monument_port', 'Input Port']],
-    [['stone_node', 'Stone Node'], ['sand_node', 'Sand Node'], ['iron_node', 'Iron Node'], ['copper_node', 'Copper Node'], ['crystal_node', 'Crystal Node'], ['ember_node', 'Ember Node']],
-    [['crusher', 'Crusher'], ['washer', 'Washer'], ['smelter', 'Smelter'], ['infuser', 'Infuser'], ['upgrade:wireless_relay', 'Relay'], ['upgrade:new_game_plus', 'Harder']],
-    [['monument_foundation', 'Foundation'], ['monument_pillars', 'Pillars'], ['monument_conduit_rings', 'Conduits'], ['monument_core', 'Core'], ['upgrade:belt_speed', 'Belt Speed'], ['upgrade:sell_multiplier', 'Sell Mult.']]
+    [['platform_tile', 'Platform', 'platform_tile', 'Adds a tile to your platform. Each one costs a little more than the last.'],
+     ['belt', 'Belt (8)', 'conveyor_belt', 'Eight conveyor belts. They carry items one block in the direction they face.'],
+     ['splitter', 'Splitter', 'splitter', 'Sends the items it gets out to its left and right in turn.'],
+     ['merger', 'Merger', 'merger', 'Joins two belts into one.'],
+     ['auto_harvester', 'Harvester', 'auto_harvester', 'Takes from every ready node next to it and passes the items out of its back.'],
+     ['monument_port', 'Port', 'monument_port', 'Takes the items a bought, unfinished monument section still needs.']],
+    [['stone_node', 'Stone', 'stone_node', 'Stone Node. Regrows after a break and gives Rubble.'],
+     ['sand_node', 'Sand', 'sand_node', 'Sand Node. Regrows after a break and gives Sand Piles.'],
+     ['iron_node', 'Iron', 'iron_node', 'Iron Node. Regrows after a break and gives Iron Chunks.'],
+     ['copper_node', 'Copper', 'copper_node', 'Copper Node. Regrows after a break and gives Copper Chunks.'],
+     ['crystal_node', 'Crystal', 'crystal_node', 'Crystal Node. Regrows slowly and gives Crystal Shards.'],
+     ['ember_node', 'Ember', 'ember_node', 'Ember Node. Regrows very slowly and gives Ember Dust.']],
+    [['crusher', 'Crusher', 'crusher', 'Crushes rubble and chunks into dust.'],
+     ['washer', 'Washer', 'washer', 'Washes dust into clean dust.'],
+     ['smelter', 'Smelter', 'smelter', 'Smelts dust into plates and refined stone.'],
+     ['infuser', 'Infuser', 'infuser', 'Combines two inputs into crystals, alloy and lenses.'],
+     ['upgrade:wireless_relay', 'Relay', 'lens', 'Wireless Relay. Machine output sells at once, with no belts. Costs Astral Shards.'],
+     ['upgrade:new_game_plus', 'Harder', 'monument_core', 'Harder Monument. Raises the monument quotas for your next run. Costs Astral Shards.']],
+    [['monument_foundation', 'Foundation', 'monument_foundation', 'Monument section 1. Buy it, then feed its quota into Monument Ports.'],
+     ['monument_pillars', 'Pillars', 'monument_pillar', 'Monument section 2. Needs the Foundation.'],
+     ['monument_conduit_rings', 'Conduits', 'monument_conduit_ring', 'Monument section 3. Needs the Pillars.'],
+     ['monument_core', 'Core', 'monument_core', 'Monument section 4. Needs the Conduit Rings.'],
+     ['upgrade:belt_speed', 'Belt Speed', 'conveyor_belt', 'Belt Speed. Belts carry more items per step. Costs Astral Shards.'],
+     ['upgrade:sell_multiplier', 'Sell Mult.', 'trade_terminal', 'Sell Multiplier. Everything sells for more. Costs Astral Shards.']]
   ];
 
   function terminalScreen(screen) {
-    const colW = 104, rowH = 13, gap = 2, left = 8, top = 18;
+    const colW = 104, rowH = 16, gap = 2, left = 8, top = 18;
     screen.size(left * 2 + 4 * colW + 3 * gap, 232);
     screen.background(0x181426);   // a color without the alpha byte: ModJS adds it
     screen.text('Trade Terminal', { x: 8, y: 6, left: true, color: 0xE8ECF2 });
@@ -66,7 +89,8 @@
       column.forEach((cell, r) => {
         const entry = byId[cell[0]];
         if (!entry) { console.log('Void Factory: the terminal layout names an entry that does not exist: ' + cell[0]); return; }
-        screen.button(cell[1] + ' ' + entry.cost, { id: entry.id, x: left + c * (colW + gap), y: top + r * rowH, width: colW, height: rowH - 1 });
+        const label = [NS_ + cell[2], cell[1], entry.cost, entry.shards ? '1' : '0', cell[3]].join('|');
+        screen.button(label, { id: entry.id, x: left + c * (colW + gap), y: top + r * rowH, width: colW, height: rowH - 1 });
       });
     });
   }

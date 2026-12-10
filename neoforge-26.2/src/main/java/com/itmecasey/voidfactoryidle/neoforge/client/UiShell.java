@@ -1,8 +1,12 @@
 package com.itmecasey.voidfactoryidle.neoforge.client;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -53,6 +57,7 @@ public final class UiShell {
         NeoForge.EVENT_BUS.addListener(UiShell::onLayer);
         NeoForge.EVENT_BUS.addListener(UiShell::onScreenOpening);
         NeoForge.EVENT_BUS.addListener(UiShell::onScreenForeground);
+        NeoForge.EVENT_BUS.addListener(UiShell::onScreenInit);
     }
 
     private static void onLayer(RenderGuiLayerEvent.Pre event) {
@@ -109,6 +114,34 @@ public final class UiShell {
             }
             if (slot == hovered) {
                 graphics.fill(x, y, x + 16, y + 16, 0x50FFFFFF);
+            }
+        }
+    }
+
+    /** Swaps the Trade Terminal's plain ModJS buttons for {@link TerminalButton}s (icon, name, price, tooltip), keeping their order and action. */
+    private static void onScreenInit(ScreenEvent.Init.Post event) {
+        Screen screen = event.getScreen();
+        if (!(screen instanceof AbstractContainerScreen<?> container) || !screen.getClass().getName().equals(SCRIPT_SCREEN)) {
+            return;
+        }
+        List<Button> originals = new ArrayList<>();
+        for (GuiEventListener listener : event.getListenersList()) {
+            if (listener instanceof Button button && button.getMessage().getString().contains("|")) {
+                originals.add(button);
+            }
+        }
+        for (int index = 0; index < originals.size(); index++) {
+            Button original = originals.get(index);
+            int buttonIndex = index;
+            TerminalButton replacement = TerminalButton.replacing(original, pressed -> {
+                Minecraft mc = Minecraft.getInstance();
+                if (mc.gameMode != null) {
+                    mc.gameMode.handleInventoryButtonClick(container.getMenu().containerId, buttonIndex);
+                }
+            });
+            if (replacement != null) {
+                event.removeListener(original);
+                event.addListener(replacement);
             }
         }
     }
