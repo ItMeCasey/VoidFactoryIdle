@@ -41,9 +41,15 @@
   const terminalEntries = shop.entries.map(e => ({ id: e.id, name: e.name, cost: String(e.cost), shards: false }))
     .concat(Object.keys(upgrades).map(id => ({ id: 'upgrade:' + id, name: upgrades[id].name, cost: String(upgrades[id].shardCost[0]), shards: true })));
 
+  // The terminal panel: four columns of buttons. ModJS puts the player's inventory at (width - 176) / 2 + 8, and the sell slots use the same
+  // left edge so the two rows line up.
+  const TERMINAL = { colW: 104, rowH: 16, gap: 2, left: 8, top: 18, height: 232 };
+  TERMINAL.width = TERMINAL.left * 2 + 4 * TERMINAL.colW + 3 * TERMINAL.gap;
+  const SLOT_LEFT = Math.floor((TERMINAL.width - 176) / 2) + 8;
+
   function terminalSlots() {
     const slots = [];
-    for (let i = 0; i < 9; i++) slots.push({ x: 128 + i * 18, y: 118 });
+    for (let i = 0; i < 9; i++) slots.push({ x: SLOT_LEFT + i * 18, y: 118 });
     return slots;
   }
 
@@ -79,8 +85,8 @@
   ];
 
   function terminalScreen(screen) {
-    const colW = 104, rowH = 16, gap = 2, left = 8, top = 18;
-    screen.size(left * 2 + 4 * colW + 3 * gap, 232);
+    const colW = TERMINAL.colW, rowH = TERMINAL.rowH, gap = TERMINAL.gap, left = TERMINAL.left, top = TERMINAL.top;
+    screen.size(TERMINAL.width, TERMINAL.height);
     screen.background(0x181426);   // a color without the alpha byte: ModJS adds it
     screen.text('Trade Terminal', { x: 8, y: 6, left: true, color: 0xE8ECF2 });
     const byId = {};
