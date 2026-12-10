@@ -1,0 +1,233 @@
+{
+  "blocks": [
+    {
+      "id": "voidfactoryidle:platform_tile",
+      "name": "Platform Tile",
+      "kind": "platform",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/platform_tile"
+      }
+    },
+    {
+      "id": "voidfactoryidle:trade_terminal",
+      "name": "Trade Terminal",
+      "kind": "station",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/trade_terminal_front",
+        "side": "voidfactoryidle:block/trade_terminal_side",
+        "top": "voidfactoryidle:block/machine_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      }
+    },
+    {
+      "id": "voidfactoryidle:stone_node",
+      "name": "Stone Node",
+      "kind": "node",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/stone_node"
+      }
+    },
+    {
+      "id": "voidfactoryidle:sand_node",
+      "name": "Sand Node",
+      "kind": "node",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/sand_node"
+      }
+    },
+    {
+      "id": "voidfactoryidle:iron_node",
+      "name": "Iron Node",
+      "kind": "node",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/iron_node"
+      }
+    },
+    {
+      "id": "voidfactoryidle:copper_node",
+      "name": "Copper Node",
+      "kind": "node",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/copper_node"
+      }
+    },
+    {
+      "id": "voidfactoryidle:crystal_node",
+      "name": "Crystal Node",
+      "kind": "node",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/crystal_node"
+      }
+    },
+    {
+      "id": "voidfactoryidle:ember_node",
+      "name": "Ember Node",
+      "kind": "node",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/ember_node"
+      }
+    },
+    {
+      "id": "voidfactoryidle:crusher",
+      "name": "Crusher",
+      "kind": "machine",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/crusher_front",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/machine_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      }
+    },
+    {
+      "id": "voidfactoryidle:washer",
+      "name": "Washer",
+      "kind": "machine",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/washer_front",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/machine_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      }
+    },
+    {
+      "id": "voidfactoryidle:smelter",
+      "name": "Smelter",
+      "kind": "machine",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/smelter_front",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/machine_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      }
+    },
+    {
+      "id": "voidfactoryidle:infuser",
+      "name": "Infuser",
+      "kind": "machine",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/infuser_front",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/machine_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      }
+    },
+    {
+      "id": "voidfactoryidle:auto_harvester",
+      "name": "Auto-Harvester",
+      "kind": "logistics",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/auto_harvester_front",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/machine_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      }
+    },
+    {
+      "id": "voidfactoryidle:conveyor_belt",
+      "name": "Conveyor Belt",
+      "kind": "logistics",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/machine_casing",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/conveyor_belt_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      }
+    },
+    {
+      "id": "voidfactoryidle:splitter",
+      "name": "Splitter",
+      "kind": "logistics",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/machine_casing",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/splitter_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      }
+    },
+    {
+      "id": "voidfactoryidle:merger",
+      "name": "Merger",
+      "kind": "logistics",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/machine_casing",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/merger_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      }
+    },
+    {
+      "id": "voidfactoryidle:monument_port",
+      "name": "Monument Input Port",
+      "kind": "logistics",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/monument_port_front",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/machine_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      }
+    },
+    {
+      "id": "voidfactoryidle:monument_foundation",
+      "name": "Monument Foundation",
+      "kind": "monument",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/monument_foundation"
+      }
+    },
+    {
+      "id": "voidfactoryidle:monument_pillar",
+      "name": "Monument Pillar",
+      "kind": "monument",
+      "model": "cube_column",
+      "textures": {
+        "end": "voidfactoryidle:block/monument_foundation",
+        "side": "voidfactoryidle:block/monument_pillar_side"
+      }
+    },
+    {
+      "id": "voidfactoryidle:monument_conduit_ring",
+      "name": "Monument Conduit Ring",
+      "kind": "monument",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/monument_conduit_ring"
+      }
+    },
+    {
+      "id": "voidfactoryidle:monument_core",
+      "name": "Monument Core",
+      "kind": "monument",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/monument_core"
+      }
+    },
+    {
+      "id": "voidfactoryidle:edge_marker",
+      "name": "Edge Marker",
+      "kind": "platform",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/void_edge"
+      }
+    }
+  ]
+}

@@ -152,8 +152,32 @@ for item_id in item_ids:
     if item_id not in values:
         bad("sell_values.json", f"{item_id} has no sell value")
 
+# blocks: our namespace only, and every texture file exists
+TEX = ROOT / "scripts" / "assets" / "voidfactoryidle" / "textures" / "block"
+MODELS = {"cube_all", "cube", "cube_column", "cube_bottom_top", "orientable"}
+blocks = load("blocks.json").get("blocks", [])
+block_ids = set()
+for i, block in enumerate(blocks):
+    where = f"blocks.json[{i}]"
+    bid = block.get("id", "")
+    if not bid.startswith(NS):
+        bad(where, f"id {bid!r} is not in the {NS} namespace (zero vanilla)")
+    if bid in block_ids:
+        bad(where, f"duplicate id {bid}")
+    block_ids.add(bid)
+    if block.get("model") not in MODELS:
+        bad(where, f"model {block.get('model')!r} is not one of {sorted(MODELS)}")
+    for face, ref in block.get("textures", {}).items():
+        if not ref.startswith(NS + "block/"):
+            bad(where, f"texture {face}={ref!r} is not in our namespace (zero vanilla)")
+        elif not (TEX / (ref[len(NS + "block/"):] + ".png")).is_file():
+            bad(where, f"texture file for {ref} is missing in {TEX.relative_to(ROOT)}")
+for need in list(nodes) + list(machines):
+    if NS + need not in block_ids:
+        bad("blocks.json", f"node or machine {need} has no block entry")
+
 if problems:
     print("\n".join(problems))
     print(f"{len(problems)} problem(s)")
     sys.exit(1)
-print(f"data ok: {len(item_ids)} items, {len(machines)} machines, {len(nodes)} nodes, {len(section_ids)} monument sections")
+print(f"data ok: {len(item_ids)} items, {len(block_ids)} blocks, {len(machines)} machines, {len(nodes)} nodes, {len(section_ids)} monument sections")

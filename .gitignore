@@ -12,3 +12,8 @@ dist/
 .vscode/
 *.log
 __pycache__/
+
+# generated copies of scripts/data (python scripts/sync_data.py)
+scripts/startup_scripts/data/
+scripts/server_scripts/data/
+scripts/client_scripts/data/
