@@ -18,3 +18,14 @@ scripts/startup_scripts/data/
 scripts/server_scripts/data/
 scripts/client_scripts/data/
 neoforge-26.2/devlibs/
+
+# shared script modules copied into each script folder (python scripts/sync_data.py)
+scripts/startup_scripts/lib/
+scripts/client_scripts/lib/
+scripts/server_scripts/lib/dirs.js
+scripts/server_scripts/lib/kernel.js
+scripts/server_scripts/lib/machines.js
+scripts/server_scripts/lib/logistics.js
+scripts/server_scripts/lib/expansion.js
+scripts/server_scripts/lib/shop.js
+scripts/server_scripts/lib/collapse.js

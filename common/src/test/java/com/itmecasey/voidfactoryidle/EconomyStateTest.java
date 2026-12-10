@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.itmecasey.voidfactoryidle.core.EconomyState;
-import com.itmecasey.voidfactoryidle.core.ShopCatalog;
+import com.itmecasey.voidfactoryidle.core.ShopEntry;
 import com.itmecasey.voidfactoryidle.script.ModJsBridge;
 import com.itmecasey.voidfactoryidle.script.VoidFactoryApi;
 import java.util.Map;
@@ -14,6 +14,10 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 
 class EconomyStateTest {
+    private static final ShopEntry TILE = new ShopEntry("platform_tile", "platform_tile", 100, null, true);
+    private static final ShopEntry FOUNDATION = new ShopEntry("monument_foundation", "monument_foundation", 500, null, false);
+    private static final ShopEntry PILLARS = new ShopEntry("monument_pillars", "monument_pillars", 5_000, "monument_foundation", false);
+
     private static EconomyState with(long coins, long earned, long shards, long bp) {
         return new EconomyState(coins, earned, shards, bp, Map.of(), Map.of(), Map.of());
     }
@@ -77,10 +81,10 @@ class EconomyStateTest {
     void monumentSectionsNeedTheirPrerequisite() {
         EconomyState s = new EconomyState();
         s.addCoins(1_000_000);
-        assertFalse(s.buy(ShopCatalog.byId("monument_pillars")));
-        assertTrue(s.buy(ShopCatalog.byId("monument_foundation")));
-        assertFalse(s.buy(ShopCatalog.byId("monument_foundation")));
-        assertTrue(s.buy(ShopCatalog.byId("monument_pillars")));
+        assertFalse(s.buy(PILLARS));
+        assertTrue(s.buy(FOUNDATION));
+        assertFalse(s.buy(FOUNDATION));
+        assertTrue(s.buy(PILLARS));
         assertEquals(1_000_000 - 500 - 5_000, s.coins());
     }
 
@@ -88,18 +92,17 @@ class EconomyStateTest {
     void platformTilesAreRepeatable() {
         EconomyState s = new EconomyState();
         s.addCoins(250);
-        assertTrue(s.buy(ShopCatalog.byId("platform_tile")));
-        assertTrue(s.buy(ShopCatalog.byId("platform_tile")));
-        assertFalse(s.buy(ShopCatalog.byId("platform_tile")));
+        assertTrue(s.buy(TILE));
+        assertTrue(s.buy(TILE));
+        assertFalse(s.buy(TILE));
         assertEquals(2, s.purchases("platform_tile"));
-        assertEquals(1, ShopCatalog.purchasedMask(s));
     }
 
     @Test
     void collapseKeepsShardsUpgradesAndMultiplier() {
         EconomyState s = new EconomyState();
         s.addCoins(600);
-        s.buy(ShopCatalog.byId("monument_foundation"));
+        s.buy(FOUNDATION);
         s.addMonumentProgress("foundation", 40);
         s.setUpgradeLevel("belt_speed", 3);
         s.setSellMultiplierBp(12_000);
@@ -165,8 +168,9 @@ class EconomyStateTest {
         assertEquals(EconomyState.BASE_MULTIPLIER_BP, api.sellMultiplierBp());
         assertFalse(api.addCoins("5"));
         assertFalse(api.trySpend("1"));
-        assertFalse(api.buy("platform_tile"));
-        assertEquals(ShopCatalog.ENTRIES.size(), api.shopEntries().size());
+        assertFalse(api.buyEntry("platform_tile", "100", "", true));
+        assertEquals("0", api.sellItem("voidfactoryidle:rubble", 5));
+        assertEquals("0", api.penalize(10));
     }
 
     @Test
@@ -223,5 +227,51 @@ class EconomyStateTest {
     @Test
     void modJsBridgeDoesNothingWithoutModJs() {
         assertFalse(ModJsBridge.install("VoidFactory", new VoidFactoryApi()));
+    }
+
+    @Test
+    void apiBuyEntryChecksPriceAndPrerequisite() {
+        EconomyState state = new EconomyState();
+        VoidFactoryApi.connect(() -> state, id -> 0L);
+        VoidFactoryApi api = new VoidFactoryApi();
+        api.addCoins("1000");
+        assertFalse(api.buyEntry("monument_pillars", "5000", "monument_foundation", false), "needs the foundation and the Coins");
+        assertTrue(api.buyEntry("monument_foundation", "500", "", false));
+        assertFalse(api.buyEntry("monument_foundation", "500", "", false), "one time only");
+        assertEquals("500", api.coins());
+        assertTrue(api.buyEntry("belt", "50", "", true));
+        assertTrue(api.buyEntry("belt", "50", "", true));
+        assertEquals("400", api.coins());
+        assertEquals(2, api.purchases("belt"));
+        assertFalse(api.buyEntry("belt", "-1", "", true));
+        VoidFactoryApi.connect(() -> null, id -> 0L);
+    }
+
+    @Test
+    void apiSellItemMultipliesCountAndUsesTheSellMultiplier() {
+        EconomyState state = new EconomyState();
+        VoidFactoryApi.connect(() -> state, id -> id.equals("voidfactoryidle:iron_plate") ? 45L : 0L);
+        VoidFactoryApi api = new VoidFactoryApi();
+        assertEquals("225", api.sellItem("voidfactoryidle:iron_plate", 5));
+        api.setSellMultiplierBp(15_000);
+        assertEquals("675", api.sellItem("voidfactoryidle:iron_plate", 10));
+        assertEquals("900", api.coins());
+        assertEquals("0", api.sellItem("voidfactoryidle:unknown", 3));
+        assertEquals("0", api.sellItem("voidfactoryidle:iron_plate", 0));
+        VoidFactoryApi.connect(() -> null, id -> 0L);
+    }
+
+    @Test
+    void apiPenalizeTakesAPercentageOfTheCoins() {
+        EconomyState state = new EconomyState();
+        VoidFactoryApi.connect(() -> state, id -> 0L);
+        VoidFactoryApi api = new VoidFactoryApi();
+        api.addCoins("1000");
+        assertEquals("50", api.penalize(5));
+        assertEquals("950", api.coins());
+        assertEquals("0", api.penalize(0));
+        assertEquals("950", api.penalize(100));
+        assertEquals("0", api.coins());
+        VoidFactoryApi.connect(() -> null, id -> 0L);
     }
 }

@@ -1,0 +1,223 @@
+// Tests of the game logic, run by selftest.js (only when run/modjs/dev.json exists). The logic modules take plain objects, so a fake block
+// entity and a fake kernel stand in for the game: items move, machines work, the monument fills, with no player needed.
+(function () {
+  if (!JsonIO.exists('dev.json')) return;
+  const dirs = require('lib/dirs');
+  const machines = require('lib/machines');
+  const logistics = require('lib/logistics');
+  const expansion = require('lib/expansion');
+  const shop = require('lib/shop');
+  const collapse = require('lib/collapse');
+  const monument = require('data/monument.json');
+  const nodesData = require('data/nodes.json').nodes;
+  const items = require('data/items.json').items;
+  const NS = 'voidfactoryidle:';
+  const AIR = 'minecraft:air';
+
+  // a fake scripted block entity with the same methods a real one has
+  function fakeBe(opts) {
+    opts = opts || {};
+    const slots = (opts.slots || [{}]).map(s => ({ id: AIR, count: 0, accepts: s.accepts || null, output: !!s.output }));
+    const data = {}, values = {};
+    const be = {
+      blockId: opts.blockId || NS + 'conveyor_belt', facing: opts.facing || 'north', near: {}, data: data, slots: slots,
+      getBlockId: () => be.blockId, getFacing: () => be.facing, getSize: () => slots.length,
+      getItemId: i => slots[i].id, getCount: i => slots[i].count,
+      setItem: (i, id, c) => { slots[i].id = c > 0 ? id : AIR; slots[i].count = c; },
+      shrink: (i, n) => { const t = Math.min(n, slots[i].count); slots[i].count -= t; if (slots[i].count === 0) slots[i].id = AIR; return t; },
+      insert: (id, c) => {
+        let left = c;
+        for (let i = 0; i < slots.length && left > 0; i++) {
+          let s = slots[i];
+          if (s.output || (s.accepts && s.accepts.indexOf(id) < 0)) continue;
+          if (s.count === 0) { let put = Math.min(left, opts.stack || 64); s.id = id; s.count = put; left -= put; }
+          else if (s.id === id && s.count < (opts.stack || 64)) { let put = Math.min(left, (opts.stack || 64) - s.count); s.count += put; left -= put; }
+        }
+        return left;
+      },
+      getData: k => (data[k] === undefined ? null : data[k]), setData: (k, v) => { data[k] = v; },
+      getValue: k => values[k] || 0, setValue: (k, v) => { values[k] = v; },
+      neighbor: (dx, dy, dz) => be.near[dx + ',' + dy + ',' + dz] || null
+    };
+    return be;
+  }
+  function linkTo(be, dir, other) { const o = dirs.OFFSETS[dir]; be.near[o[0] + ',' + o[1] + ',' + o[2]] = other; }
+
+  function fakeKernel() {
+    const k = {
+      up: {}, progress: {}, bought: {}, sold: [], coins: 1000000, shards: 0, earned: '0',
+      upgradeLevel: id => k.up[id] || 0,
+      sellItem: (id, c) => { const v = id.indexOf('plate') >= 0 ? 45 : id.indexOf('unknown') >= 0 ? 0 : 3; if (v === 0) return '0'; k.sold.push(id + 'x' + c); return String(v * c); },
+      monumentProgress: key => String(k.progress[key] || 0),
+      addMonumentProgress: (key, amount) => { k.progress[key] = (k.progress[key] || 0) + Number(amount); return true; },
+      purchases: id => k.bought[id] || 0,
+      hasCoins: amount => k.coins >= Number(amount),
+      buyEntry: (id, cost, requires, repeatable) => {
+        if (requires && !(k.bought[requires] > 0)) return false;
+        if (!repeatable && k.bought[id] > 0) return false;
+        if (k.coins < Number(cost)) return false;
+        k.coins -= Number(cost); k.bought[id] = (k.bought[id] || 0) + 1; return true;
+      },
+      trySpendShards: amount => { if (k.shards < Number(amount)) return false; k.shards -= Number(amount); return true; },
+      setUpgradeLevel: (id, l) => { k.up[id] = l; return true; },
+      setSellMultiplierBp: bp => { k.mult = bp; return true; },
+      totalEarned: () => k.earned,
+      collapse: s => { k.bought = {}; k.progress = {}; k.shards += Number(s); k.collapsed = true; return true; }
+    };
+    return k;
+  }
+
+  global.voidFactoryTests.push(function (check) {
+    // ---- machines ----
+    const inf = machines.slots('infuser');
+    check('machines: the infuser has two inputs and an output', inf.length === 3 && inf[2].output === true && inf[0].accepts.indexOf(NS + 'crystal_dust') >= 0
+      && inf[1].accepts.indexOf(NS + 'ember_dust') >= 0 && inf[0].accepts.indexOf(NS + 'ember_dust') < 0);
+    check('machines: the crusher has one input and an output', machines.slots('crusher').length === 2);
+
+    const crusher = fakeBe({ slots: machines.slots('crusher') });
+    crusher.setItem(0, NS + 'rubble', 4);
+    let done = false;
+    for (let i = 0; i < 8 && !done; i++) done = machines.tick(crusher, 'crusher', 5, 1, fakeKernel());
+    check('machines: the crusher turns 2 rubble into stone dust after the recipe time',
+      done && crusher.getItemId(1) === NS + 'stone_dust' && crusher.getCount(1) === 1 && crusher.getCount(0) === 2);
+    check('machines: progress and max are synced numbers', crusher.getValue('max') === 40 && crusher.getValue('progress') === 0);
+
+    const blocked = fakeBe({ slots: machines.slots('crusher') });
+    blocked.setItem(0, NS + 'rubble', 4); blocked.setItem(1, NS + 'iron_dust', 1);
+    for (let i = 0; i < 20; i++) machines.tick(blocked, 'crusher', 5, 1, fakeKernel());
+    check('machines: a different item in the output slot stops the machine', blocked.getCount(0) === 4 && blocked.getCount(1) === 1);
+
+    const infuser = fakeBe({ slots: machines.slots('infuser') });
+    infuser.setItem(0, NS + 'crystal_dust', 2);
+    for (let i = 0; i < 40; i++) machines.tick(infuser, 'infuser', 5, 1, fakeKernel());
+    check('machines: the infuser waits for its second input', infuser.getCount(0) === 2 && infuser.getCount(2) === 0);
+    infuser.setItem(1, NS + 'ember_dust', 1);
+    for (let i = 0; i < 30; i++) machines.tick(infuser, 'infuser', 5, 1, fakeKernel());
+    check('machines: the infuser makes an ember crystal from both inputs', infuser.getItemId(2) === NS + 'ember_crystal' && infuser.getCount(0) === 0 && infuser.getCount(1) === 0);
+
+    const ejector = fakeBe({ slots: machines.slots('crusher'), facing: 'north' });
+    const beltBehind = fakeBe({ slots: [{}], stack: 8 });
+    linkTo(ejector, 'south', beltBehind);   // the output leaves out of the back: opposite of the facing
+    ejector.setItem(0, NS + 'iron_chunk', 2);
+    for (let i = 0; i < 30; i++) machines.tick(ejector, 'crusher', 5, 1, fakeKernel());
+    check('machines: the output is pushed out of the back into the next block', beltBehind.getItemId(0) === NS + 'iron_dust' && beltBehind.getCount(0) === 2 && ejector.getCount(1) === 0);
+
+    const relay = fakeBe({ slots: machines.slots('crusher') });
+    const rk = fakeKernel(); rk.up.wireless_relay = 1;
+    relay.setItem(1, NS + 'stone_dust', 3);
+    machines.eject(relay, 1, rk);
+    check('machines: with the Wireless Relay an output with nowhere to go is sold', relay.getCount(1) === 0 && rk.sold.length === 1);
+
+    // ---- belts ----
+    const b1 = fakeBe({ slots: [{}], facing: 'east', stack: 8 }), b2 = fakeBe({ slots: [{}], facing: 'east', stack: 8 });
+    linkTo(b1, 'east', b2);
+    b1.setItem(0, NS + 'rubble', 5);
+    logistics.beltTick(b1, fakeKernel());
+    check('belts: a belt moves one item per move forward', b1.getCount(0) === 4 && b2.getCount(0) === 1);
+    const fast = fakeKernel(); fast.up.belt_speed = 3;
+    logistics.beltTick(b1, fast);
+    check('belts: Belt Speed moves more items per move', b1.getCount(0) === 0 && b2.getCount(0) === 5);
+    b1.setItem(0, NS + 'iron_dust', 1);
+    logistics.beltTick(b1, fast);
+    check('belts: an item of another kind waits behind a full lane', b1.getCount(0) === 1 && b2.getItemId(0) === NS + 'rubble');
+    const lone = fakeBe({ slots: [{}], facing: 'north' }); lone.setItem(0, NS + 'rubble', 2);
+    check('belts: nothing happens with no block in front', logistics.beltTick(lone, fakeKernel()) === 0 && lone.getCount(0) === 2);
+
+    // ---- splitter ----
+    const sp = fakeBe({ slots: [{}], facing: 'north' }), outL = fakeBe({ slots: [{}] }), outR = fakeBe({ slots: [{}] });
+    linkTo(sp, 'west', outL); linkTo(sp, 'east', outR);
+    sp.setItem(0, NS + 'rubble', 4);
+    for (let i = 0; i < 4; i++) logistics.splitterTick(sp, fakeKernel());
+    check('splitter: it alternates between its left and its right', outL.getCount(0) === 2 && outR.getCount(0) === 2 && sp.getCount(0) === 0);
+    const sp2 = fakeBe({ slots: [{}], facing: 'north' }), only = fakeBe({ slots: [{}], stack: 1 });
+    linkTo(sp2, 'east', only); sp2.setItem(0, NS + 'rubble', 3);
+    for (let i = 0; i < 3; i++) logistics.splitterTick(sp2, fakeKernel());
+    check('splitter: it uses the other side when one is missing', only.getCount(0) === 1 && sp2.getCount(0) === 2);
+
+    // ---- nodes and the harvester ----
+    const node = fakeBe({ slots: [{}], blockId: NS + 'stone_node' });
+    check('nodes: a fresh node is ready', logistics.nodeReady(node, 0));
+    logistics.nodeHarvested(node, 100, 1);
+    check('nodes: harvesting sets the next time from the regen ticks', node.getData('readyAt') === 100 + nodesData.stone_node.regenTicks
+      && !logistics.nodeReady(node, 100 + nodesData.stone_node.regenTicks - 1) && logistics.nodeReady(node, 100 + nodesData.stone_node.regenTicks));
+    check('nodes: the yield roll only gives items of the table', logistics.roll('copper_node', () => 0.5).id === NS + 'copper_chunk');
+    check('nodes: nodeIdOf knows nodes and nothing else', logistics.nodeIdOf(NS + 'iron_node') === 'iron_node' && logistics.nodeIdOf(NS + 'crusher') === null);
+
+    const harv = fakeBe({ slots: [{ output: true }], facing: 'south' });
+    const stoneNode = fakeBe({ slots: [{}], blockId: NS + 'stone_node' });
+    const outBelt = fakeBe({ slots: [{}], stack: 8 });
+    linkTo(harv, 'west', stoneNode); linkTo(harv, 'north', outBelt);   // back of a south-facing block is north
+    logistics.harvesterTick(harv, 0, () => 0.1, fakeKernel());
+    check('harvester: it takes from the node next to it and passes it out of the back', outBelt.getItemId(0) === NS + 'rubble' && outBelt.getCount(0) === 1);
+    logistics.harvesterTick(harv, 1, () => 0.1, fakeKernel());
+    check('harvester: a node that has not regrown gives nothing', outBelt.getCount(0) === 1);
+    logistics.harvesterTick(harv, 1 + nodesData.stone_node.regenTicks, () => 0.1, fakeKernel());
+    check('harvester: it takes again when the node has regrown', outBelt.getCount(0) === 2);
+
+    // ---- the terminal ----
+    const term = fakeBe({ slots: [{}, {}, {}] });
+    term.setItem(0, NS + 'iron_plate', 4); term.setItem(1, NS + 'unknown_thing', 2); term.setItem(2, NS + 'rubble', 7);
+    const tk = fakeKernel();
+    const sold = logistics.terminalTick(term, tk);
+    check('terminal: it sells what has a value and keeps what has none', sold === 11 && term.getCount(0) === 0 && term.getCount(2) === 0 && term.getCount(1) === 2 && tk.sold.length === 2);
+
+    // ---- the monument ----
+    const found = monument.sections[0];
+    const port = fakeBe({ slots: [{}, {}, {}] });
+    const mk = fakeKernel();
+    port.setItem(0, NS + 'refined_stone', 100);
+    check('monument: a port delivers nothing to a section that is not bought', logistics.portTick(port, mk) === 0 && port.getCount(0) === 100);
+    mk.bought.monument_foundation = 1;
+    check('monument: a port delivers a quota item to a bought section', logistics.portTick(port, mk) === 100 && port.getCount(0) === 0
+      && logistics.progressOf(found, NS + 'refined_stone', mk) === 100);
+    port.setItem(1, NS + 'rubble', 5);
+    check('monument: a port keeps items no section needs', logistics.portTick(port, mk) === 0 && port.getCount(1) === 5);
+    port.setItem(0, NS + 'refined_stone', 9000);
+    logistics.portTick(port, mk);
+    check('monument: delivery stops at the quota and the rest stays', logistics.progressOf(found, NS + 'refined_stone', mk) === 5000 && port.getCount(0) === 4100);
+    check('monument: the section is not complete until every item is in', !logistics.sectionComplete(found, mk));
+    port.setItem(2, NS + 'iron_plate', 2500);
+    logistics.portTick(port, mk);
+    check('monument: the section completes when every quota is met', logistics.sectionComplete(found, mk) && logistics.completedSections(mk).join() === 'foundation');
+    const ngp = fakeKernel(); ngp.up.new_game_plus = 2; ngp.bought.monument_foundation = 1;
+    check('monument: New Game Plus raises the quotas', logistics.quotaOf(found, NS + 'refined_stone', ngp) === 10000);
+
+    // ---- expansion ----
+    const centres = [];
+    for (let n = 1; n <= 40; n++) centres.push(expansion.tileCentre(n));
+    const keys = centres.map(c => c.x + ',' + c.z);
+    check('expansion: 40 tiles are all in different places', keys.filter((k, i) => keys.indexOf(k) === i).length === 40);
+    check('expansion: the first tile is next to the starter platform (got ' + centres[0].x + ',' + centres[0].z + ' then ' + centres[1].x + ',' + centres[1].z + ')', Math.abs(centres[0].x) + Math.abs(centres[0].z) === 5);
+    check('expansion: no tile touches the monument', centres.every(c => !(c.x + 2 >= 12 - 6 && c.x - 2 <= 12 + 6 && c.z + 2 >= -6 && c.z <= 6 + 2 && c.z - 2 <= 6)));
+    check('expansion: the same tile is always in the same place', expansion.tileCentre(7).x === expansion.tileCentre(7).x && expansion.tileCentre(7).z === expansion.tileCentre(7).z);
+    check('expansion: the cost grows with every tile', Number(expansion.cost(5)) > Number(expansion.cost(0)) && expansion.cost(0) === '100');
+
+    // ---- the shop ----
+    const sk = fakeKernel(); const given = [];
+    const host = { give: (p, id, c) => given.push(id + 'x' + c) };
+    check('shop: an item is bought and given', shop.buy('crusher', {}, sk, host) && given[0] === NS + 'crusherx1' && sk.coins === 1000000 - 250);
+    check('shop: an entry whose prerequisite is missing is refused', !shop.buy('washer', {}, sk, host) && given.length === 1);
+    shop.buy('monument_foundation', {}, sk, host);
+    check('shop: it opens after the prerequisite', shop.buy('washer', {}, sk, host) && given[1] === NS + 'washerx1');
+    check('shop: a one time entry cannot be bought twice', !shop.buy('monument_foundation', {}, sk, host));
+    sk.coins = 10;
+    check('shop: too little Coins is refused and gives nothing', !shop.buy('crusher', {}, sk, host) && given.length === 2);
+    check('shop: canBuy matches', !shop.canBuy(shop.byId('crusher'), sk));
+    shop.entries.forEach(e => { if (e.kind === 'item' && items.every(i => i.id !== e.gives.id) && e.gives.id.indexOf(NS) !== 0) check('shop: ' + e.id + ' gives one of our items', false); });
+
+    // ---- collapse and upgrades ----
+    check('collapse: no shards for no earnings', collapse.shardsFor('0') === 0 && collapse.shardsFor('1000') === 1 && collapse.shardsFor('4000000000000') > 100);
+    const ck = fakeKernel();
+    check('collapse: refused before the monument is finished', collapse.collapse(ck) === -1 && !ck.collapsed);
+    monument.sections.forEach(s => { ck.bought['monument_' + s.id] = 1; s.quota.forEach(q => { ck.progress[s.id + '/' + q.id] = q.count; }); });
+    ck.earned = '25000000';
+    const awarded = collapse.collapse(ck);
+    check('collapse: it awards shards from the earnings and resets the run', awarded === 5 && ck.shards === 5 && ck.collapsed);
+    ck.shards = 3;
+    check('upgrades: buying costs shards and sets the level', collapse.buyUpgrade('sell_multiplier', ck) && ck.shards === 2 && ck.up.sell_multiplier === 1 && ck.mult === 11000);
+    ck.shards = 1;
+    check('upgrades: too few shards is refused', !collapse.buyUpgrade('sell_multiplier', ck) && ck.shards === 1);
+    ck.up.belt_speed = 10;
+    check('upgrades: a maxed upgrade cannot be bought', collapse.costOf('belt_speed', ck) === null && !collapse.buyUpgrade('belt_speed', ck));
+  });
+})();

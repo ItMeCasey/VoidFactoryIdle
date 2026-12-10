@@ -20,7 +20,7 @@
     const world = event.world;
     Utils.runAfter(40, () => {
       try {
-        check('data: 18 items and 26 blocks loaded', items.length === 18 && blocks.length === 26);
+        check('data: 18 items and 27 blocks loaded', items.length === 18 && blocks.length === 27);
         check('world: platform floor is ours', world.getBlockId(0, 63, 0) === 'voidfactoryidle:platform_tile'
           && world.getBlockId(2, 63, 2) === 'voidfactoryidle:platform_tile' && world.getBlockId(-2, 63, -2) === 'voidfactoryidle:platform_tile');
         const beside = world.getBlockId(3, 63, 0);

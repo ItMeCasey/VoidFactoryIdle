@@ -277,6 +277,15 @@
       "renderType": "translucent",
       "noOcclusion": true,
       "noCollision": true
+    },
+    {
+      "id": "voidfactoryidle:void_harvester",
+      "name": "Void Harvester",
+      "kind": "collapse",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/monument_core"
+      }
     }
   ]
 }

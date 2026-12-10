@@ -10,4 +10,9 @@ for folder in ("startup_scripts", "server_scripts", "client_scripts"):
     target.mkdir(parents=True, exist_ok=True)
     for f in (ROOT / "data").glob("*.json"):
         shutil.copy(f, target / f.name)
+for folder in ("startup_scripts", "server_scripts", "client_scripts"):
+    lib = ROOT / folder / "lib"
+    lib.mkdir(parents=True, exist_ok=True)
+    for f in (ROOT / "shared").glob("*.js"):
+        shutil.copy(f, lib / f.name)
 print("synced", len(list((ROOT / "data").glob("*.json"))), "data files into 3 script folders")

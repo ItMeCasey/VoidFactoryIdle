@@ -1,0 +1,212 @@
+{
+  "entries": [
+    {
+      "id": "platform_tile",
+      "name": "Platform Tile",
+      "cost": 100,
+      "kind": "expansion",
+      "repeatable": true
+    },
+    {
+      "id": "belt",
+      "name": "Conveyor Belt (8)",
+      "cost": 40,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:conveyor_belt",
+        "count": 8
+      }
+    },
+    {
+      "id": "splitter",
+      "name": "Splitter",
+      "cost": 60,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:splitter",
+        "count": 1
+      }
+    },
+    {
+      "id": "merger",
+      "name": "Merger",
+      "cost": 60,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:merger",
+        "count": 1
+      }
+    },
+    {
+      "id": "auto_harvester",
+      "name": "Auto-Harvester",
+      "cost": 300,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:auto_harvester",
+        "count": 1
+      }
+    },
+    {
+      "id": "crusher",
+      "name": "Crusher",
+      "cost": 250,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:crusher",
+        "count": 1
+      }
+    },
+    {
+      "id": "smelter",
+      "name": "Smelter",
+      "cost": 400,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:smelter",
+        "count": 1
+      }
+    },
+    {
+      "id": "sand_node",
+      "name": "Sand Node",
+      "cost": 150,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:sand_node",
+        "count": 1
+      }
+    },
+    {
+      "id": "stone_node",
+      "name": "Stone Node",
+      "cost": 50,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:stone_node",
+        "count": 1
+      }
+    },
+    {
+      "id": "iron_node",
+      "name": "Iron Node",
+      "cost": 600,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:iron_node",
+        "count": 1
+      }
+    },
+    {
+      "id": "copper_node",
+      "name": "Copper Node",
+      "cost": 600,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:copper_node",
+        "count": 1
+      }
+    },
+    {
+      "id": "monument_foundation",
+      "name": "Monument: Foundation",
+      "cost": 500,
+      "kind": "monument",
+      "repeatable": false
+    },
+    {
+      "id": "monument_port",
+      "name": "Monument Input Port",
+      "cost": 100,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:monument_port",
+        "count": 1
+      },
+      "requires": "monument_foundation"
+    },
+    {
+      "id": "washer",
+      "name": "Washer",
+      "cost": 1200,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:washer",
+        "count": 1
+      },
+      "requires": "monument_foundation"
+    },
+    {
+      "id": "monument_pillars",
+      "name": "Monument: Pillars",
+      "cost": 5000,
+      "kind": "monument",
+      "repeatable": false,
+      "requires": "monument_foundation"
+    },
+    {
+      "id": "infuser",
+      "name": "Infuser",
+      "cost": 8000,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:infuser",
+        "count": 1
+      },
+      "requires": "monument_pillars"
+    },
+    {
+      "id": "crystal_node",
+      "name": "Crystal Node",
+      "cost": 3000,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:crystal_node",
+        "count": 1
+      },
+      "requires": "monument_foundation"
+    },
+    {
+      "id": "monument_conduit_rings",
+      "name": "Monument: Conduit Rings",
+      "cost": 25000,
+      "kind": "monument",
+      "repeatable": false,
+      "requires": "monument_pillars"
+    },
+    {
+      "id": "ember_node",
+      "name": "Ember Node",
+      "cost": 12000,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:ember_node",
+        "count": 1
+      },
+      "requires": "monument_pillars"
+    },
+    {
+      "id": "monument_core",
+      "name": "Monument: Core",
+      "cost": 100000,
+      "kind": "monument",
+      "repeatable": false,
+      "requires": "monument_conduit_rings"
+    }
+  ]
+}

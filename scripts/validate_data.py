@@ -206,6 +206,31 @@ for j, section in enumerate(monument.get("sections", [])):
         bad(where, "needs at least one box")
 
 
+# shop: every entry is bought with a positive price, requires a real earlier entry, and gives something that exists
+shop = load("shop.json").get("entries", [])
+shop_ids = [x.get("id") for x in shop]
+for i, entry in enumerate(shop):
+    where = f"shop.json[{i}]"
+    if shop_ids.count(entry.get("id")) > 1:
+        bad(where, f"duplicate entry {entry.get('id')}")
+    positive_int(where + ".cost", entry.get("cost"))
+    if entry.get("requires") and entry["requires"] not in shop_ids[:i]:
+        bad(where, f"requires {entry['requires']!r}, which must be an earlier entry")
+    gives = entry.get("gives")
+    if entry.get("kind") == "item":
+        if not gives or gives.get("id") not in block_ids | set(item_ids):
+            bad(where, f"gives {gives!r}, which is not a block or item of ours")
+        else:
+            positive_int(where + ".gives.count", gives.get("count"))
+    if entry.get("kind") == "monument" and entry.get("id", "").replace("monument_", "") not in {s.get("id") for s in monument.get("sections", [])}:
+        bad(where, "a monument entry must match a monument section id")
+for s in monument.get("sections", []):
+    if "monument_" + s.get("id") not in shop_ids:
+        bad("shop.json", f"monument section {s.get('id')} cannot be unlocked: no shop entry monument_{s.get('id')}")
+for placed in list(nodes) + list(machines) + ["conveyor_belt", "splitter", "merger", "auto_harvester", "monument_port"]:
+    if not any(x.get("gives", {}).get("id") == NS + placed for x in shop):
+        bad("shop.json", f"{placed} is never sold, and nothing else gives it, so a player can never get one")
+
 if problems:
     print("\n".join(problems))
     print(f"{len(problems)} problem(s)")

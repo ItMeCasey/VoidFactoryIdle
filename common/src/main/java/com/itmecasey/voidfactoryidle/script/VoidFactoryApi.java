@@ -2,10 +2,7 @@ package com.itmecasey.voidfactoryidle.script;
 
 import com.itmecasey.voidfactoryidle.VoidFactory;
 import com.itmecasey.voidfactoryidle.core.EconomyState;
-import com.itmecasey.voidfactoryidle.core.ShopCatalog;
 import com.itmecasey.voidfactoryidle.core.ShopEntry;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.function.Supplier;
 import java.util.function.ToLongFunction;
 
@@ -91,20 +88,6 @@ public final class VoidFactoryApi {
         }
     }
 
-    /** The ids of every shop entry, in shop order. */
-    public List<String> shopEntries() {
-        List<String> ids = new ArrayList<>();
-        for (ShopEntry e : ShopCatalog.ENTRIES) {
-            ids.add(e.id());
-        }
-        return ids;
-    }
-
-    public String shopCost(String id) {
-        ShopEntry e = ShopCatalog.byId(id);
-        return Long.toString(e == null ? 0L : e.cost());
-    }
-
     // -- writes (server scripts) -----------------------------------------------------------------------------------------
 
     /** Adds Coins and counts them as earned. Returns false when there is no world yet or the amount is not a valid whole number. */
@@ -148,10 +131,49 @@ public final class VoidFactoryApi {
         return s != null && value >= 0 && s.trySpendShards(value);
     }
 
-    /** Buys a catalog entry by id (prerequisite and Coins are checked). Returns whether it was bought. */
-    public boolean buy(String id) {
+    /**
+     * Buys one shop entry. The catalog lives in the game's scripts (data/shop.json); this checks the rules and takes the Coins:
+     * {@code requires} is an entry id that must have been bought (empty for none), and a one-time entry cannot be bought twice.
+     * Returns whether it was bought.
+     */
+    public boolean buyEntry(String id, String cost, String requires, boolean repeatable) {
         EconomyState s = state();
-        return s != null && s.buy(ShopCatalog.byId(id));
+        long price = lenient(cost);
+        if (s == null || price < 0 || id == null || id.isEmpty()) {
+            return false;
+        }
+        String need = requires == null || requires.isEmpty() ? null : requires;
+        return s.buy(new com.itmecasey.voidfactoryidle.core.ShopEntry(id, id, price, need, repeatable));
+    }
+
+    /** Sells {@code count} of an item at its sell value times the sell multiplier. Returns the Coins credited, as a string; "0" when the item has no value. */
+    public String sellItem(String itemId, int count) {
+        EconomyState s = state();
+        if (s == null || count <= 0) {
+            return "0";
+        }
+        long each;
+        try {
+            each = sellValue.applyAsLong(itemId);
+        } catch (RuntimeException e) {
+            each = 0L;
+        }
+        if (each <= 0) {
+            return "0";
+        }
+        long total = each > Long.MAX_VALUE / count ? Long.MAX_VALUE : each * count;
+        return Long.toString(s.sell(total));
+    }
+
+    /** Takes a percentage (0 to 100) of the current Coins, for the fall penalty. Returns the Coins taken, as a string. */
+    public String penalize(int percent) {
+        EconomyState s = state();
+        if (s == null || percent <= 0) {
+            return "0";
+        }
+        long coins = s.coins();
+        long take = java.math.BigInteger.valueOf(coins).multiply(java.math.BigInteger.valueOf(Math.min(100, percent))).divide(java.math.BigInteger.valueOf(100)).longValue();
+        return s.trySpend(take) ? Long.toString(take) : "0";
     }
 
     public boolean addMonumentProgress(String sectionId, String amount) {

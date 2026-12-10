@@ -57,7 +57,12 @@
   }
 
   LevelEvents.loaded(event => {
-    if (event.dimension === OVERWORLD && event.world) buildStarter(event.world);
+    if (event.dimension !== OVERWORLD || !event.world) return;
+    buildStarter(event.world);
+    global.vfWorld = event.world;
+    global.vfBuiltTiles = 0;
+    global.vfSolid = {};
+    if (global.voidFactorySyncWorld) global.voidFactorySyncWorld(event.world);
   });
 
   global.voidFactoryBuildStarter = buildStarter;
