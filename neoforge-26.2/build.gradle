@@ -34,6 +34,11 @@ neoForge {
         }
         client {
             client()
+            // development only: ./gradlew runClient -PvfQuickPlay=127.0.0.1:8850 joins that server straight away
+            if (providers.gradleProperty('vfQuickPlay').present) {
+                programArgument '--quickPlayMultiplayer'
+                programArgument providers.gradleProperty('vfQuickPlay').get()
+            }
         }
         server {
             server()

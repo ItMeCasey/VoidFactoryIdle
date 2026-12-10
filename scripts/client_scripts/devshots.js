@@ -4,10 +4,19 @@
   if (!JsonIO.exists('dev_client.json')) return;
   const J = name => Java.loadClass(name);
   let ticks = 0;
+  let worldTicks = 0;
   ClientEvents.tick(() => {
     ticks++;
     try {
       const mc = J('net.minecraft.client.Minecraft').getInstance();
+      // in a world (the client was started with --quickPlayMultiplayer): the hotbar, then the inventory screen
+      if (mc.level !== null && mc.player !== null) {
+        worldTicks++;
+        if (worldTicks === 200) Client.screenshot('vf_hotbar.png');
+        if (worldTicks === 210) mc.gui.setScreen(new (J('net.minecraft.client.gui.screens.inventory.InventoryScreen'))(mc.player));
+        if (worldTicks === 290) { Client.screenshot('vf_inventory.png'); console.log('VF-SHOTS world done'); }
+        return;
+      }
       if (ticks === 140) Client.screenshot('vf_title.png');
       if (ticks === 150) mc.gui.setScreen(new (J('net.minecraft.client.gui.screens.worldselection.SelectWorldScreen'))(mc.gui.screen()));
       if (ticks === 230) Client.screenshot('vf_worlds.png');

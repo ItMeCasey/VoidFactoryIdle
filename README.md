@@ -14,10 +14,10 @@ The game is [ModJS](https://github.com/ItMeCasey/ModJS) scripts. A small Java mo
 ```
 scripts/startup_scripts/   items, blocks (with their behavior), world type, creative tab
 scripts/server_scripts/    world, nodes, expansion, monument, collapse, fall penalty, HUD numbers, self test
-scripts/client_scripts/    the HUD
+scripts/client_scripts/    the HUD, the main menu, toast hiding
 scripts/shared/            logic modules used by both (machines, belts, ports, shop, expansion, collapse)
 scripts/data/              items, machines, nodes, monument blueprint, shop, upgrades, settings (JSON)
-scripts/assets/            block textures, ghost textures, synthesized sounds
+scripts/assets/            block textures, ghost textures, the game font, synthesized sounds
 common/ version-26.2/      the Java kernel: Coins, Shards, purchases, progress as 64 bit values, and the VoidFactory script global
 neoforge-26.2/             the NeoForge build; the scripts ship inside the jar and ModJS loads them as a script pack
 ```

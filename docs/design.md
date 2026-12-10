@@ -70,6 +70,6 @@ producible, processing always adds value, and the sell-value data map matches `i
 
 ## Not built or not seen
 
-The custom UI shell (own hotbar, inventory screen, font), and everything that only shows on a real client in play: the HUD, the terminal
+The custom UI shell is built (`UiShell.java`, `VoidInventoryScreen.java`, `scripts/make_font.py`) and was seen in a real client in a world. Still unseen on a real client in play: the terminal
 screen, the textures, the translucent ghost blocks, the sounds. A client was started once to check that the assets and scripts load
 (205 asset files generated, no missing models or textures); nobody has played it.

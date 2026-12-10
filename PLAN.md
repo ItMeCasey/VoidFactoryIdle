@@ -1,6 +1,6 @@
 # Void Factory: Idle, build plan
 
-Status: built (2026-12-09), see PROJECT_STATUS.md. The plan below is the original design; phases 0 to 8 are done and verified headless, phase 9 (custom UI shell) and the real-client checks are not.
+Status: built (2026-12-09), see PROJECT_STATUS.md. The plan below is the original design; phases 0 to 8 are done and verified headless, phase 9 (custom UI shell: menu, hotbar, inventory, font) is built and seen in a real client; the other real-client checks are not done.
 
 ## 1. Ground rules
 

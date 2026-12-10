@@ -31,6 +31,7 @@ public final class NeoForgeVoidFactory {
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             ModJsBridge.installClient("VoidFactoryClient", new com.itmecasey.voidfactoryidle.neoforge.client.ClientApi());
             com.itmecasey.voidfactoryidle.neoforge.client.MenuBackground.install();
+            com.itmecasey.voidfactoryidle.neoforge.client.UiShell.install();
         }
     }
 
