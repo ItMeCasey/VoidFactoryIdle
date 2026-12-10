@@ -30,7 +30,7 @@ Falling off the platform brings you back and costs a small share of your Coins.
 
 ![For players](https://raw.githubusercontent.com/ItMeCasey/VoidFactoryIdle/main/branding/banners/h_players.png)
 
-- **Permanent upgrades** bought with Astral Shards: faster belts, a higher sell multiplier, a Wireless Relay that sells machine output with no belts at all, and New Game+ for harder quotas.
+- **Permanent upgrades** bought with Astral Shards: faster belts, a higher sell multiplier, a Wireless Relay that sells machine output with no belts at all, and Harder Monument for bigger quotas.
 - The HUD shows your Coins with income per second, your Shards, and the progress of the monument section you are building.
 - Worlds use the **Void Factory** world type, picked on the Create World screen.
 - Nothing needs setting up: a new world is ready to play.
