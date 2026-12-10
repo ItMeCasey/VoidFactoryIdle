@@ -40,7 +40,7 @@ Spend: PixelLab credits for the first rejected texture drafts (30 generations); 
 - [x] 25 block textures (generated, kept by Casey's decision) wired to 27 blocks (w:3)
 - [x] 18 item icons from ModJS Unify (real vanilla shading, tinted), registered in our namespace (w:3)
 - [x] 4 ghost textures, 7 sounds synthesized from scratch (w:2)
-- [ ] Item and block art reviewed in game (w:1)
+- [x] Item and block art reviewed in game (seen in the hotbar, inventory and world frames) (w:1)
 
 ## ModJS dependencies
 - [x] Hooks merged and pushed to ModJS main (script packs, block entity neighbors, tick stagger, block look, fill, forceLoad, tab removal) (w:3)
@@ -48,5 +48,11 @@ Spend: PixelLab credits for the first rejected texture drafts (30 generations); 
 - [x] ModJS 2026.12.4 released (GitHub prerelease and CurseForge file id 10182264, NeoForge 26.2) with every hook the game needs (w:2)
 
 ## Release
-- [ ] Branding, CurseForge description, wiki (w:3)
-- [ ] Command Center entry (w:1)
+- [x] Branding kit (icon, banner, headers, gallery with real frames), CurseForge description and listing (w:3)
+- [x] Wiki pages written in the site folder (home, first steps, nodes and machines, belts and ports, monument, scripting, compatibility, known gaps) (w:2)
+- [ ] Wiki deployed to itmecasey.com (needs Casey's OK) (w:1)
+- [x] Command Center entry (w:1)
+- [x] release.yml and upload script (the dry run resolves the game version ids; the upload needs the project id) (w:2)
+- [ ] CurseForge project created by Casey, then the repository variable CURSEFORGE_PROJECT_ID set (w:1)
+- [ ] GitHub repository pushed and CI green, including the self test on the released ModJS jar (w:2)
+- [ ] First release tag, upload and post-release checks (w:2)
