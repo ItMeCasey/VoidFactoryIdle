@@ -113,6 +113,21 @@
           && world.getBlockId(16, 64, -4) === 'voidfactoryidle:ghost_pillar' && world.getBlockId(12, 70, -4) === 'voidfactoryidle:ghost_conduit_ring'
           && world.getBlockId(12, 65, 0) === 'voidfactoryidle:ghost_core');
         check('kernel: the VoidFactory global exists', typeof VoidFactory !== 'undefined');
+        const Registries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
+        const Identifier = Java.loadClass('net.minecraft.resources.Identifier');
+        const has = id => Registries.ITEM.getOptional(Identifier.parse(id)).isPresent();
+        const missing = items.filter(i => !has(i.id)).map(i => i.id);
+        check('registry: all 18 items exist (missing: ' + missing.join(', ') + ')', missing.length === 0);
+        const blockMissing = blocks.filter(b => b.kind !== 'ghost' && b.kind !== 'collapse' && !has(b.id)).map(b => b.id);
+        check('registry: every block that has an item exists as one (missing: ' + blockMissing.join(', ') + ')', blockMissing.length === 0);
+        const noItem = blocks.filter(b => (b.kind === 'ghost' || b.kind === 'collapse') && has(b.id)).map(b => b.id);
+        check('registry: ghost blocks and the Void Harvester have no item (found: ' + noItem.join(', ') + ')', noItem.length === 0);
+        try {
+          const all = Utils.server.getRecipeManager().getRecipes();
+          const ids = [];
+          all.forEach(r => ids.push(String(r.id())));
+          check('zero crafting: no recipe at all is left (left: ' + ids.join(', ') + ')', ids.length === 0);
+        } catch (e) { check('zero crafting: could not read the recipes: ' + e, false); }
         global.voidFactoryTests.forEach(t => { try { t(check, world); } catch (e) { check('test threw: ' + e, false); } });
       } catch (e) {
         check('self test threw: ' + e, false);

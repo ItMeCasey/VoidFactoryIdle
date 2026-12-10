@@ -16,7 +16,7 @@
       "tier": "raw",
       "value": 4,
       "art": {
-        "material": "iron",
+        "material": "iron_chunk",
         "kind": "raw"
       }
     },
@@ -26,7 +26,7 @@
       "tier": "raw",
       "value": 3,
       "art": {
-        "material": "copper",
+        "material": "copper_chunk",
         "kind": "raw"
       }
     },
@@ -188,6 +188,8 @@
     "ember": "#F2A03D",
     "ember_alloy": "#9C6BE0",
     "iron": "#C9B79A",
-    "copper": "#E77C56"
+    "copper": "#E77C56",
+    "iron_chunk": "#C9B79A",
+    "copper_chunk": "#E77C56"
   }
 }

@@ -27,14 +27,15 @@ const colors = {};
 Object.keys(data.colors).forEach(m => { colors[m] = parseInt(data.colors[m].slice(1), 16); });
 Unify.colors(colors);
 
-// one Unify call per material, with only the kinds we use
+// one Unify call per material, with only the kinds we use. The materials are named so that no id collides with a vanilla item
+// (iron_chunk and copper_chunk, not iron and copper, for the raw kind): Unify would otherwise add recipes that convert vanilla items.
 const kindsByMaterial = {};
 data.items.forEach(item => {
   const m = item.art.material;
   (kindsByMaterial[m] = kindsByMaterial[m] || new Set()).add(item.art.kind);
 });
 Object.keys(kindsByMaterial).forEach(m => {
-  Unify.materials({ materials: [m], kinds: Array.from(kindsByMaterial[m]), includeVanilla: true });
+  Unify.materials({ materials: [m], kinds: Array.from(kindsByMaterial[m]) });
 });
 
 StartupEvents.registry('item', event => {
