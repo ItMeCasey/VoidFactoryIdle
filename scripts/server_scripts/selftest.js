@@ -45,12 +45,55 @@
         } catch (e) {
           check('integration check threw: ' + e, false);
         }
-        finish();
+        integration2(world);
       });
     } catch (e) {
       check('integration threw: ' + e, false);
       finish();
     }
+  }
+
+  // expansion, the monument turning solid, and Void Collapse, driven through the kernel like real play does
+  function integration2(world) {
+    const NS = 'voidfactoryidle:';
+    const expansion = require('lib/expansion');
+    const monument = require('data/monument.json');
+    const shop = require('lib/shop');
+    try {
+      VoidFactory.addCoins('100000000');
+      for (let n = 0; n < 3; n++) VoidFactory.buyEntry('platform_tile', expansion.cost(n), '', true);
+      monument.sections.forEach(s => {
+        VoidFactory.buyEntry('monument_' + s.id, String(shop.byId('monument_' + s.id).cost), shop.byId('monument_' + s.id).requires || '', false);
+        s.quota.forEach(q => VoidFactory.addMonumentProgress(s.id + '/' + q.id, String(q.count)));
+      });
+      check('kernel: three tiles and four sections were bought', VoidFactory.purchases('platform_tile') === 3 && VoidFactory.purchases('monument_core') === 1);
+    } catch (e) {
+      check('integration2 setup threw: ' + e, false);
+      finish();
+      return;
+    }
+    Utils.runAfter(60, () => {
+      try {
+        const c1 = expansion.tileCentre(1), c3 = expansion.tileCentre(3);
+        check('expansion: bought tiles appear in the world', world.getBlockId(c1.x, 63, c1.z) === NS + 'platform_tile' && world.getBlockId(c3.x + 2, 63, c3.z - 2) === NS + 'platform_tile');
+        check('monument: finished sections turned solid', world.getBlockId(12, 63, 0) === NS + 'monument_foundation' && world.getBlockId(16, 64, -4) === NS + 'monument_pillar'
+          && world.getBlockId(12, 70, -4) === NS + 'monument_conduit_ring' && world.getBlockId(12, 65, 0) === NS + 'monument_core');
+        check('collapse: the Void Harvester appears when the monument is whole', world.getBlockId(0, 64, 0) === NS + 'void_harvester');
+        const coinsBefore = VoidFactory.coins();
+        const shards = global.voidFactoryCollapse(world);
+        check('collapse: it awards Astral Shards (' + shards + ')', shards >= 5 && Number(VoidFactory.astralShards()) === shards);
+        check('collapse: Coins and purchases reset, shards stay', VoidFactory.coins() === '0' && VoidFactory.purchases('platform_tile') === 0 && VoidFactory.purchases('monument_core') === 0);
+        check('collapse: the built tiles are gone and the starter platform is back', world.getBlockId(c1.x, 63, c1.z) === 'minecraft:air' && world.getBlockId(0, 63, 0) === NS + 'platform_tile'
+          && world.getBlockId(0, 64, -2) === NS + 'trade_terminal');
+        check('collapse: the monument is ghost again', world.getBlockId(12, 63, 0) === NS + 'ghost_foundation' && world.getBlockId(12, 65, 0) === NS + 'ghost_core'
+          && world.getBlockId(12, 70, -4) === NS + 'ghost_conduit_ring');
+        check('collapse: the real crusher chain from before is gone too', world.getBlockId(5, 70, 9) === 'minecraft:air');
+        VoidFactory.setSellMultiplierBp(10000);
+      } catch (e) {
+        check('integration2 threw: ' + e, false);
+      }
+      finish();
+    });
   }
 
   LevelEvents.loaded(event => {

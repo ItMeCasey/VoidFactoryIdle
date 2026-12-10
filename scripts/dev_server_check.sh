@@ -6,6 +6,7 @@ set -u
 MAX="${1:-300}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LOG="${2:-$ROOT/neoforge-26.2/run/dev-server.log}"
+rm -rf "$ROOT/neoforge-26.2/run/world"   # every run starts from a fresh void world
 mkdir -p "$ROOT/neoforge-26.2/run/modjs"
 echo '{"selftest": true}' > "$ROOT/neoforge-26.2/run/modjs/dev.json"
 cd "$ROOT/neoforge-26.2" || exit 1

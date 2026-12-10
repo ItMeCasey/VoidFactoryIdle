@@ -96,17 +96,23 @@
     }
   }
 
-  BlockEvents.rightClicked(NS + 'void_harvester', event => {
-    event.cancel();
+  // returns the shards awarded, or -1 when the monument is not finished
+  function doCollapse(world) {
     const shards = collapse.collapse(VoidFactory);
-    if (shards < 0) return;
-    const world = event.world;
+    if (shards < 0) return -1;
     clearAll(world);
     global.vfBuiltTiles = 0;
     global.vfSolid = {};
     global.voidFactoryBuildStarter(world);
     Utils.runCommand('tp @a 0 ' + (FLOOR_Y + 1) + ' 0');
     console.log('Void Factory: collapse gave ' + shards + ' Astral Shards');
+    return shards;
+  }
+  global.voidFactoryCollapse = doCollapse;
+
+  BlockEvents.rightClicked(NS + 'void_harvester', event => {
+    event.cancel();
+    doCollapse(event.world);
   });
 
   // ---- falling into the void: back to the platform with a Coin penalty ----
