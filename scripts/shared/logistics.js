@@ -99,13 +99,14 @@ exports.harvesterTick = function (be, now, rnd, kernel) {
 };
 
 // the terminal sells everything in its slots at once
-exports.terminalTick = function (be, kernel) {
+exports.terminalTick = function (be, kernel, onSold) {
   let sold = 0;
   for (let i = 0; i < be.getSize(); i++) {
     let count = be.getCount(i);
     if (count <= 0) continue;
     if (kernel.sellItem(be.getItemId(i), count) !== '0') { be.shrink(i, count); sold += count; }
   }
+  if (sold > 0 && onSold) onSold(sold);
   return sold;
 };
 

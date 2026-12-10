@@ -1,0 +1,51 @@
+{
+  "click": {
+    "sounds": [
+      {
+        "name": "voidfactoryidle:click"
+      }
+    ]
+  },
+  "deny": {
+    "sounds": [
+      {
+        "name": "voidfactoryidle:deny"
+      }
+    ]
+  },
+  "sell": {
+    "sounds": [
+      {
+        "name": "voidfactoryidle:sell"
+      }
+    ]
+  },
+  "buy": {
+    "sounds": [
+      {
+        "name": "voidfactoryidle:buy"
+      }
+    ]
+  },
+  "harvest": {
+    "sounds": [
+      {
+        "name": "voidfactoryidle:harvest"
+      }
+    ]
+  },
+  "complete": {
+    "sounds": [
+      {
+        "name": "voidfactoryidle:complete"
+      }
+    ]
+  },
+  "collapse": {
+    "sounds": [
+      {
+        "name": "voidfactoryidle:collapse"
+      }
+    ]
+  }
+}

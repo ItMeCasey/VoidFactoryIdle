@@ -1,6 +1,7 @@
 // The running game: hand harvesting, platform expansion, the monument turning solid, Void Collapse, the fall penalty, and the numbers
 // sent to the HUD. Block behavior (machines, belts, ports, the terminal) lives in the startup scripts; the logic of both is in lib/.
 (function () {
+  const dirs = require('lib/dirs');
   const logistics = require('lib/logistics');
   const expansion = require('lib/expansion');
   const collapse = require('lib/collapse');
@@ -30,6 +31,7 @@
       const got = logistics.roll(id, Utils.random);
       give(event.player, got.id, got.count);
       logistics.nodeHarvested(be, global.vfTick, 1);
+      dirs.toPlayer(event.player, 'harvest', 0.7, 0.9 + Utils.random() * 0.3);
     });
   });
 
@@ -46,6 +48,7 @@
       if (!global.vfSolid[id]) {
         monumentLib.place(world, ORIGIN, id, 'solid');
         global.vfSolid[id] = true;
+        dirs.world('complete', ORIGIN.x, ORIGIN.y + 2, ORIGIN.z, 2);
       }
     });
     // the Void Harvester appears when the whole monument stands
@@ -105,6 +108,7 @@
     global.vfSolid = {};
     global.voidFactoryBuildStarter(world);
     Utils.runCommand('tp @a 0 ' + (FLOOR_Y + 1) + ' 0');
+    dirs.world('collapse', 0, FLOOR_Y + 1, 0, 3);
     console.log('Void Factory: collapse gave ' + shards + ' Astral Shards');
     return shards;
   }
