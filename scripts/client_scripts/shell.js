@@ -4,6 +4,8 @@
   try {
     Client.hideToasts('tutorial', 'recipe', 'advancement', 'system');
     Client.disableTutorial();
+    // a Void Factory world comes from a modded world type, which the game would ask about ("experimental settings, continue?"): ModJS answers yes
+    Client.skipExperimentalWarning();
   } catch (e) {
     console.log('Void Factory: could not hide the vanilla toasts: ' + e);
   }

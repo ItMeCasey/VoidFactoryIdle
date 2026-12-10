@@ -59,6 +59,10 @@ public final class UiShell {
         NeoForge.EVENT_BUS.addListener(UiShell::onScreenForeground);
         NeoForge.EVENT_BUS.addListener(UiShell::onScreenInit);
         NeoForge.EVENT_BUS.addListener(UiShell::onPauseMenuInit);
+        NeoForge.EVENT_BUS.addListener(UiShell::onCreateWorldOpening);
+        NeoForge.EVENT_BUS.addListener(UiShell::onCreateWorldInit);
+        NeoForge.EVENT_BUS.addListener(UiShell::onCreateWorldRender);
+        NeoForge.EVENT_BUS.addListener(UiShell::onClientTick);
     }
 
     private static void onLayer(RenderGuiLayerEvent.Pre event) {
@@ -185,6 +189,46 @@ public final class UiShell {
                 button.setY(y);
                 y += button.getHeight() + 4;
             }
+        }
+    }
+
+    /** Every way into the vanilla Create World screen (the world list's button included) goes to the New Game screen instead. */
+    private static void onCreateWorldOpening(ScreenEvent.Opening event) {
+        if (event.getNewScreen() instanceof net.minecraft.client.gui.screens.worldselection.CreateWorldScreen) {
+            com.itmecasey.voidfactoryidle.VoidFactory.LOGGER.info("Create World screen opening, New Game flow active: {}", NewGameScreen.creating());
+        }
+        if (event.getNewScreen() instanceof net.minecraft.client.gui.screens.worldselection.CreateWorldScreen && !NewGameScreen.creating()) {
+            event.setNewScreen(new NewGameScreen(event.getCurrentScreen()));
+        }
+    }
+
+    /** When the New Game flow opened the vanilla screen, fill it in and press Create. */
+    private static void onCreateWorldInit(ScreenEvent.Init.Post event) {
+        if (event.getScreen() instanceof net.minecraft.client.gui.screens.worldselection.CreateWorldScreen create && NewGameScreen.creating()) {
+            com.itmecasey.voidfactoryidle.VoidFactory.LOGGER.info("Create World screen built, filling it in");
+            NewGameScreen.drive(create);
+        }
+    }
+
+    /** The vanilla screen is never drawn: it is only a tool of the New Game flow. */
+    private static void onCreateWorldRender(ScreenEvent.Render.Pre event) {
+        if (event.getScreen() instanceof net.minecraft.client.gui.screens.worldselection.CreateWorldScreen) {
+            event.setCanceled(true);
+        }
+    }
+
+    private static String lastScreen = "";
+
+    /** Logs every change of screen while a new game is being created, so a stalled creation shows where it stopped. */
+    private static void onClientTick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
+        if (!NewGameScreen.creating() && !NewGameScreen.recentlyCreating()) {
+            return;
+        }
+        Screen screen = Minecraft.getInstance().gui.screen();
+        String name = screen == null ? "none" : screen.getClass().getName();
+        if (!name.equals(lastScreen)) {
+            lastScreen = name;
+            com.itmecasey.voidfactoryidle.VoidFactory.LOGGER.info("New Game: the screen is now {}", name);
         }
     }
 

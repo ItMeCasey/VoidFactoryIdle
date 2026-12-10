@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Takes full-size frames of every screen and HUD element with a dev client (1600x900) into neoforge-26.2/run/screenshots (vf_*.png), by
 # running scripts/client_scripts/devshots.js. Closes the client, the server and anything still holding port 8850, by pid, when done.
-# Usage: bash scripts/dev_client_shots.sh [max seconds, default 600] [world|menu]
+# Usage: bash scripts/dev_client_shots.sh [max seconds, default 600] [world|menu|newgame]
+#   newgame: a client with no world opens the New Game screen, creates a world through it and shoots that world (the test world is deleted after).
 #   world (default): starts the dev server and a client that joins it, shoots the HUD, inventory, terminal, lab, machines and pause menu.
 #   menu: a client with no world, shoots the title screen and the menu screens.
 # Goes through the Gradle slot wrapper and the isolated launcher (the client never touches the desktop).
@@ -22,7 +23,8 @@ close_all() {
 close_all
 mkdir -p "$RUN/modjs"
 rm -f "$RUN"/screenshots/vf_*.png
-if [ "$MODE" = "menu" ]; then echo '{"menu": true}' > "$RUN/modjs/dev_client.json"; else echo '{}' > "$RUN/modjs/dev_client.json"; fi
+case "$MODE" in menu) echo '{"menu": true}' > "$RUN/modjs/dev_client.json";; newgame) echo '{"newgame": true}' > "$RUN/modjs/dev_client.json";; *) echo '{}' > "$RUN/modjs/dev_client.json";; esac
+rm -rf "$RUN/saves/Test Factory"*
 END=$((SECONDS + MAX))
 cd "$ROOT/neoforge-26.2" || exit 1
 if [ "$MODE" = "world" ]; then
@@ -31,6 +33,8 @@ if [ "$MODE" = "world" ]; then
   bash /c/Users/casey/.claude/tools/gradle-slot.sh ./gradlew runServer --no-daemon > "$RUN/dev-server.log" 2>&1 &
   until grep -aq 'Done (' "$RUN/dev-server.log" 2>/dev/null; do [ $SECONDS -ge $END ] && { echo "server did not start"; close_all; exit 1; }; sleep 4; done
   EXTRA="-PvfQuickPlay=127.0.0.1:8850"; DONE="VF-SHOTS world done"
+elif [ "$MODE" = "newgame" ]; then
+  EXTRA=""; DONE="VF-SHOTS newgame done"
 else
   EXTRA=""; DONE="VF-SHOTS menu done"
 fi
@@ -38,4 +42,5 @@ CMD="\"C:\Program Files\Git\bin\bash.exe\" C:/Users/casey/.claude/tools/gradle-s
 powershell -NoProfile -File C:/Users/casey/.claude/tools/launch-isolated.ps1 -Run -WorkDir "$WIN_ROOT\neoforge-26.2" -Command "$CMD" >/dev/null 2>&1
 until sed 's/\x1b\[[0-9;]*m//g' "$RUN/logs/latest.log" 2>/dev/null | grep -aq "$DONE"; do [ $SECONDS -ge $END ] && { echo "client did not finish"; break; }; sleep 4; done
 close_all
+rm -rf "$RUN/saves/Test Factory"*
 ls "$RUN/screenshots" | grep '^vf_'

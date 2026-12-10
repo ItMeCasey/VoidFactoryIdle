@@ -4,7 +4,9 @@
 // for players. The mouse is moved with VoidFactoryClient.devMouse (the game's own position, never the operating system's cursor).
 (function () {
   if (!JsonIO.exists('dev_client.json')) return;
-  const menuMode = !!(JsonIO.read('dev_client.json') || {}).menu;   // a plain client start, no world: shoot the menus
+  const flags = JsonIO.read('dev_client.json') || {};
+  const menuMode = !!flags.menu;   // a plain client start, no world: shoot the menus
+  const newGameMode = !!flags.newgame;   // a plain client start: open New Game, create a world through it, shoot what it makes
   const J = name => Java.loadClass(name);
   const SCREENS = 'net.minecraft.client.gui.screens.';
   let menuTicks = 0, worldTicks = 0;
@@ -76,13 +78,27 @@
     [410, mc => { Client.screenshot('vf_access.png'); console.log('VF-SHOTS menu done'); }]
   ];
 
+  // the New Game flow: the screen, then a world made through it, then the world
+  const newGame = [
+    [100, mc => VoidFactoryClient.newGame()],
+    [160, mc => Client.screenshot('vf_newgame.png')],
+    [170, mc => VoidFactoryClient.devCreateWorld('Test Factory')]
+  ];
+  const newWorld = [
+    [260, mc => Client.screenshot('vf_newworld_hud.png')],
+    [270, mc => { mc.player.setXRot(60); mc.player.setYRot(30); }],
+    [300, mc => Client.screenshot('vf_newworld_platform.png')],
+    [310, mc => console.log('VF-SHOTS newgame done')]
+  ];
+
   ClientEvents.tick(() => {
     try {
       const mc = J('net.minecraft.client.Minecraft').getInstance();
       const inWorld = mc.level !== null && mc.player !== null;
-      if (!inWorld && !menuMode) return;   // still connecting
+      if (!inWorld && !menuMode && !newGameMode) return;   // still connecting
       const t = inWorld ? ++worldTicks : ++menuTicks;
-      (inWorld ? world : menu).forEach(step => { if (step[0] === t) step[1](mc); });
+      const list = inWorld ? (newGameMode ? newWorld : world) : (newGameMode ? newGame : menu);
+      list.forEach(step => { if (step[0] === t) step[1](mc); });
     } catch (e) {
       console.log('VF-SHOTS error at ' + (worldTicks || menuTicks) + ': ' + e);
     }

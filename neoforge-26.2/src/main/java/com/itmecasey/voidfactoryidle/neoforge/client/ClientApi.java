@@ -62,11 +62,18 @@ public final class ClientApi {
         }
     }
 
-    /** Opens the create world screen; leaving it returns to the screen the player came from. */
+    /** Development only (needs run/modjs/dev_client.json): creates a world as the New Game screen would, with this name. */
+    public void devCreateWorld(String name) {
+        if (java.nio.file.Files.exists(net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("modjs").resolve("dev_client.json"))) {
+            Minecraft mc = Minecraft.getInstance();
+            NewGameScreen.begin(mc, mc.gui.screen(), name);
+        }
+    }
+
+    /** Opens the New Game screen, which only asks for a name; leaving it returns to the screen the player came from. */
     public void newGame() {
         Minecraft mc = Minecraft.getInstance();
-        Screen back = mc.gui.screen();
-        CreateWorldScreen.openFresh(mc, () -> mc.gui.setScreen(back));
+        mc.gui.setScreen(new NewGameScreen(mc.gui.screen()));
     }
 
     /** The versions shown in the corner of the main menu, read from the running game: Minecraft, NeoForge and ModJS, one per line. */
