@@ -712,6 +712,22 @@ def save_panorama(wall):
         f.save(out / f"panorama_{i}.png")
     Image.new("LA", (1, 1), (0, 0)).save(out / "panorama_overlay.png")
 
+def save_icons():
+    """The accessibility icon for the main menu button: the universal access figure, 16x16, light on transparent."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    light, edge = (216, 225, 238, 255), (122, 135, 166, 255)
+    d.ellipse([6, 0, 9, 3], fill=light)                       # head
+    d.rectangle([2, 5, 13, 6], fill=light)                    # arms
+    d.rectangle([7, 7, 8, 10], fill=light)                    # body
+    d.line([(7, 11), (4, 15)], fill=light, width=2)           # legs
+    d.line([(8, 11), (11, 15)], fill=light, width=2)
+    for x in range(16):                                       # a darker underside so it reads on light and dark buttons
+        for y in range(15, 0, -1):
+            if img.getpixel((x, y))[3] and not img.getpixel((x, y + 1 if y < 15 else y))[3] and y < 15:
+                img.putpixel((x, y + 1), edge)
+    img.save(OURS / "accessibility.png")
+
 def save_all():
     OURS.mkdir(parents=True, exist_ok=True)
     wall = scene_iso().to_image()
@@ -719,6 +735,7 @@ def save_all():
     space = scene_iso(island=False).to_image()
     space.resize((W * 4, H * 4), Image.NEAREST).save(OURS / "background.png")
     save_logo()
+    save_icons()
     save_menu_textures()
     save_button_sprites()
     save_widget_sprites()

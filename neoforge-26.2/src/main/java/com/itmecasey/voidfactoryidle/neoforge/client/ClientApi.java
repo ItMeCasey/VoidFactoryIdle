@@ -43,6 +43,21 @@ public final class ClientApi {
         CreateWorldScreen.openFresh(mc, () -> mc.gui.setScreen(back));
     }
 
+    /** The versions shown in the corner of the main menu, read from the running game: Minecraft, NeoForge and ModJS, one per line. */
+    public String versions() {
+        StringBuilder line = new StringBuilder("Minecraft ").append(net.minecraft.SharedConstants.getCurrentVersion().name());
+        for (String[] mod : new String[][] {{"neoforge", "NeoForge"}, {"modjs", "ModJS"}}) {
+            net.neoforged.fml.ModList.get().getModContainerById(mod[0])
+                .ifPresent(c -> line.append('\n').append(mod[1]).append(' ').append(c.getModInfo().getVersion()));
+        }
+        return line.toString();
+    }
+
+    /** The game's own copyright line from the vanilla main menu (the title.credits text), in the player's language. */
+    public String copyright() {
+        return net.minecraft.client.resources.language.I18n.get("title.credits");
+    }
+
     public void accessibility() {
         Minecraft mc = Minecraft.getInstance();
         mc.gui.setScreen(new AccessibilityOptionsScreen(mc.gui.screen(), mc.options));
