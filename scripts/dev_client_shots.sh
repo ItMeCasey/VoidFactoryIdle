@@ -44,4 +44,6 @@ powershell -NoProfile -File $(cygpath -m "$HOME")/.claude/tools/launch-isolated.
 until sed 's/\x1b\[[0-9;]*m//g' "$RUN/logs/latest.log" 2>/dev/null | grep -aq "$DONE"; do [ $SECONDS -ge $END ] && { echo "client did not finish"; break; }; sleep 4; done
 close_all
 rm -rf "$RUN/saves/Test Factory"*
+# the isolated launcher writes a muted options.txt; give the playable dev client its sound back
+sed -i "s/^soundCategory_master:.*/soundCategory_master:0.5/; s/^soundCategory_weather:.*/soundCategory_weather:1.0/" "$RUN/options.txt" 2>/dev/null
 ls "$RUN/screenshots" | grep '^vf_'
