@@ -19,7 +19,8 @@
         "side": "voidfactoryidle:block/trade_terminal_side",
         "top": "voidfactoryidle:block/machine_top",
         "bottom": "voidfactoryidle:block/machine_casing"
-      }
+      },
+      "noOcclusion": true
     },
     {
       "id": "voidfactoryidle:stone_node",
@@ -85,7 +86,8 @@
         "side": "voidfactoryidle:block/machine_casing",
         "top": "voidfactoryidle:block/machine_top",
         "bottom": "voidfactoryidle:block/machine_casing"
-      }
+      },
+      "noOcclusion": true
     },
     {
       "id": "voidfactoryidle:washer",
@@ -97,7 +99,8 @@
         "side": "voidfactoryidle:block/machine_casing",
         "top": "voidfactoryidle:block/machine_top",
         "bottom": "voidfactoryidle:block/machine_casing"
-      }
+      },
+      "noOcclusion": true
     },
     {
       "id": "voidfactoryidle:smelter",
@@ -109,7 +112,8 @@
         "side": "voidfactoryidle:block/machine_casing",
         "top": "voidfactoryidle:block/machine_top",
         "bottom": "voidfactoryidle:block/machine_casing"
-      }
+      },
+      "noOcclusion": true
     },
     {
       "id": "voidfactoryidle:infuser",
@@ -121,7 +125,8 @@
         "side": "voidfactoryidle:block/machine_casing",
         "top": "voidfactoryidle:block/machine_top",
         "bottom": "voidfactoryidle:block/machine_casing"
-      }
+      },
+      "noOcclusion": true
     },
     {
       "id": "voidfactoryidle:conveyor_belt",
@@ -202,7 +207,8 @@
         "side": "voidfactoryidle:block/machine_casing",
         "top": "voidfactoryidle:block/machine_top",
         "bottom": "voidfactoryidle:block/machine_casing"
-      }
+      },
+      "noOcclusion": true
     },
     {
       "id": "voidfactoryidle:monument_foundation",
@@ -354,7 +360,8 @@
         "side": "voidfactoryidle:block/machine_casing",
         "top": "voidfactoryidle:block/machine_top",
         "bottom": "voidfactoryidle:block/machine_casing"
-      }
+      },
+      "noOcclusion": true
     },
     {
       "id": "voidfactoryidle:press",
@@ -366,7 +373,8 @@
         "side": "voidfactoryidle:block/machine_casing",
         "top": "voidfactoryidle:block/machine_top",
         "bottom": "voidfactoryidle:block/machine_casing"
-      }
+      },
+      "noOcclusion": true
     },
     {
       "id": "voidfactoryidle:assembler",
@@ -378,7 +386,8 @@
         "side": "voidfactoryidle:block/machine_casing",
         "top": "voidfactoryidle:block/machine_top",
         "bottom": "voidfactoryidle:block/machine_casing"
-      }
+      },
+      "noOcclusion": true
     },
     {
       "id": "voidfactoryidle:void_reactor",
@@ -390,7 +399,8 @@
         "side": "voidfactoryidle:block/machine_casing",
         "top": "voidfactoryidle:block/machine_top",
         "bottom": "voidfactoryidle:block/machine_casing"
-      }
+      },
+      "noOcclusion": true
     },
     {
       "id": "voidfactoryidle:research_lab",
@@ -402,7 +412,8 @@
         "side": "voidfactoryidle:block/machine_casing",
         "top": "voidfactoryidle:block/machine_top",
         "bottom": "voidfactoryidle:block/machine_casing"
-      }
+      },
+      "noOcclusion": true
     },
     {
       "id": "voidfactoryidle:aether_node",
@@ -423,7 +434,8 @@
         "side": "voidfactoryidle:block/machine_casing",
         "top": "voidfactoryidle:block/machine_top",
         "bottom": "voidfactoryidle:block/machine_casing"
-      }
+      },
+      "noOcclusion": true
     },
     {
       "id": "voidfactoryidle:conveyor_belt_f",
