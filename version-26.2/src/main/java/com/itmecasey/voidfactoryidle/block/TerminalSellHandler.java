@@ -12,7 +12,7 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
  * every item put in is sold at once for its Coin value and an item without a value is refused. A transaction that is rolled back
  * takes its Coins back.
  */
-public final class TerminalSellHandler extends SnapshotJournal<Long> implements ResourceHandler<ItemResource> {
+public final class TerminalSellHandler extends SnapshotJournal<long[]> implements ResourceHandler<ItemResource> {
     private final TradeTerminalBlockEntity terminal;
 
     public TerminalSellHandler(TradeTerminalBlockEntity terminal) {
@@ -20,21 +20,22 @@ public final class TerminalSellHandler extends SnapshotJournal<Long> implements 
     }
 
     @Override
-    protected Long createSnapshot() {
+    protected long[] createSnapshot() {
         EconomyState state = terminal.economy();
-        return state == null ? 0L : state.coins();
+        return state == null ? new long[2] : new long[] {state.coins(), state.totalEarned()};
     }
 
     @Override
-    protected void revertToSnapshot(Long snapshot) {
+    protected void revertToSnapshot(long[] snapshot) {
         EconomyState state = terminal.economy();
         if (state != null) {
-            state.restoreCoins(snapshot);
+            state.restoreCoins(snapshot[0]);
+            state.restoreTotalEarned(snapshot[1]);
         }
     }
 
     @Override
-    protected void onRootCommit(Long original) {
+    protected void onRootCommit(long[] original) {
         EconomyState state = terminal.economy();
         if (state != null) {
             state.changed();
@@ -78,7 +79,7 @@ public final class TerminalSellHandler extends SnapshotJournal<Long> implements 
         }
         updateSnapshots(transaction);
         long total = each > Long.MAX_VALUE / amount ? Long.MAX_VALUE : each * amount;
-        state.addCoins(total);
+        state.sell(total);
         return amount;
     }
 

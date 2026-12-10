@@ -1,0 +1,81 @@
+{
+  "origin": {
+    "dx": 12,
+    "dy": 0,
+    "dz": 0
+  },
+  "sections": [
+    {
+      "id": "foundation",
+      "name": "Foundation",
+      "quota": [
+        {
+          "id": "voidfactoryidle:refined_stone",
+          "count": 5000
+        },
+        {
+          "id": "voidfactoryidle:iron_plate",
+          "count": 2500
+        }
+      ],
+      "unlocksMachine": "washer"
+    },
+    {
+      "id": "pillars",
+      "name": "Pillars",
+      "quota": [
+        {
+          "id": "voidfactoryidle:refined_stone",
+          "count": 20000
+        },
+        {
+          "id": "voidfactoryidle:iron_plate",
+          "count": 10000
+        },
+        {
+          "id": "voidfactoryidle:copper_plate",
+          "count": 6000
+        }
+      ],
+      "unlocksMachine": "infuser"
+    },
+    {
+      "id": "conduit_rings",
+      "name": "Conduit Rings",
+      "quota": [
+        {
+          "id": "voidfactoryidle:lens",
+          "count": 8000
+        },
+        {
+          "id": "voidfactoryidle:copper_plate",
+          "count": 20000
+        },
+        {
+          "id": "voidfactoryidle:ember_crystal",
+          "count": 1500
+        }
+      ],
+      "unlocksMachine": null
+    },
+    {
+      "id": "core",
+      "name": "Core",
+      "quota": [
+        {
+          "id": "voidfactoryidle:ember_alloy",
+          "count": 3000
+        },
+        {
+          "id": "voidfactoryidle:ember_crystal",
+          "count": 6000
+        },
+        {
+          "id": "voidfactoryidle:lens",
+          "count": 20000
+        }
+      ],
+      "unlocksMachine": null
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "machines": {
+    "crusher": {
+      "name": "Crusher",
+      "recipes": [
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:rubble",
+              "count": 2
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:stone_dust",
+              "count": 1
+            }
+          ],
+          "ticks": 40
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:iron_chunk",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:iron_dust",
+              "count": 1
+            }
+          ],
+          "ticks": 60
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:copper_chunk",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:copper_dust",
+              "count": 1
+            }
+          ],
+          "ticks": 60
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:crystal_shard",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:crystal_dust",
+              "count": 1
+            }
+          ],
+          "ticks": 80
+        }
+      ]
+    },
+    "washer": {
+      "name": "Washer",
+      "recipes": [
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:iron_dust",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:clean_iron_dust",
+              "count": 1
+            }
+          ],
+          "ticks": 50
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:copper_dust",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:clean_copper_dust",
+              "count": 1
+            }
+          ],
+          "ticks": 50
+        }
+      ]
+    },
+    "smelter": {
+      "name": "Smelter",
+      "recipes": [
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:stone_dust",
+              "count": 2
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:refined_stone",
+              "count": 1
+            }
+          ],
+          "ticks": 60
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:clean_iron_dust",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:iron_plate",
+              "count": 1
+            }
+          ],
+          "ticks": 80
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:clean_copper_dust",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:copper_plate",
+              "count": 1
+            }
+          ],
+          "ticks": 80
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:sand_pile",
+              "count": 2
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:lens",
+              "count": 1
+            }
+          ],
+          "ticks": 70
+        }
+      ]
+    },
+    "infuser": {
+      "name": "Infuser",
+      "recipes": [
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:crystal_dust",
+              "count": 2
+            },
+            {
+              "id": "voidfactoryidle:ember_dust",
+              "count": 1
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:ember_crystal",
+              "count": 1
+            }
+          ],
+          "ticks": 120
+        },
+        {
+          "in": [
+            {
+              "id": "voidfactoryidle:iron_plate",
+              "count": 2
+            },
+            {
+              "id": "voidfactoryidle:ember_dust",
+              "count": 2
+            }
+          ],
+          "out": [
+            {
+              "id": "voidfactoryidle:ember_alloy",
+              "count": 1
+            }
+          ],
+          "ticks": 160
+        }
+      ]
+    }
+  }
+}

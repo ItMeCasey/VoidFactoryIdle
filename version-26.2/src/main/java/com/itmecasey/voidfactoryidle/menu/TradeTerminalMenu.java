@@ -101,7 +101,7 @@ public class TradeTerminalMenu extends AbstractContainerMenu {
     private void sell(ItemStack stack) {
         long value = SellValues.valueOf(stack);
         if (state != null && value > 0) {
-            state.addCoins(value);
+            state.sell(value);
             stack.setCount(0);
         }
     }

@@ -1,0 +1,56 @@
+{
+  "upgrades": {
+    "belt_speed": {
+      "name": "Belt Speed",
+      "maxLevel": 10,
+      "shardCost": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        13,
+        21,
+        34,
+        55,
+        89
+      ]
+    },
+    "sell_multiplier": {
+      "name": "Sell Multiplier",
+      "maxLevel": 10,
+      "shardCost": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512
+      ],
+      "bonusBpPerLevel": 1000
+    },
+    "wireless_relay": {
+      "name": "Wireless Relay",
+      "maxLevel": 1,
+      "shardCost": [
+        25
+      ]
+    },
+    "new_game_plus": {
+      "name": "Harder Monument",
+      "maxLevel": 5,
+      "shardCost": [
+        10,
+        20,
+        40,
+        80,
+        160
+      ],
+      "quotaMultiplierBpPerLevel": 5000
+    }
+  }
+}

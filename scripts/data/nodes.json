@@ -1,0 +1,76 @@
+{
+  "nodes": {
+    "stone_node": {
+      "name": "Stone Node",
+      "tier": 1,
+      "regenTicks": 40,
+      "yield": [
+        {
+          "id": "voidfactoryidle:rubble",
+          "count": 1,
+          "weight": 1
+        }
+      ]
+    },
+    "sand_node": {
+      "name": "Sand Node",
+      "tier": 1,
+      "regenTicks": 50,
+      "yield": [
+        {
+          "id": "voidfactoryidle:sand_pile",
+          "count": 1,
+          "weight": 1
+        }
+      ]
+    },
+    "iron_node": {
+      "name": "Iron Node",
+      "tier": 2,
+      "regenTicks": 80,
+      "yield": [
+        {
+          "id": "voidfactoryidle:iron_chunk",
+          "count": 1,
+          "weight": 1
+        }
+      ]
+    },
+    "copper_node": {
+      "name": "Copper Node",
+      "tier": 2,
+      "regenTicks": 80,
+      "yield": [
+        {
+          "id": "voidfactoryidle:copper_chunk",
+          "count": 1,
+          "weight": 1
+        }
+      ]
+    },
+    "crystal_node": {
+      "name": "Crystal Node",
+      "tier": 3,
+      "regenTicks": 160,
+      "yield": [
+        {
+          "id": "voidfactoryidle:crystal_shard",
+          "count": 1,
+          "weight": 1
+        }
+      ]
+    },
+    "ember_node": {
+      "name": "Ember Node",
+      "tier": 4,
+      "regenTicks": 300,
+      "yield": [
+        {
+          "id": "voidfactoryidle:ember_dust",
+          "count": 1,
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

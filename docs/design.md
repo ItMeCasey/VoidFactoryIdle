@@ -25,19 +25,34 @@ travels as 16 bit pieces because the menu data channel carries shorts.
 
 ## Scripting
 
-With ModJS installed, server and startup scripts get `VoidFactory` (installed by reflection, nothing loads without ModJS):
+With ModJS installed, server and startup scripts get `VoidFactory` (installed by reflection, nothing loads without ModJS). Amounts of
+Coins and Astral Shards cross the API as decimal strings, because JavaScript numbers lose precision past 2^53; the arithmetic stays in
+Java. Counts, levels and basis points are plain numbers.
 
 ```js
-VoidFactory.coins()
-VoidFactory.astralShards()
-VoidFactory.purchases("monument_foundation")
-VoidFactory.monumentProgress("foundation")
-VoidFactory.sellValue("minecraft:iron_ingot")
-VoidFactory.shopEntries()
-VoidFactory.shopCost("monument_pillars")
+VoidFactory.coins()                       // "1234567890123456789"
+VoidFactory.hasCoins("500")
+VoidFactory.addCoins("120")               // false for a bad amount or no world yet
+VoidFactory.sell(VoidFactory.sellValue("voidfactoryidle:iron_plate"))   // applies the multiplier, returns Coins credited
+VoidFactory.trySpend("500")
+VoidFactory.buy("monument_foundation")
+VoidFactory.addMonumentProgress("foundation", "250")
+VoidFactory.setUpgradeLevel("belt_speed", 3)
+VoidFactory.setSellMultiplierBp(12000)    // 10000 is 1.0; a collapse keeps it
+VoidFactory.collapse("17")                // reset the run, award 17 Astral Shards
 ```
 
-Events and content hooks (add or change sell values, machine recipes, monument quotas) are added with each system.
+Reads: `coins`, `totalEarned`, `astralShards`, `monumentProgress`, `purchases`, `upgradeLevel`, `sellMultiplierBp`, `sellValue`,
+`shopEntries`, `shopCost`. A call before a world exists answers `"0"` or false and never throws; a bad amount is logged once.
+
+Events (`VoidFactoryEvents.sold`, `purchased`, `sectionCompleted`, `collapsed`) come after ModJS settles: they register a native ModJS
+event group, which touches ModJS code that another session is working on.
+
+## Data
+
+`scripts/data/*.json` holds items, machine recipes, nodes, monument quotas, upgrades and settings. `python scripts/validate_data.py`
+checks that every id is in the `voidfactoryidle` namespace (zero vanilla), every item a recipe, node or quota names exists and is
+producible, processing always adds value, and the sell-value data map matches `items.json`.
 
 ## Not built yet
 

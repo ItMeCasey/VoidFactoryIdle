@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-09
-Summary: Void Factory: Idle is scaffolded for NeoForge 26.2 with the saved run state, sell-value data map and a working Trade Terminal; the void dimension, nodes, machines, belts and monument are not started.
+Summary: Void Factory: Idle has its economy kernel, script API, game data and a Trade Terminal on NeoForge 26.2; the ModJS hooks it needs are on an unmerged ModJS branch, and the world, nodes, machines, belts and monument are not built.
 Spend: PixelLab credits for textures (planned, none used yet)
 
 ## Foundation
@@ -18,7 +18,9 @@ Spend: PixelLab credits for textures (planned, none used yet)
 - [x] Trade Terminal block, block entity and selling item handler (Capabilities.Item.BLOCK) (w:3)
 - [x] Trade Terminal menu and screen: shop list, sell slots, Sell all (w:3)
 - [ ] Trade Terminal seen on a real client (not run yet) (w:2)
-- [ ] Sell values synced to clients and a Void Factory sell-value rebalance pass (w:2)
+- [x] Sell multiplier, lifetime earnings, permanent upgrades, 64 bit amounts as strings (19 tests) (w:3)
+- [x] Game data JSON (items, machines, nodes, monument, upgrades, settings) with a zero-vanilla validator (w:3)
+- [ ] Shop catalog moved from Java to JSON (w:2)
 
 ## World and progression
 - [ ] Zero crafting: cancel crafting menus and remove the 2x2 grid (w:3)
@@ -36,7 +38,8 @@ Spend: PixelLab credits for textures (planned, none used yet)
 - [ ] All art from scratch with PixelLab, one palette (w:4)
 
 ## Scripting (ModJS only; no recipe viewers and no KubeJS, per Casey 2026-12-09)
-- [~] ModJS VoidFactory global (read-only: coins, shards, purchases, sell values) (w:3)
+- [x] ModJS VoidFactory global with read and write calls, amounts as strings (w:3)
+- [ ] VoidFactoryEvents (sold, purchased, sectionCompleted, collapsed) as a native ModJS event group (w:2)
 - [ ] ModJS events and content hooks for every system as it is added (w:3)
 
 ## Release

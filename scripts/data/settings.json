@@ -1,0 +1,14 @@
+{
+  "platform": {
+    "startSize": 5
+  },
+  "fallPenaltyPercent": 5,
+  "shards": {
+    "divisorCoins": 1000000,
+    "exponentBp": 5000
+  },
+  "expansion": {
+    "baseCost": 100,
+    "costGrowthBp": 11000
+  }
+}

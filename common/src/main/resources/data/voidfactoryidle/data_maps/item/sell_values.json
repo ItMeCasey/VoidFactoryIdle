@@ -1,12 +1,58 @@
 {
   "values": {
-    "minecraft:cobblestone": { "coins": 1 },
-    "minecraft:stone": { "coins": 2 },
-    "minecraft:raw_iron": { "coins": 4 },
-    "minecraft:iron_ingot": { "coins": 12 },
-    "minecraft:raw_copper": { "coins": 3 },
-    "minecraft:copper_ingot": { "coins": 8 },
-    "minecraft:amethyst_shard": { "coins": 20 },
-    "minecraft:quartz": { "coins": 10 }
+    "voidfactoryidle:rubble": {
+      "coins": 1
+    },
+    "voidfactoryidle:iron_chunk": {
+      "coins": 4
+    },
+    "voidfactoryidle:copper_chunk": {
+      "coins": 3
+    },
+    "voidfactoryidle:crystal_shard": {
+      "coins": 10
+    },
+    "voidfactoryidle:sand_pile": {
+      "coins": 2
+    },
+    "voidfactoryidle:ember_dust": {
+      "coins": 25
+    },
+    "voidfactoryidle:stone_dust": {
+      "coins": 3
+    },
+    "voidfactoryidle:iron_dust": {
+      "coins": 9
+    },
+    "voidfactoryidle:copper_dust": {
+      "coins": 7
+    },
+    "voidfactoryidle:crystal_dust": {
+      "coins": 22
+    },
+    "voidfactoryidle:clean_iron_dust": {
+      "coins": 20
+    },
+    "voidfactoryidle:clean_copper_dust": {
+      "coins": 16
+    },
+    "voidfactoryidle:refined_stone": {
+      "coins": 8
+    },
+    "voidfactoryidle:iron_plate": {
+      "coins": 45
+    },
+    "voidfactoryidle:copper_plate": {
+      "coins": 36
+    },
+    "voidfactoryidle:lens": {
+      "coins": 14
+    },
+    "voidfactoryidle:ember_crystal": {
+      "coins": 120
+    },
+    "voidfactoryidle:ember_alloy": {
+      "coins": 260
+    }
   }
 }

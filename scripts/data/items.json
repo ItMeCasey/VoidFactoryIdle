@@ -1,0 +1,112 @@
+{
+  "items": [
+    {
+      "id": "voidfactoryidle:rubble",
+      "name": "Rubble",
+      "tier": "raw",
+      "value": 1
+    },
+    {
+      "id": "voidfactoryidle:iron_chunk",
+      "name": "Iron Chunk",
+      "tier": "raw",
+      "value": 4
+    },
+    {
+      "id": "voidfactoryidle:copper_chunk",
+      "name": "Copper Chunk",
+      "tier": "raw",
+      "value": 3
+    },
+    {
+      "id": "voidfactoryidle:crystal_shard",
+      "name": "Crystal Shard",
+      "tier": "raw",
+      "value": 10
+    },
+    {
+      "id": "voidfactoryidle:sand_pile",
+      "name": "Sand Pile",
+      "tier": "raw",
+      "value": 2
+    },
+    {
+      "id": "voidfactoryidle:ember_dust",
+      "name": "Ember Dust",
+      "tier": "raw",
+      "value": 25
+    },
+    {
+      "id": "voidfactoryidle:stone_dust",
+      "name": "Stone Dust",
+      "tier": "crushed",
+      "value": 3
+    },
+    {
+      "id": "voidfactoryidle:iron_dust",
+      "name": "Iron Dust",
+      "tier": "crushed",
+      "value": 9
+    },
+    {
+      "id": "voidfactoryidle:copper_dust",
+      "name": "Copper Dust",
+      "tier": "crushed",
+      "value": 7
+    },
+    {
+      "id": "voidfactoryidle:crystal_dust",
+      "name": "Crystal Dust",
+      "tier": "crushed",
+      "value": 22
+    },
+    {
+      "id": "voidfactoryidle:clean_iron_dust",
+      "name": "Clean Iron Dust",
+      "tier": "washed",
+      "value": 20
+    },
+    {
+      "id": "voidfactoryidle:clean_copper_dust",
+      "name": "Clean Copper Dust",
+      "tier": "washed",
+      "value": 16
+    },
+    {
+      "id": "voidfactoryidle:refined_stone",
+      "name": "Refined Stone",
+      "tier": "refined",
+      "value": 8
+    },
+    {
+      "id": "voidfactoryidle:iron_plate",
+      "name": "Iron Plate",
+      "tier": "refined",
+      "value": 45
+    },
+    {
+      "id": "voidfactoryidle:copper_plate",
+      "name": "Copper Plate",
+      "tier": "refined",
+      "value": 36
+    },
+    {
+      "id": "voidfactoryidle:lens",
+      "name": "Lens",
+      "tier": "refined",
+      "value": 14
+    },
+    {
+      "id": "voidfactoryidle:ember_crystal",
+      "name": "Ember Crystal",
+      "tier": "refined",
+      "value": 120
+    },
+    {
+      "id": "voidfactoryidle:ember_alloy",
+      "name": "Ember Alloy",
+      "tier": "refined",
+      "value": 260
+    }
+  ]
+}
