@@ -58,6 +58,7 @@ public final class UiShell {
         NeoForge.EVENT_BUS.addListener(UiShell::onScreenOpening);
         NeoForge.EVENT_BUS.addListener(UiShell::onScreenForeground);
         NeoForge.EVENT_BUS.addListener(UiShell::onScreenInit);
+        NeoForge.EVENT_BUS.addListener(UiShell::onPauseMenuInit);
     }
 
     private static void onLayer(RenderGuiLayerEvent.Pre event) {
@@ -101,6 +102,15 @@ public final class UiShell {
         graphics.text(font, Component.literal("Inventory"), left + labelX, top + labelY, TEXT, false);
         graphics.fill(left + 7, top + 5, left + 7 + font.width(container.getTitle()) + 2, top + 15, 0xFF181426);
         graphics.text(font, container.getTitle(), left + 8, top + 6, TEXT, false);
+        // the balance in the top right corner of the terminal and the lab
+        String title = container.getTitle().getString();
+        if (title.equals("Trade Terminal")) {
+            String text = ClientState.grouped(ClientState.balance(0)) + " Coins   " + ClientState.grouped(ClientState.balance(1)) + " Shards";
+            graphics.text(font, text, left + container.getImageWidth() - 8 - font.width(text), top + 6, 0xFFF2A03D, false);
+        } else if (title.equals("Research Lab")) {
+            String text = ClientState.grouped(ClientState.balance(2)) + " Research Points";
+            graphics.text(font, text, left + container.getImageWidth() - 8 - font.width(text), top + 6, 0xFF35B6C4, false);
+        }
         Slot hovered = container.getHoveredSlot();
         for (Slot slot : container.getMenu().slots) {
             int x = left + slot.x;
@@ -142,6 +152,38 @@ public final class UiShell {
             if (replacement != null) {
                 event.removeListener(original);
                 event.addListener(replacement);
+            }
+        }
+    }
+
+    /**
+     * The pause menu keeps Back to Game, Options and the way out. Advancements, Statistics and the row of feedback, bug report, server and
+     * report icons belong to the game this one replaces, so they go and the three buttons close up.
+     */
+    private static void onPauseMenuInit(ScreenEvent.Init.Post event) {
+        if (!(event.getScreen() instanceof net.minecraft.client.gui.screens.PauseScreen)) {
+            return;
+        }
+        List<Button> keep = new ArrayList<>();
+        for (GuiEventListener listener : new ArrayList<>(event.getListenersList())) {
+            if (!(listener instanceof net.minecraft.client.gui.components.AbstractWidget widget)) {
+                continue;
+            }
+            String label = widget.getMessage().getString();
+            boolean wanted = listener instanceof Button && (label.startsWith("Back") || label.startsWith("Options") || label.startsWith("Disconnect")
+                    || label.startsWith("Save") || label.startsWith("Quit"));
+            if (wanted) {
+                keep.add((Button) listener);
+            } else if (listener instanceof net.minecraft.client.gui.components.Button || widget.getWidth() <= 40 || label.isEmpty()) {
+                event.removeListener(listener);
+            }
+        }
+        keep.sort(java.util.Comparator.comparingInt(Button::getY));
+        if (!keep.isEmpty()) {
+            int y = keep.get(0).getY();
+            for (Button button : keep) {
+                button.setY(y);
+                y += button.getHeight() + 4;
             }
         }
     }

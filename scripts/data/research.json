@@ -112,7 +112,7 @@
     },
     {
       "id": "auto_belt2",
-      "name": "Pneumatic Belts",
+      "name": "Air Belts",
       "branch": "automation",
       "cost": 220,
       "icon": "splitter",
@@ -212,7 +212,7 @@
     },
     {
       "id": "eco_expand2",
-      "name": "Mass Platforms",
+      "name": "Mass Tiles",
       "branch": "economy",
       "cost": 180,
       "icon": "platform_tile",
@@ -240,7 +240,7 @@
     },
     {
       "id": "eco_bulk",
-      "name": "Bulk Contracts",
+      "name": "Bulk Deals",
       "branch": "economy",
       "cost": 300,
       "icon": "steel_beam",
@@ -262,7 +262,7 @@
       "branch": "economy",
       "cost": 300,
       "icon": "machine_core",
-      "tip": "Machines run 25% faster, everything sells for 10% less. Excludes Bulk Contracts.",
+      "tip": "Machines run 25% faster, everything sells for 10% less. Excludes Bulk Deals.",
       "requires": [
         "eco_trade1"
       ],

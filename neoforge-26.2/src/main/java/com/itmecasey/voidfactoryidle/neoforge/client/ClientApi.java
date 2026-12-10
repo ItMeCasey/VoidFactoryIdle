@@ -14,8 +14,13 @@ import net.minecraft.world.level.storage.LevelSummary;
  * a new one, and open the accessibility options. Each falls back to a screen the player can use, so a button never does nothing.
  */
 public final class ClientApi {
+    /** Called by the HUD script once a second: the numbers the terminal and lab screens use to show states. All text, because amounts can be huge. */
+    public void setState(String coins, String shards, String researchPoints, String ownedCsv, String lockedCsv, String tilePrice) {
+        ClientState.set(coins, shards, researchPoints, ownedCsv, lockedCsv, tilePrice);
+    }
+
     /**
-     * Development only: moves the game's own mouse position (window pixels) so a screenshot run can hover a button. It does nothing unless
+     * Development only: moves the game's own mouse position (in scaled GUI coordinates) so a screenshot run can hover a button. It does nothing unless
      * run/modjs/dev_client.json exists, and it never touches the operating system's cursor.
      */
     public void devMouse(double x, double y) {
@@ -27,7 +32,8 @@ public final class ClientApi {
             for (String[] field : new String[][] {{"xpos"}, {"ypos"}}) {
                 java.lang.reflect.Field f = handler.getClass().getDeclaredField(field[0]);
                 f.setAccessible(true);
-                f.setDouble(handler, field[0].equals("xpos") ? x : y);
+                double scale = Minecraft.getInstance().getWindow().getGuiScale();
+                f.setDouble(handler, (field[0].equals("xpos") ? x : y) * scale);
             }
         } catch (ReflectiveOperationException | RuntimeException e) {
             VoidFactory.LOGGER.warn("devMouse failed: {}", e.toString());

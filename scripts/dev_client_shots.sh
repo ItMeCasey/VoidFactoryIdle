@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
-# Starts the dev server (port 8850) and a dev client that joins it, lets scripts/client_scripts/devshots.js take its frames into
-# neoforge-26.2/run/screenshots (vf_*.png), then closes the client, the server and anything still holding the port, by pid.
-# Usage: bash scripts/dev_client_shots.sh [max seconds, default 420]. Goes through the Gradle slot wrapper and the isolated launcher.
+# Takes full-size frames of every screen and HUD element with a dev client (1600x900) into neoforge-26.2/run/screenshots (vf_*.png), by
+# running scripts/client_scripts/devshots.js. Closes the client, the server and anything still holding port 8850, by pid, when done.
+# Usage: bash scripts/dev_client_shots.sh [max seconds, default 600] [world|menu]
+#   world (default): starts the dev server and a client that joins it, shoots the HUD, inventory, terminal, lab, machines and pause menu.
+#   menu: a client with no world, shoots the title screen and the menu screens.
+# Goes through the Gradle slot wrapper and the isolated launcher (the client never touches the desktop).
 set -u
-MAX="${1:-420}"
+MAX="${1:-600}"
+MODE="${2:-world}"
+SIZE="1600x900"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 RUN="$ROOT/neoforge-26.2/run"
 WIN_ROOT="$(cygpath -w "$ROOT")"
@@ -15,13 +20,22 @@ close_all() {
   rm -f "$RUN/modjs/dev_give.json" "$RUN/modjs/dev_client.json"
 }
 close_all
-rm -rf "$RUN/world" "$RUN"/screenshots/vf_*.png; mkdir -p "$RUN/modjs"
-echo '{}' > "$RUN/modjs/dev_give.json"; echo '{}' > "$RUN/modjs/dev_client.json"
-cd "$ROOT/neoforge-26.2" || exit 1
-bash /c/Users/casey/.claude/tools/gradle-slot.sh ./gradlew runServer --no-daemon > "$RUN/dev-server.log" 2>&1 &
+mkdir -p "$RUN/modjs"
+rm -f "$RUN"/screenshots/vf_*.png
+if [ "$MODE" = "menu" ]; then echo '{"menu": true}' > "$RUN/modjs/dev_client.json"; else echo '{}' > "$RUN/modjs/dev_client.json"; fi
 END=$((SECONDS + MAX))
-until grep -aq 'Done (' "$RUN/dev-server.log" 2>/dev/null; do [ $SECONDS -ge $END ] && { echo "server did not start"; close_all; exit 1; }; sleep 4; done
-powershell -NoProfile -File C:/Users/casey/.claude/tools/launch-isolated.ps1 -Run -WorkDir "$WIN_ROOT\neoforge-26.2" -Command '"C:\Program Files\Git\bin\bash.exe" C:/Users/casey/.claude/tools/gradle-slot.sh ./gradlew runClient --no-daemon -PvfQuickPlay=127.0.0.1:8850' >/dev/null 2>&1
-until sed 's/\x1b\[[0-9;]*m//g' "$RUN/logs/latest.log" 2>/dev/null | grep -aq "VF-SHOTS world done"; do [ $SECONDS -ge $END ] && { echo "client did not finish"; break; }; sleep 4; done
+cd "$ROOT/neoforge-26.2" || exit 1
+if [ "$MODE" = "world" ]; then
+  rm -rf "$RUN/world"
+  echo '{}' > "$RUN/modjs/dev_give.json"
+  bash /c/Users/casey/.claude/tools/gradle-slot.sh ./gradlew runServer --no-daemon > "$RUN/dev-server.log" 2>&1 &
+  until grep -aq 'Done (' "$RUN/dev-server.log" 2>/dev/null; do [ $SECONDS -ge $END ] && { echo "server did not start"; close_all; exit 1; }; sleep 4; done
+  EXTRA="-PvfQuickPlay=127.0.0.1:8850"; DONE="VF-SHOTS world done"
+else
+  EXTRA=""; DONE="VF-SHOTS menu done"
+fi
+CMD="\"C:\Program Files\Git\bin\bash.exe\" C:/Users/casey/.claude/tools/gradle-slot.sh ./gradlew runClient --no-daemon -PvfSize=$SIZE $EXTRA"
+powershell -NoProfile -File C:/Users/casey/.claude/tools/launch-isolated.ps1 -Run -WorkDir "$WIN_ROOT\neoforge-26.2" -Command "$CMD" >/dev/null 2>&1
+until sed 's/\x1b\[[0-9;]*m//g' "$RUN/logs/latest.log" 2>/dev/null | grep -aq "$DONE"; do [ $SECONDS -ge $END ] && { echo "client did not finish"; break; }; sleep 4; done
 close_all
 ls "$RUN/screenshots" | grep '^vf_'

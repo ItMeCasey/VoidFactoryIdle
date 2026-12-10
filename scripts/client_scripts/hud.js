@@ -1,11 +1,13 @@
 // The HUD: Coins with the income per second, Astral Shards, and the progress of the monument section being built. The server sends the
 // numbers once a second on the channel voidfactoryidle:state (amounts are text, because they can be bigger than JavaScript numbers hold).
 (function () {
-  const state = { coins: '0', shards: '0', rate: '0', sections: 0, sectionTotal: 4, section: '', sectionPct: 0, mult: 10000 };
+  const state = { coins: '0', shards: '0', rate: '0', sections: 0, sectionTotal: 4, section: '', sectionPct: 0, mult: 10000, rp: '0', skills: [], owned: '', locked: '', tile: '' };
 
   NetworkEvents.dataReceived('voidfactoryidle:state', event => {
     const d = event.data;
     Object.keys(state).forEach(k => { if (d[k] !== undefined && d[k] !== null) state[k] = d[k]; });
+    // the screens (Java) draw owned, locked and unaffordable states from the same numbers
+    VoidFactoryClient.setState(String(state.coins), String(state.shards), String(state.rp), String(state.owned), String(state.locked), String(state.tile));
   });
 
   // 1,234,567 -> 1.23M; amounts stay exact on the server, this is only for reading
@@ -37,10 +39,25 @@
     if (sub) event.text(sub, x + 22 + main.length * 7 + 6, y + 6, MUTED);
   }
 
+  // the four skills: name, level and a thin bar to the next level, under the monument box
+  function skillList(event) {
+    const x = 8, top = 48;
+    (state.skills || []).forEach((sk, i) => {
+      const y = top + i * 14;
+      event.fill(x - 1, y - 1, 118, 13, EDGE);
+      event.fill(x, y, 116, 11, GLASS);
+      event.text(sk.name + ' ' + sk.level, x + 3, y + 1, TEXT);
+      event.fill(x + 82, y + 4, 30, 3, 0xFF2A2640);
+      event.fill(x + 82, y + 4, Math.floor(30 * sk.pct / 100), 3, AMBER);
+    });
+  }
+
   ClientEvents.hud(event => {
     const right = event.width - 8;
     pill(event, right, 8, AMBER, short(state.coins), '+' + short(state.rate) + '/s');
     pill(event, right, 32, VIOLET, short(state.shards), '');
+    if (state.rp !== '0') pill(event, right, 56, TEAL, short(state.rp), 'RP');
+    skillList(event);
     // the monument section being built
     if (state.section) {
       event.fill(7, 7, 150, 34, EDGE);

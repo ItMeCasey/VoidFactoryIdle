@@ -12,6 +12,12 @@
     ];
     give.forEach(g => event.runCommand('give ' + name + ' ' + g[0] + ' ' + g[1]));
     VoidFactory.addCoins('5000');
+    VoidFactory.addCounter('rp', '300');
+    VoidFactory.setUpgradeLevel('research_ind_alloys', 1);   // so the Alloy Furnace is unlocked and the Press is still locked
+    ['harvesting:1500', 'refining:900', 'logistics:400', 'trading:2600'].forEach(x => VoidFactory.addCounter('xp_' + x.split(':')[0], x.split(':')[1]));
     event.runCommand('setblock 1 64 0 voidfactoryidle:crusher');
+    event.runCommand('setblock 1 64 1 voidfactoryidle:alloy_furnace');
+    event.runCommand('setblock 2 64 1 voidfactoryidle:assembler');
+    event.runCommand('setblock 0 64 1 voidfactoryidle:research_lab');
   });
 })();

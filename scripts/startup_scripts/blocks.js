@@ -58,7 +58,7 @@
 
   // The terminal's buttons, in four columns of up to eight. Each cell: [entry id, short name, icon item, tooltip]. The icon is drawn by the
   // Java UiShell (an isometric block icon at the left, the name beside it, the price at the right); it reads the button label, which is
-  // icon|name|price|shards|tooltip, so a label never needs changing in two places.
+  // icon|name|price|currency|tooltip|id, so a label never needs changing in two places.
   const NS_ = NAMESPACE + ':';
   function nodeCell(id, name, makes, speed) { return [id + '_node', name, id + '_node', name + ' Node. Harvests itself' + (speed ? ', ' + speed + ',' : '') + ' and passes ' + makes + ' to the block next to it.']; }
   const TERMINAL_COLUMNS = [
@@ -70,16 +70,16 @@
      ['splitter', 'Splitter', 'splitter', 'Sends the items it gets out to its left and right in turn.'],
      ['merger', 'Merger', 'merger', 'Joins two belts into one.'],
      ['monument_port', 'Port', 'monument_port', 'Takes the items a bought, unfinished monument section still needs.'],
-     ['research_lab', 'Research Lab', 'research_lab', 'Turns lenses, crystal dust, circuits and more into Research Points. Research unlocks machines and bonuses.'],
+     ['research_lab', 'Lab', 'research_lab', 'Turns lenses, crystal dust, circuits and more into Research Points. Research unlocks machines and bonuses.'],
      nodeCell('ember', 'Ember', 'Ember Dust', 'very slowly'),
      nodeCell('void', 'Void', 'Void Shards', 'very slowly')],
     [['crusher', 'Crusher', 'crusher', 'Crushes raw materials into dust.'],
      ['washer', 'Washer', 'washer', 'Washes dust into clean dust.'],
      ['smelter', 'Smelter', 'smelter', 'Smelts dust into plates and refined stone.'],
      ['infuser', 'Infuser', 'infuser', 'Combines two inputs into crystals and alloy.'],
-     ['alloy_furnace', 'Alloy Furn.', 'alloy_furnace', 'Alloy Furnace. Melts two plates into bronze, steel or electrum.'],
+     ['alloy_furnace', 'Alloys', 'alloy_furnace', 'Alloy Furnace. Melts two plates into bronze, steel or electrum.'],
      ['press', 'Press', 'press', 'Presses plates and ingots into gears, sheets and beams.'],
-     ['assembler', 'Assembler', 'assembler', 'Builds machine cores, circuits and data chips from three parts.'],
+     ['assembler', 'Assembly', 'assembler', 'Builds machine cores, circuits and data chips from three parts.'],
      ['void_reactor', 'Reactor', 'void_reactor', 'Void Reactor. Turns void dust and ember alloy into void cores.']],
     [['monument_foundation', 'Foundation', 'monument_foundation', 'Monument section 1. Buy it, then feed its quota into Monument Ports.'],
      ['monument_pillars', 'Pillars', 'monument_pillar', 'Monument section 2. Needs the Foundation.'],
@@ -104,7 +104,13 @@
         const entry = byId[cell[0]];
         if (!entry) { console.log('Void Factory: the terminal layout names an entry that does not exist: ' + cell[0]); return; }
         placed[entry.id] = true;
-        const label = [NS_ + cell[2], cell[1], entry.cost, entry.shards ? '1' : '0', cell[3]].join('|');
+        // what a locked entry needs, so its tooltip can say so
+        const e = shop.byId(entry.id);
+        const needs = [];
+        if (e && e.requires) needs.push((shop.byId(e.requires) || { name: e.requires }).name);
+        if (e && e.requiresResearch) needs.push((research.byId(e.requiresResearch) || { name: e.requiresResearch }).name + ' research');
+        const tip = cell[3] + (needs.length ? ' Needs ' + needs.join(' and ') + '.' : '');
+        const label = [NS_ + cell[2], cell[1], entry.cost, entry.shards ? '1' : '0', tip, entry.id].join('|');
         screen.button(label, { id: entry.id, x: left + c * (colW + gap), y: top + r * rowH, width: colW, height: rowH - 1 });
       });
     });
@@ -124,7 +130,9 @@
     screen.text('Research Lab', { x: 8, y: 6, left: true, color: 0xE8ECF2 });
     research.branches.forEach((branch, c) => {
       research.nodes.filter(n => n.branch === branch).forEach((n, r) => {
-        const label = [NAMESPACE + ':' + n.icon, n.name, String(n.cost), '2', n.tip].join('|');
+        const needs = (n.requires || []).map(r => research.byId(r).name);
+        const tip = n.tip + (needs.length ? ' Needs ' + needs.join(' and ') + '.' : '');
+        const label = [NAMESPACE + ':' + n.icon, n.name, String(n.cost), '2', tip, n.id].join('|');
         screen.button(label, { id: n.id, x: LAB.left + c * (LAB.colW + LAB.gap), y: LAB.top + r * LAB.rowH, width: LAB.colW, height: LAB.rowH - 1 });
       });
     });

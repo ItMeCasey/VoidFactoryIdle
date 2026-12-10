@@ -6,6 +6,10 @@
   const expansion = require('lib/expansion');
   const collapse = require('lib/collapse');
   const events = require('lib/events');
+  const skills = require('lib/skills');
+  const research = require('lib/research');
+  const shop = require('lib/shop');
+  const upgradesData = require('data/upgrades.json').upgrades;
   const monumentLib = require('lib/monument');
   const settings = require('data/settings.json');
   const monument = require('data/monument.json');
@@ -19,6 +23,10 @@
   events.api.levelUp(e => { if (e.skill === 'trading') collapse.applyUpgrades(VoidFactory); });
   // finished research can add to the sell multiplier too
   events.api.researched(() => collapse.applyUpgrades(VoidFactory));
+  // a short notice for level-ups and finished research, on the action bar
+  function notice(text) { Utils.runCommand('title @a actionbar {"text":"' + text + '","color":"gold"}'); }
+  events.api.levelUp(e => notice(skills.data.skills[e.skill].name + ' level ' + e.level));
+  events.api.researched(e => notice('Research finished: ' + e.name));
 
   const NS = 'voidfactoryidle:';
   const FLOOR_Y = 63;
@@ -71,7 +79,21 @@
       pct = Math.round(100 * sum / s.quota.length);
       label = s.name;
     });
+    // what the screens need to show states: owned things, locked things, the skills, the Research Points and the current tile price
+    const owned = [], locked = [];
+    research.nodes.forEach(n => {
+      const why = research.blocker(n.id, VoidFactory);
+      if (why === 'owned') owned.push(n.id); else if (why === 'locked' || why === 'excluded') locked.push(n.id);
+    });
+    shop.entries.forEach(e => {
+      if (!e.repeatable && VoidFactory.purchases(e.id) > 0) owned.push(e.id);
+      else if (!shop.unlocked(e, VoidFactory) || (e.requires && VoidFactory.purchases(e.requires) <= 0)) locked.push(e.id);
+    });
+    Object.keys(upgradesData).forEach(id => { if (VoidFactory.upgradeLevel(id) >= upgradesData[id].maxLevel) owned.push('upgrade:' + id); });
     return {
+      owned: owned.join(','), locked: locked.join(','), rp: VoidFactory.counter('rp'),
+      tile: shop.priceOf(shop.byId('platform_tile'), VoidFactory),
+      skills: skills.names.map(n => ({ id: n, name: skills.data.skills[n].name, level: skills.level(VoidFactory, n), pct: Math.round(100 * skills.progress(VoidFactory, n)) })),
       coins: coins, shards: VoidFactory.astralShards(), rate: String(rate),
       sections: logistics.completedSections(VoidFactory).length, sectionTotal: monument.sections.length,
       section: label, sectionPct: pct, mult: VoidFactory.sellMultiplierBp()
