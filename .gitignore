@@ -30,3 +30,4 @@ scripts/server_scripts/lib/expansion.js
 scripts/server_scripts/lib/shop.js
 scripts/server_scripts/lib/collapse.js
 scripts/server_scripts/lib/events.js
+scripts/server_scripts/lib/skills.js

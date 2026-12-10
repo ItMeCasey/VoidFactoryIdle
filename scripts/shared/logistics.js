@@ -3,12 +3,13 @@
 // A module (lib/): loaded with require('lib/logistics').
 const dirs = require('lib/dirs');
 const events = require('lib/events');
+const skills = require('lib/skills');
 const nodes = require('data/nodes.json').nodes;
 const monument = require('data/monument.json');
 const AIR = 'minecraft:air';
 
-// items a belt may carry per move: one, plus one per Belt Speed level
-exports.batch = function (kernel) { return 1 + (kernel ? kernel.upgradeLevel('belt_speed') : 0); };
+// items a belt may carry per move: one, plus one per Belt Speed level, plus one per ten Logistics levels
+exports.batch = function (kernel) { return 1 + (kernel ? kernel.upgradeLevel('belt_speed') + skills.extraBatch(kernel) : 0); };
 
 // moves up to `batch` items out of slot 0 into the block in direction d; returns how many moved
 function push(be, slot, d, batch) {
@@ -25,7 +26,9 @@ function push(be, slot, d, batch) {
 exports.push = push;
 
 exports.beltTick = function (be, kernel) {
-  return push(be, 0, dirs.facing(be), exports.batch(kernel));
+  const moved = push(be, 0, dirs.facing(be), exports.batch(kernel));
+  if (moved > 0) skills.moved(kernel, moved);
+  return moved;
 };
 
 // a splitter alternates between its left and its right; when one side is full it uses the other
@@ -35,7 +38,7 @@ exports.splitterTick = function (be, kernel) {
   const flip = be.getData('flip') === 1 ? 1 : 0;
   let moved = push(be, 0, sides[flip], exports.batch(kernel));
   if (moved === 0) moved = push(be, 0, sides[1 - flip], exports.batch(kernel));
-  if (moved > 0) be.setData('flip', 1 - flip);
+  if (moved > 0) { be.setData('flip', 1 - flip); skills.moved(kernel, moved); }
   return moved;
 };
 
@@ -75,6 +78,7 @@ exports.nodeTick = function (be, now, rnd, kernel) {
   const id = exports.nodeIdOf(be.getBlockId());
   if (!id || !exports.nodeReady(be, now)) return 0;
   const got = exports.roll(id, rnd);
+  if (rnd() < skills.doubleChance(kernel)) got.count *= 2;   // Harvesting: a chance of a double yield
   let taken = 0;
   // forEach, not a for loop with continue: Rhino 1.7.15 stops such a loop after its first pass
   dirs.HORIZONTAL.forEach(d => {
@@ -84,9 +88,10 @@ exports.nodeTick = function (be, now, rnd, kernel) {
     const left = next.insert(got.id, got.count);
     if (left < got.count) taken = got.count - left;
   });
-  if (taken === 0 && kernel && kernel.upgradeLevel('wireless_relay') > 0 && events.sellItem(kernel, got.id, got.count) !== '0') taken = got.count;
+  if (taken === 0 && kernel && kernel.upgradeLevel('wireless_relay') > 0 && skills.sell(kernel, got.id, got.count) !== '0') taken = got.count;
   if (taken === 0) return 0;
-  exports.nodeHarvested(be, now, 1);
+  exports.nodeHarvested(be, now, skills.regenFactor(kernel));
+  skills.harvested(kernel, nodes[id].tier || 1, taken);
   return taken;
 };
 
@@ -96,7 +101,7 @@ exports.terminalTick = function (be, kernel, onSold) {
   for (let i = 0; i < be.getSize(); i++) {
     let count = be.getCount(i);
     if (count <= 0) continue;
-    if (events.sellItem(kernel, be.getItemId(i), count) !== '0') { be.shrink(i, count); sold += count; }
+    if (skills.sell(kernel, be.getItemId(i), count) !== '0') { be.shrink(i, count); sold += count; }
   }
   if (sold > 0 && onSold) onSold(sold);
   return sold;

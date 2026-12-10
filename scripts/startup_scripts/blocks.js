@@ -8,6 +8,7 @@
   const machines = require('lib/machines');
   const logistics = require('lib/logistics');
   const shop = require('lib/shop');
+  const skills = require('lib/skills');
   const collapse = require('lib/collapse');
   const upgrades = require('data/upgrades.json').upgrades;
   const NAMESPACE = 'voidfactoryidle';
@@ -141,7 +142,7 @@
         b.hardness(3).resistance(6)
           .inventory({ slots: machines.slots(path), stackLimit: 64, values: ['progress', 'max'] })
           .stagger(true)
-          .onTick(5, safe(path, be => machines.tick(be, path, 5, 1, VoidFactory)))
+          .onTick(5, safe(path, be => machines.tick(be, path, 5, skills.machineSpeed(VoidFactory), VoidFactory)))
           .screen(machineScreen(block.name));
       } else if (path === 'conveyor_belt' || path === 'merger') {
         b.hardness(1).resistance(3).inventory({ slots: [{ x: 80, y: 35 }], stackLimit: 8 }).stagger(true)

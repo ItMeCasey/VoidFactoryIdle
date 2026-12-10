@@ -5,6 +5,7 @@ const settings = require('data/settings.json');
 const monument = require('data/monument.json');
 const logistics = require('lib/logistics');
 const events = require('lib/events');
+const skills = require('lib/skills');
 
 // shards a collapse would give for these earnings: (earned / divisor) ^ exponent, rounded down, at least 1 once the run is finished
 exports.shardsFor = function (totalEarned) {
@@ -28,10 +29,10 @@ exports.costOf = function (id, kernel) {
   return next === 0 ? null : String(upgrades[id].shardCost[next - 1]);
 };
 
-// applies what the levels mean to the kernel
+// applies what the levels mean to the kernel: the sell multiplier is the Sell Multiplier upgrade plus the Trading skill
 exports.applyUpgrades = function (kernel) {
   const lvl = kernel.upgradeLevel('sell_multiplier');
-  kernel.setSellMultiplierBp(10000 + lvl * upgrades.sell_multiplier.bonusBpPerLevel);
+  kernel.setSellMultiplierBp(10000 + lvl * upgrades.sell_multiplier.bonusBpPerLevel + skills.sellBp(kernel));
 };
 
 exports.buyUpgrade = function (id, kernel) {

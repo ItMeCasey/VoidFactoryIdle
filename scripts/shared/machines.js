@@ -4,7 +4,7 @@
 // A module (lib/): loaded with require('lib/machines').
 const machines = require('data/machines.json').machines;
 const dirs = require('lib/dirs');
-const events = require('lib/events');
+const skills = require('lib/skills');
 const AIR = 'minecraft:air';
 const STACK = 64;
 
@@ -52,7 +52,7 @@ exports.eject = function (be, outSlot, kernel) {
     return count - left;
   }
   if (kernel && kernel.upgradeLevel('wireless_relay') > 0) {
-    events.sellItem(kernel, id, count);
+    skills.sell(kernel, id, count);
     be.shrink(outSlot, count);
     return count;
   }
@@ -77,12 +77,17 @@ exports.tick = function (be, machineId, dt, speed, kernel) {
   const recipe = m.recipes[r];
   if (be.getData('r') !== r) { be.setData('r', r); be.setValue('progress', 0); }
   be.setValue('max', recipe.ticks);
-  const progress = be.getValue('progress') + Math.max(1, Math.round(dt * (speed || 1)));
+  // fractions of a tick are kept, so a speed bonus of a few percent still adds up
+  const exact = dt * (speed || 1) + (be.getData('acc') || 0);
+  const step = Math.max(1, Math.floor(exact));
+  be.setData('acc', exact >= 1 ? exact - step : 0);
+  const progress = be.getValue('progress') + step;
   if (progress >= recipe.ticks) {
     for (let i = 0; i < recipe.in.length; i++) be.shrink(i, recipe.in[i].count);
     const out = recipe.out[0];
     be.setItem(outSlot, out.id, be.getCount(outSlot) + out.count);
     be.setValue('progress', 0);
+    skills.crafted(kernel, recipe.ticks);
     exports.eject(be, outSlot, kernel);
     return true;
   }

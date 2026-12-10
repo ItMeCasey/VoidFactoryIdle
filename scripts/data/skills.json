@@ -1,0 +1,30 @@
+{
+  "maxLevel": 50,
+  "xpBase": 60,
+  "xpExponent": 2.2,
+  "skills": {
+    "harvesting": {
+      "name": "Harvesting",
+      "xpPerTierItem": 4,
+      "regenReductionBpPerLevel": 150,
+      "regenFloorBp": 3000,
+      "doubleChanceBpPerLevel": 60
+    },
+    "refining": {
+      "name": "Refining",
+      "xpBase": 2,
+      "xpPerTicks": 20,
+      "speedBpPerLevel": 150
+    },
+    "logistics": {
+      "name": "Logistics",
+      "xpPerItem": 1,
+      "extraBatchEveryLevels": 10
+    },
+    "trading": {
+      "name": "Trading",
+      "coinsPerXp": 10,
+      "sellBpPerLevel": 50
+    }
+  }
+}

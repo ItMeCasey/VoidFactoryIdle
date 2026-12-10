@@ -9,6 +9,7 @@
   const shop = require('lib/shop');
   const collapse = require('lib/collapse');
   const events = require('lib/events');
+  const skills = require('lib/skills');
   const monument = require('data/monument.json');
   const nodesData = require('data/nodes.json').nodes;
   const items = require('data/items.json').items;
@@ -46,8 +47,10 @@
 
   function fakeKernel() {
     const k = {
-      up: {}, progress: {}, bought: {}, sold: [], coins: 1000000, shards: 0, earned: '0',
+      up: {}, ctr: {}, progress: {}, bought: {}, sold: [], coins: 1000000, shards: 0, earned: '0',
       upgradeLevel: id => k.up[id] || 0,
+      counter: id => String(k.ctr[id] || 0),
+      addCounter: (id, amount) => { k.ctr[id] = (k.ctr[id] || 0) + Number(amount); return true; },
       sellItem: (id, c) => { const v = id.indexOf('plate') >= 0 ? 45 : id.indexOf('unknown') >= 0 ? 0 : 3; if (v === 0) return '0'; k.sold.push(id + 'x' + c); return String(v * c); },
       monumentProgress: key => String(k.progress[key] || 0),
       addMonumentProgress: (key, amount) => { k.progress[key] = (k.progress[key] || 0) + Number(amount); return true; },
@@ -70,6 +73,43 @@
 
   global.voidFactoryTests.push(function (check) {
 
+
+    // ---- skills ----
+    check('skills: level 1 at no experience, level 2 at its threshold, the cap at 50', skills.levelForXp(0) === 1 && skills.levelForXp(skills.threshold(2) - 1) === 1
+      && skills.levelForXp(skills.threshold(2)) === 2 && skills.levelForXp(skills.threshold(50)) === 50 && skills.levelForXp(1e12) === 50);
+    check('skills: the thresholds only grow', skills.threshold(10) > skills.threshold(9) && skills.threshold(50) > skills.threshold(49));
+    const sx_sk = fakeKernel();
+    const sx_ups = [];
+    VoidFactoryEvents.levelUp(e => sx_ups.push(e.skill + e.level));
+    skills.addXp(sx_sk, 'harvesting', skills.threshold(3));
+    check('skills: adding experience raises the level and fires levelUp for each level gained', skills.level(sx_sk, 'harvesting') === 3 && sx_ups.join() === 'harvesting2,harvesting3');
+    check('skills: progress is the share of the current level', skills.progress(sx_sk, 'harvesting') === 0 && skills.progress(fakeKernel(), 'trading') === 0);
+    check('skills: no bonus at level 1', skills.regenFactor(fakeKernel()) === 1 && skills.machineSpeed(fakeKernel()) === 1 && skills.extraBatch(fakeKernel()) === 0
+      && skills.sellBp(fakeKernel()) === 0 && skills.doubleChance(fakeKernel()) === 0);
+    const sx_high = fakeKernel();
+    ['harvesting', 'refining', 'logistics', 'trading'].forEach(n => { sx_high.ctr['xp_' + n] = skills.threshold(50); });
+    check('skills: level 50 effects (regrow floor, +73.5% speed, 4 extra belt items, +24.5% sell)', Math.abs(skills.regenFactor(sx_high) - 0.3) < 1e-9
+      && Math.abs(skills.machineSpeed(sx_high) - 1.735) < 1e-9 && skills.extraBatch(sx_high) === 4 && skills.sellBp(sx_high) === 2450 && Math.abs(skills.doubleChance(sx_high) - 0.294) < 1e-9);
+    check('skills: a kernel without counters is level 1 and does not throw', skills.level({}, 'trading') === 1 && skills.addXp({}, 'trading', 5) === 0);
+    const sx_hk = fakeKernel(); const sx_hn = fakeBe({ slots: [{}], blockId: NS + 'iron_node' }); const sx_hb = fakeBe({ slots: [{}], stack: 8 }); linkTo(sx_hn, 'east', sx_hb);
+    logistics.nodeTick(sx_hn, 0, () => 0.99, sx_hk);
+    check('skills: a harvest gives Harvesting experience by node tier', sx_hk.ctr.xp_harvesting === 2 * 4);
+    const sx_rk = fakeKernel(); const sx_rc = fakeBe({ slots: machines.slots('crusher') }); sx_rc.setItem(0, NS + 'rubble', 2);
+    for (let i = 0; i < 10; i++) machines.tick(sx_rc, 'crusher', 5, 1, sx_rk);
+    check('skills: a finished recipe gives Refining experience', sx_rk.ctr.xp_refining === 2 + Math.floor(40 / 20));
+    const sx_lk = fakeKernel(); const sx_lb = fakeBe({ slots: [{}], stack: 8, facing: 'east' }); const sx_lt = fakeBe({ slots: [{}], stack: 8 }); linkTo(sx_lb, 'east', sx_lt); sx_lb.setItem(0, NS + 'rubble', 3);
+    logistics.beltTick(sx_lb, sx_lk);
+    check('skills: a belt move gives Logistics experience per item', sx_lk.ctr.xp_logistics === 1);
+    const sx_tk2 = fakeKernel(); const sx_tt = fakeBe({ slots: [{}] }); sx_tt.setItem(0, NS + 'iron_plate', 2);
+    logistics.terminalTick(sx_tt, sx_tk2, null);
+    check('skills: a sale gives Trading experience from the Coins earned', sx_tk2.ctr.xp_trading === Math.ceil(90 / 10));
+    const sx_mk = fakeKernel(); sx_mk.ctr.xp_trading = skills.threshold(11);
+    collapse.applyUpgrades(sx_mk);
+    check('skills: the Trading level adds to the sell multiplier', sx_mk.mult === 10000 + 10 * 50);
+    const sx_sp = fakeKernel(); sx_sp.ctr.xp_refining = skills.threshold(21);
+    const sx_fast = fakeBe({ slots: machines.slots('crusher') }); sx_fast.setItem(0, NS + 'rubble', 8);
+    let sx_ticksTaken = 0; while (sx_ticksTaken < 100 && sx_fast.getCount(1) === 0) { machines.tick(sx_fast, 'crusher', 5, skills.machineSpeed(sx_sp), sx_sp); sx_ticksTaken++; }
+    check('skills: a Refining speed bonus finishes a recipe in fewer steps (' + sx_ticksTaken + ')', sx_ticksTaken < 8 && sx_ticksTaken >= 5);
     // ---- events ----
     check('events: VoidFactoryEvents is a global for every script', typeof VoidFactoryEvents === 'object' && typeof VoidFactoryEvents.sold === 'function'
       && global.VoidFactoryEvents === VoidFactoryEvents);
