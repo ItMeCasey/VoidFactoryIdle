@@ -11,5 +11,7 @@
       ['voidfactoryidle:iron_dust', 7], ['voidfactoryidle:copper_dust', 22]
     ];
     give.forEach(g => event.runCommand('give ' + name + ' ' + g[0] + ' ' + g[1]));
+    VoidFactory.addCoins('5000');
+    event.runCommand('setblock 1 64 0 voidfactoryidle:crusher');
   });
 })();
