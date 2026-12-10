@@ -7,6 +7,7 @@
   const flags = JsonIO.read('dev_client.json') || {};
   const menuMode = !!flags.menu;   // a plain client start, no world: shoot the menus
   const newGameMode = !!flags.newgame;   // a plain client start: open New Game, create a world through it, shoot what it makes
+  const probeMode = !!flags.probe;   // join the dev server and report whether a player can break a machine
   const J = name => Java.loadClass(name);
   const SCREENS = 'net.minecraft.client.gui.screens.';
   let menuTicks = 0, worldTicks = 0;
@@ -80,6 +81,26 @@
     [1390, mc => mc.gui.setScreen(null)],
     [1400, mc => console.log('VF-SHOTS world done')]
   ];
+  // the probe: what a survival player gets when holding the attack button on a machine (VF-PROBE lines in the log)
+  const probe = [
+    [100, mc => {
+      const ab = mc.player.getAbilities();
+      console.log('VF-PROBE gamemode=' + mc.gameMode.getPlayerMode() + ' mayBuild=' + ab.mayBuild + ' instabuild=' + ab.instabuild);
+      const pos = new (J('net.minecraft.core.BlockPos'))(0, 64, -1);
+      const state = mc.level.getBlockState(pos);
+      console.log('VF-PROBE block=' + state + ' destroySpeed=' + state.getDestroySpeed(mc.level, pos) + ' playerSpeed=' + mc.player.getDestroySpeed(state) + ' correctTool=' + mc.player.hasCorrectToolForDrops(state));
+    }],
+    [110, mc => {
+      const pos = new (J('net.minecraft.core.BlockPos'))(0, 64, -1);
+      console.log('VF-PROBE start=' + mc.gameMode.startDestroyBlock(pos, J('net.minecraft.core.Direction').UP));
+    }]
+  ];
+  for (let i = 1; i <= 120; i++) {
+    probe.push([110 + i, mc => mc.gameMode.continueDestroyBlock(new (J('net.minecraft.core.BlockPos'))(0, 64, -1), J('net.minecraft.core.Direction').UP)]);
+  }
+  probe.push([250, mc => console.log('VF-PROBE after 120 ticks: block=' + mc.level.getBlockState(new (J('net.minecraft.core.BlockPos'))(0, 64, -1)).toString())]);
+  probe.push([260, mc => console.log('VF-PROBE done')]);
+
   // the menu schedule
   const menu = [
     [140, mc => Client.screenshot('vf_title.png')],
@@ -110,7 +131,7 @@
       const inWorld = mc.level !== null && mc.player !== null;
       if (!inWorld && !menuMode && !newGameMode) return;   // still connecting
       const t = inWorld ? ++worldTicks : ++menuTicks;
-      const list = inWorld ? (newGameMode ? newWorld : world) : (newGameMode ? newGame : menu);
+      const list = inWorld ? (probeMode ? probe : newGameMode ? newWorld : world) : (newGameMode ? newGame : menu);
       list.forEach(step => { if (step[0] === t) step[1](mc); });
     } catch (e) {
       console.log('VF-SHOTS error at ' + (worldTicks || menuTicks) + ': ' + e);

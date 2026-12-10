@@ -14,13 +14,13 @@ function cooledDown(be, now) {
   return true;
 }
 
-// a click on a node: its timer runs ahead by a share of the regrow time; true when it harvested
+// a click on a node: its timer runs ahead by a share of the regrow time (the node harvests on its next tick when that time has passed)
 exports.clickNode = function (be, now, rnd, kernel) {
   const id = logistics.nodeIdOf(be.getBlockId());
   if (!id || !cooledDown(be, now)) return false;
   const ready = be.getData('readyAt');
   if (ready !== null && ready !== undefined) be.setData('readyAt', ready - Math.max(1, Math.round(nodes[id].regenTicks * settings.nodeShare)));
-  return logistics.nodeTick(be, now, rnd, kernel) > 0;
+  return true;   // the node's own tick (twice a second) does the harvest once its time has come
 };
 
 // a click on a working machine: its recipe moves ahead, but never past the last tick (the machine's own tick finishes it and pays out)

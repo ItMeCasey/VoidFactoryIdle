@@ -167,13 +167,14 @@
         b.hardness(-1).resistance(3600000).dropsNothing().noItem();
       } else if (block.kind === 'node') {
         // indestructible; a node harvests itself into the block next to it and keeps its next harvest time in its own data
-        b.hardness(-1).resistance(3600000).dropsNothing().entity().stagger(true)
+        // picked up like a placed machine: tapping it speeds it up (manual.js), holding the button for a couple of seconds picks it up
+        b.hardness(1.5).resistance(6).entity().stagger(true)
           .onTick(10, safe('node', be => logistics.nodeTick(be, now(), rnd, VoidFactory)));
       } else if (block.kind === 'platform' || block.kind === 'monument' || block.kind === 'collapse') {
         b.hardness(-1).resistance(3600000);
         if (block.kind === 'collapse') b.noItem();
       } else if (block.kind === 'station') {
-        b.hardness(-1).resistance(3600000)
+        b.hardness(1.5).resistance(6)
           .inventory({ slots: terminalSlots(), stackLimit: 64 })
           .stagger(true)
           .onTick(10, safe('terminal', be => logistics.terminalTick(be, VoidFactory, () => dirs.at(be, 'sell', 0.6))))
@@ -183,14 +184,14 @@
           })
           .screen(terminalScreen);
       } else if (block.kind === 'lab') {
-        b.hardness(0.3).resistance(6)
+        b.hardness(1.5).resistance(6)
           .inventory({ slots: [{ x: LAB.slotX, y: LAB.slotY, accepts: research.sourceIds() }], stackLimit: 64 })
           .stagger(true)
           .onTick(10, safe('research_lab', be => research.labTick(be, VoidFactory)))
           .onButton((id, be, player) => { dirs.at(be, research.buy(id, VoidFactory) ? 'buy' : 'deny', 0.9); })
           .screen(labScreen);
       } else if (machines.inputCount && block.kind === 'machine') {
-        b.hardness(0.3).resistance(6)
+        b.hardness(1.5).resistance(6)
           .inventory({ slots: machines.slots(path), stackLimit: 64, values: ['progress', 'max'] })
           .stagger(true)
           .onTick(5, safe(path, be => machines.tick(be, path, 5, skills.machineSpeed(VoidFactory), VoidFactory)))
@@ -202,10 +203,10 @@
         b.hardness(0.1).resistance(3).inventory({ slots: [{ x: 80, y: 35 }], stackLimit: 8 }).stagger(true)
           .onTick(8, safe('splitter', be => logistics.splitterTick(be, VoidFactory)));
       } else if (path === 'monument_port') {
-        b.hardness(0.3).resistance(6).inventory({ slots: 9, stackLimit: 64 }).stagger(true)
+        b.hardness(1.5).resistance(6).inventory({ slots: 9, stackLimit: 64 }).stagger(true)
           .onTick(10, safe('monument_port', be => logistics.portTick(be, VoidFactory)));
       } else {
-        b.hardness(0.3).resistance(6);
+        b.hardness(1.5).resistance(6);
       }
     });
   });
