@@ -14,7 +14,7 @@ below are relative to the ModJS repo; `common/` is `common/src/main/java/com/itm
 | P3 ticking blocks reaching neighbors | **PARTLY** | `onTick(interval, fn)` exists. | `Utils.blockEntity` returns `BlockEntityJS` with no `insert`, `getData` or `setData`; a tick handler has no dimension or neighbor accessor; no tick staggering or budget (every block with the same interval fires on the same tick, one Rhino call each). Fix: `getDimension()`, `neighbor(dx,dy,dz)`, `insert`, `getData`/`setData` on both entity types, and position-hash staggering. |
 | P4 item overlays for belts | **PARTLY** | Caps are script settable (`Overlay.world.maxElements`, `maxDistance`), animation tweens per frame. | Each item draw builds a new `ItemStack` and render state every frame, and `collect()` re-sorts all elements every frame; `forBlock` templates refresh at most once per second. Fine for dozens of items, unproven for hundreds. Fix: cache render state per item, keep a sorted list. Needs a runtime frame-time test. |
 | P5 ghost and shaped blocks | **PARTLY** | Custom model JSON works (`model('ns:block/x')`); `hardness(-1)` works. | No `noOcclusion`, `noCollision`, shape, or render type options. Whether `render_type: translucent` in a custom model is honored on 26.2 is unverified. Fix: `noOcclusion()`, `noCollision()`, `shape([boxes])`, `renderType()` in `BlockBuilderJS` plus `ContentRegistry`/`ScriptBlocks`. |
-| P6 zero vanilla | **PARTLY** | (a) `event.remove({mod:'minecraft'})` removes all vanilla recipes. (d) `removeSpawn` and cancellable `checkSpawn` work. | (b) Loot: `clear(id)` needs each id; blocks and entities can be enumerated, chest and generic tables cannot. Fix: `clearAll(namespace)` through a global loot modifier. (c) Creative tabs: **NO**, `modifyCreativeTab` can only add. Fix: `remove(id)` and `removeAll()`. |
+| P6 zero vanilla | **PARTLY** | (a) `event.remove({mod:'minecraft'})` removes all vanilla recipes. (d) `removeSpawn` and cancellable `checkSpawn` work. | (b) Loot: **corrected: YES.** `ServerEvents.lootDrops(e => { if (e.tableMatches('minecraft:*')) e.clear(); })` clears every vanilla roll (the first read missed this event). (c) Creative tabs: **NO**, `modifyCreativeTab` can only add. Fix: `remove(id)` and `removeAll()`. |
 | P7 void world | **PARTLY** | A `worldTypes` entry with `overworld:'void'` replaces the overworld; `addType` overrides top-level keys (fixed time works); `setworldspawn` through `Utils.runCommand`. | Sky and weather need `addTypeRaw` (shallow override), and whether 26.2 nested them under an `attributes` object is unchecked. `LevelJS.setBlock` is one block per call; no `fill` or `forceLoad`. Fix: `fill(...)` and `forceLoad(chunkX, chunkZ, bool)` on `LevelJS`. |
 | P8 hand harvesting | **YES, one gap** | `BlockEvents.leftClicked` and `rightClicked` are delivered and cancellable, including on a hardness -1 block (inferred from the event wiring, runtime check still needed). | A per-block cooldown has nowhere to live: `event.blockEntity` has no `getData`/`setData` (same fix as P3). |
 | P9 big numbers | **NO safe path** | Rhino 1.7.15 passes a Java `Long` as a `Number`. | Script arithmetic uses doubles, so precision is lost above 2^53; network payloads are JSON doubles; scripted block `values` are 32 bit. Decision: scripts never hold raw totals. They pass decimal strings and call Java helpers (`VoidFactory.addCoins("123...")`); screens receive display strings. |
@@ -61,3 +61,24 @@ Extra findings:
 | P8 left click on a hardness -1 block | Needs a real server and client |
 
 A runtime check needs a dev server run, which needs the Minecraft EULA accepted in the run folder. That acceptance is yours to give.
+
+## ModJS changes made (2026-12-09)
+
+Branch `voidfactory-hooks` of the ModJS repo, worktree `C:\Users\casey\.claude\worktrees\ModJS\voidfactory-hooks`, commit `e9807dc`.
+Not merged, not pushed, no version bump. The NeoForge 26.2 build compiles and all 322 ModJS unit tests pass (9 are new). Nothing was run
+in a game.
+
+| From the list | Done | Where |
+|---|---|---|
+| 1 Multi-root script packs | Yes | shared code (`ScriptManager.addRoot`, `DataBuilder`) |
+| 2 Block entity access | Yes: `getDimension`, `neighbor`, `insert`, `getData`, `setData`, `getValue`, `setValue`, `isScripted`, `.stagger(true)` | shared interface with defaults, implemented on NeoForge 26.2 |
+| 3 Block builder options | Yes: `noOcclusion`, `noCollision`, `shape`, `renderType` | NeoForge 26.2 (the `render_type` in generated models is shared) |
+| 5 `fill` and `forceLoad` | Yes | `fill` shared; `forceLoad` NeoForge 26.2 |
+| 6 Creative tab `remove` and `removeAll` | Yes (loot `clearAll` was not needed) | NeoForge 26.2 |
+| 4 Live text in block screens | Not done: the shop uses a custom screen, where live text already works | later if machines need it |
+| 7 Overlay item caching | Not done: wait for the P4 frame-time measurement | after runtime probes |
+| 8 Font option | Not done | Phase 9 |
+| 9 Screen replacement, `hideHud` | Not done | Phase 9 |
+
+Other ModJS builds (Forge 26.2, 26.1.2, 1.21.1, 1.20.1, 26.3) get the shared parts but not the NeoForge 26.2 parts until ported. The
+changes are additive, with default methods where a shared interface grew.
