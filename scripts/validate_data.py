@@ -36,7 +36,11 @@ def positive_int(where, value, minimum=1):
         bad(where, f"must be a whole number of at least {minimum}, got {value!r}")
 
 
-items = load("items.json").get("items", [])
+UNIFY_KINDS = {"ingot", "nugget", "dust", "plate", "gear", "rod", "wire", "coin", "gem", "raw", "storage_block", "ore", "crushed", "clump", "shard", "dirty_dust"}
+UNIFY_BUILTIN = {"iron", "gold", "copper", "tin", "zinc", "lead", "silver", "steel", "bronze", "brass", "diamond", "emerald", "lapis", "ruby", "sapphire"}
+items_file = load("items.json")
+material_names = set(items_file.get("colors", {})) | UNIFY_BUILTIN
+items = items_file.get("items", [])
 item_ids = {}
 for i, item in enumerate(items):
     where = f"items.json[{i}]"
@@ -47,6 +51,11 @@ for i, item in enumerate(items):
         bad(where, f"duplicate id {item_id}")
     item_ids[item_id] = item
     positive_int(f"{where}.value", item.get("value"), 1)
+    art = item.get("art", {})
+    if art.get("kind") not in UNIFY_KINDS:
+        bad(where, f"art.kind {art.get('kind')!r} is not a Unify kind {sorted(UNIFY_KINDS)}")
+    if not art.get("material") or art.get("material") not in material_names:
+        bad(where, f"art.material {art.get('material')!r} needs a base color in items.json colors (or a Unify built-in)")
     if not item.get("name"):
         bad(where, "missing name")
 

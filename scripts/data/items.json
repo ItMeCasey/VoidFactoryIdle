@@ -4,109 +4,190 @@
       "id": "voidfactoryidle:rubble",
       "name": "Rubble",
       "tier": "raw",
-      "value": 1
+      "value": 1,
+      "art": {
+        "material": "stone",
+        "kind": "raw"
+      }
     },
     {
       "id": "voidfactoryidle:iron_chunk",
       "name": "Iron Chunk",
       "tier": "raw",
-      "value": 4
+      "value": 4,
+      "art": {
+        "material": "iron",
+        "kind": "raw"
+      }
     },
     {
       "id": "voidfactoryidle:copper_chunk",
       "name": "Copper Chunk",
       "tier": "raw",
-      "value": 3
+      "value": 3,
+      "art": {
+        "material": "copper",
+        "kind": "raw"
+      }
     },
     {
       "id": "voidfactoryidle:crystal_shard",
       "name": "Crystal Shard",
       "tier": "raw",
-      "value": 10
+      "value": 10,
+      "art": {
+        "material": "crystal",
+        "kind": "shard"
+      }
     },
     {
       "id": "voidfactoryidle:sand_pile",
       "name": "Sand Pile",
       "tier": "raw",
-      "value": 2
+      "value": 2,
+      "art": {
+        "material": "sand",
+        "kind": "dust"
+      }
     },
     {
       "id": "voidfactoryidle:ember_dust",
       "name": "Ember Dust",
       "tier": "raw",
-      "value": 25
+      "value": 25,
+      "art": {
+        "material": "ember",
+        "kind": "dust"
+      }
     },
     {
       "id": "voidfactoryidle:stone_dust",
       "name": "Stone Dust",
       "tier": "crushed",
-      "value": 3
+      "value": 3,
+      "art": {
+        "material": "stone",
+        "kind": "dust"
+      }
     },
     {
       "id": "voidfactoryidle:iron_dust",
       "name": "Iron Dust",
       "tier": "crushed",
-      "value": 9
+      "value": 9,
+      "art": {
+        "material": "iron",
+        "kind": "dust"
+      }
     },
     {
       "id": "voidfactoryidle:copper_dust",
       "name": "Copper Dust",
       "tier": "crushed",
-      "value": 7
+      "value": 7,
+      "art": {
+        "material": "copper",
+        "kind": "dust"
+      }
     },
     {
       "id": "voidfactoryidle:crystal_dust",
       "name": "Crystal Dust",
       "tier": "crushed",
-      "value": 22
+      "value": 22,
+      "art": {
+        "material": "crystal",
+        "kind": "dust"
+      }
     },
     {
       "id": "voidfactoryidle:clean_iron_dust",
       "name": "Clean Iron Dust",
       "tier": "washed",
-      "value": 20
+      "value": 20,
+      "art": {
+        "material": "iron",
+        "kind": "clump"
+      }
     },
     {
       "id": "voidfactoryidle:clean_copper_dust",
       "name": "Clean Copper Dust",
       "tier": "washed",
-      "value": 16
+      "value": 16,
+      "art": {
+        "material": "copper",
+        "kind": "clump"
+      }
     },
     {
       "id": "voidfactoryidle:refined_stone",
       "name": "Refined Stone",
       "tier": "refined",
-      "value": 8
+      "value": 8,
+      "art": {
+        "material": "stone",
+        "kind": "ingot"
+      }
     },
     {
       "id": "voidfactoryidle:iron_plate",
       "name": "Iron Plate",
       "tier": "refined",
-      "value": 45
+      "value": 45,
+      "art": {
+        "material": "iron",
+        "kind": "plate"
+      }
     },
     {
       "id": "voidfactoryidle:copper_plate",
       "name": "Copper Plate",
       "tier": "refined",
-      "value": 36
+      "value": 36,
+      "art": {
+        "material": "copper",
+        "kind": "plate"
+      }
     },
     {
       "id": "voidfactoryidle:lens",
       "name": "Lens",
       "tier": "refined",
-      "value": 14
+      "value": 14,
+      "art": {
+        "material": "crystal",
+        "kind": "gem"
+      }
     },
     {
       "id": "voidfactoryidle:ember_crystal",
       "name": "Ember Crystal",
       "tier": "refined",
-      "value": 120
+      "value": 120,
+      "art": {
+        "material": "ember",
+        "kind": "gem"
+      }
     },
     {
       "id": "voidfactoryidle:ember_alloy",
       "name": "Ember Alloy",
       "tier": "refined",
-      "value": 260
+      "value": 260,
+      "art": {
+        "material": "ember_alloy",
+        "kind": "ingot"
+      }
     }
-  ]
+  ],
+  "colors": {
+    "stone": "#9A9CA6",
+    "crystal": "#35B6C4",
+    "sand": "#E3CB86",
+    "ember": "#F2A03D",
+    "ember_alloy": "#9C6BE0",
+    "iron": "#C9B79A",
+    "copper": "#E77C56"
+  }
 }
