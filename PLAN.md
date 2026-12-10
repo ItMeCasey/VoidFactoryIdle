@@ -13,7 +13,7 @@ Status: draft for Casey's review (2026-12-09). Nothing in this plan is built yet
 3. **Data in JSON, rules in scripts.** Prices, machine recipes, node tables, monument blueprints, upgrade costs and tier curves are
    JSON files that scripts `require()`. Balance changes never touch code.
 4. **No hints, no tutorials.** Names and numbers only.
-5. **Minimal vanilla chrome.** The hotbar and inventory frame stay (they are the game window, not content); the 2x2 crafting grid goes.
+5. **Vanilla chrome is replaced too** (decision 2 in section 7): own hotbar, inventory, fonts, GUI textures and sounds.
 
 ## 2. Architecture: who owns what
 
@@ -139,10 +139,11 @@ Output: `docs/probes.md` with each result. Probe failures become small, general 
   New Game+ monument (higher quotas, extra sections).
 - Check: collapse leaves exactly shards and upgrades; a second run uses them; New Game+ quotas scale.
 
-### Phase 9: Java polish (only what the probes forced)
+### Phase 9: custom UI shell and Java polish
 
-Inventory screen without the crafting grid, hidden vanilla creative tabs, belt renderer, anything else listed in
-`docs/probes.md`. If a ModJS addition covers it, it goes into ModJS instead.
+Own hotbar and HUD frame, own inventory screen without the crafting grid, own font and GUI textures, own sound set, hidden vanilla
+creative tabs, the belt renderer if P3 or P4 failed, and anything else in `docs/probes.md`. ModJS screens, HUD and sounds first;
+Java only for replacing the inventory and hotbar screens and registering the font. A general ModJS addition beats code in this mod.
 
 ### Phase 10: release
 
@@ -166,10 +167,23 @@ Inventory screen without the crafting grid, hidden vanilla creative tabs, belt r
 - A world with only our blocks has no vanilla biome, sky or sounds to lean on, so the sky, ambient sound and lighting need our own
   dimension type settings.
 
-## 7. Decisions for Casey
+## 7. Decisions (Casey, 2026-12-09)
 
-1. **Packaging:** one mod jar that bundles its ModJS scripts and requires ModJS (recommended), or a modpack folder?
-2. **Vanilla UI and sounds:** keep the vanilla hotbar, inventory frame, fonts and footsteps (recommended), or replace them too?
-3. **Art budget:** use PixelLab credits for textures, or script-generated flat pixel art first and paint over later?
-4. **Offline progress:** add catch-up for time away (recommended for an idle game), or only run while loaded?
-5. **Fall penalty:** respawn at the platform with a Coin penalty, or no penalty?
+1. **Packaging:** one mod jar that bundles its ModJS scripts and requires ModJS.
+2. **Vanilla UI and sounds: replace them too.** Custom hotbar, inventory screen, fonts, GUI chrome and sounds (footsteps, block
+   breaking, UI clicks, ambience). Rule 5 in section 1 is superseded; the whole player-facing experience is ours. ModJS covers the
+   HUD (`ClientEvents.hud`), screens and sounds; the vanilla inventory and hotbar replacement and font swap are the Java work in
+   phase 9, which is now a full phase of its own (see below).
+3. **Art: PixelLab credits.** One palette for the whole mod; spend is recorded in `PROJECT_STATUS.md` (`Spend:`).
+4. **Offline progress: none.** The factory runs only while the world is loaded, so the offline clock and catch-up are dropped from
+   the kernel and from phase 5.
+5. **Falling off: respawn at the platform edge with a Coin penalty**, amount a setting in `data/settings.json`.
+
+### What the answers change in the phases
+
+- Phase 5 loses offline catch-up; the platform area is still force-loaded while any player is in the world.
+- Phase 9 becomes "Custom UI shell": own hotbar and HUD frame, own inventory screen without the crafting grid, own font and GUI
+  textures, own sound set. Anything ModJS can do goes into scripts first; Java covers replacing the inventory and hotbar screens
+  and registering the font.
+- Section 3 gains the sound list and the GUI texture set (panels, buttons, slots, bars, hotbar, cursor).
+- PixelLab generation is batched per content group so the style stays consistent.

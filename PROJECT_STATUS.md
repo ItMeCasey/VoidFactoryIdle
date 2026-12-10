@@ -2,13 +2,14 @@
 <!-- status-format: 1 -->
 Updated: 2026-12-09
 Summary: Void Factory: Idle is scaffolded for NeoForge 26.2 with the saved run state, sell-value data map and a working Trade Terminal; the void dimension, nodes, machines, belts and monument are not started.
-Spend: none
+Spend: PixelLab credits for textures (planned, none used yet)
 
 ## Foundation
 - [x] Gradle module neoforge-26.2 with shared common/ and version-26.2/ source folders, builds clean (w:2)
 - [x] Unit tests for the economy, shop rules and ModJS fallback, 8 passing (w:2)
 - [ ] CI build.yml and release.yml (w:2)
-- [ ] GitHub repository created (needs Casey's public or private answer) (w:1)
+- [x] GitHub repository created, public (w:1)
+- [x] Build plan written and decisions recorded (PLAN.md) (w:2)
 - [ ] Headless dev-server self test printing SELFTEST DONE failures=0 (w:3)
 
 ## Economy (first task)
@@ -28,6 +29,11 @@ Spend: none
 - [ ] Platform tiles bought in the shop expand the floor (w:3)
 - [ ] Monument ghost blocks, sections, input ports and quotas (w:5)
 - [ ] Void Collapse prestige and Astral Shard upgrades (w:4)
+
+## ModJS-first plan phases (see PLAN.md)
+- [ ] Phase 0: nine ModJS capability probes (w:3)
+- [ ] Phase 9: custom UI shell: own hotbar, inventory, font, GUI textures, sounds (w:5)
+- [ ] All art from scratch with PixelLab, one palette (w:4)
 
 ## Scripting (ModJS only; no recipe viewers and no KubeJS, per Casey 2026-12-09)
 - [~] ModJS VoidFactory global (read-only: coins, shards, purchases, sell values) (w:3)
