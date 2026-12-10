@@ -23,14 +23,15 @@ Everything for the CurseForge project form. Files are in `branding/icon/`, `bran
 
 ### One-line description
 
-> An idle factory game in an empty void: harvest, sell, automate, and rebuild a ruined monument. No crafting, no vanilla items.
+> An idle factory game in an empty void: nodes harvest themselves, belts and machines build the chain, research and skills make every run stronger. No crafting, no vanilla items.
 
 ## Gallery
 
 | File | Use |
 |---|---|
 | `banners/features.png` (1920x1080) | First gallery image |
-| `banners/ingame.png` (1920x1080) | Real frames from the game, second gallery image |
+| `banners/ingame.png` (1920x1080) | Real frames from the game (machines, belts, terminal), second gallery image |
+| `banners/ingame2.png` (1920x1080) | Research Lab, new game and main menu, third gallery image |
 | `banners/social.png` (1280x640) | GitHub social preview (repository settings) |
 | `banners/banner.png` (1600x300) | Top of the description |
 | `banners/h_*.png` (1600x92) | Section headers inside the description |

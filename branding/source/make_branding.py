@@ -194,31 +194,44 @@ def features(icon):
     cw, ch, gap = 540, 420, 60
     left = (w - (3 * cw + 2 * gap)) // 2
     top = 560
-    card(im, left, top, cw, ch, "Harvest", ["Regrowing nodes give", "you the first materials.", "Sell them at the", "Trade Terminal."], AMBER)
-    card(im, left + cw + gap, top, cw, ch, "Automate", ["Crushers and belts do", "the work for you.", "Sort, split and sell", "without lifting a hand."], TEAL)
-    card(im, left + 2 * (cw + gap), top, cw, ch, "Rebuild", ["Deliver the quota and", "the ghost monument", "turns solid. Finish it,", "then collapse the void."], VIOLET)
+    card(im, left, top, cw, ch, "Idle", ["Nodes harvest on their", "own and feed the belt,", "machine or terminal next", "to them. Coins flow at once."], AMBER)
+    card(im, left + cw + gap, top, cw, ch, "Build", ["Eleven machines with moving", "parts, belts that turn and", "join, long chains from ore", "to singularity cores."], TEAL)
+    card(im, left + 2 * (cw + gap), top, cw, ch, "Grow", ["Research, four skills and", "item mastery keep every run", "climbing. Rebuild the", "monument, then collapse."], VIOLET)
     return im.convert("RGB")
+
+
+def fit(path, w, h):
+    shot = Image.open(GALLERY / path).convert("RGBA")
+    scale = min(w / shot.width, h / shot.height)
+    return shot.resize((int(shot.width * scale), int(shot.height * scale)), Image.LANCZOS)
+
+
+def panel(im, name, box, caption):
+    x, y, w, h = box
+    shot = framed(fit(name, w, h))
+    im.alpha_composite(shot, (x, y))
+    im.alpha_composite(pix_text(caption, 3, MUTED), (x, y + shot.height + 12))
 
 
 def ingame():
     w, h = 1920, 1080
     im = backdrop(w, h, seed=21)
-    shots = [
-        ("ghost_monument.png", (80, 140), 1.2, "The ghost monument waits for its quota"),
-        ("platform.png", (1140, 140), 0.9, "Your platform in the void"),
-        ("inventory.png", (1140, 590), 0.9, "Own inventory and hotbar"),
-    ]
-    d = ImageDraw.Draw(im)
-    for name, (x, y), scale, caption in shots:
-        shot = Image.open(GALLERY / name).convert("RGBA")
-        shot = shot.resize((int(shot.width * scale), int(shot.height * scale)), Image.LANCZOS)
-        framed_shot = framed(shot)
-        im.alpha_composite(framed_shot, (x, y))
-        cap = pix_text(caption, 3, MUTED)
-        im.alpha_composite(cap, (x, y + framed_shot.height + 14))
-    head = pix_text("Seen in the game", 5, TEXT, shadow=(0, 0, 0))
-    im.alpha_composite(head, (80, 50))
-    d.rectangle((0, 0, w, 4), fill=AMBER + (255,))
+    ImageDraw.Draw(im).rectangle((0, 0, w, 4), fill=AMBER + (255,))
+    im.alpha_composite(pix_text("Seen in the game", 5, TEXT, shadow=(0, 0, 0)), (60, 40))
+    panel(im, "machines_mid.png", (60, 130, 1100, 620), "Machines with moving parts, all working")
+    panel(im, "belts.png", (1190, 130, 670, 377), "Belts that turn corners and join into lines")
+    panel(im, "terminal.png", (1190, 560, 670, 377), "The Trade Terminal shop")
+    return im.convert("RGB")
+
+
+def ingame2():
+    w, h = 1920, 1080
+    im = backdrop(w, h, seed=33)
+    ImageDraw.Draw(im).rectangle((0, 0, w, 4), fill=TEAL + (255,))
+    im.alpha_composite(pix_text("Research, skills and mastery", 5, TEXT, shadow=(0, 0, 0)), (60, 40))
+    panel(im, "lab.png", (60, 130, 1100, 620), "The Research Lab: three branches of upgrades")
+    panel(im, "newworld.png", (1190, 130, 670, 377), "A new game: skills and income on the HUD")
+    panel(im, "title.png" if (GALLERY / "title.png").exists() else "hud.png", (1190, 560, 670, 377), "The main menu")
     return im.convert("RGB")
 
 
@@ -242,6 +255,7 @@ def main():
         header(label, icon).save(banners / f"h_{name}.png")
     features(icon).save(banners / "features.png")
     ingame().save(banners / "ingame.png")
+    ingame2().save(banners / "ingame2.png")
     social(icon).save(banners / "social.png")
     print("wrote the icon sizes and", len(list(banners.glob("*.png"))), "banner images")
 

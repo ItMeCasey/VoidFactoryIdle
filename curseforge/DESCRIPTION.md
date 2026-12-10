@@ -1,47 +1,53 @@
 ![Void Factory: Idle](https://raw.githubusercontent.com/ItMeCasey/VoidFactoryIdle/main/branding/banners/banner.png)
 
-**An idle factory game in an empty void. No crafting, no vanilla items: harvest, sell, automate, and rebuild a ruined monument.**
+**An idle factory game in an empty void. No crafting, no vanilla content: nodes harvest themselves, belts and machines build the chain, and research, skills and mastery make every run stronger.**
 
-You start on a small platform floating in the void. Nodes regrow what you harvest, a Trade Terminal turns items into Coins, and Coins buy machines, belts, more platform and the parts of a ghost monument that turns solid as you feed it. Finish it and collapse the void for Astral Shards that make the next run faster.
+You start on a clean platform floating in the void. A node touches the Trade Terminal, so Coins flow from the first second. Spend them on more nodes, machines and belts, wire them into longer and longer chains, and feed the parts to a ghost monument that turns solid. Finish it and collapse the void for Astral Shards that carry over into the next, faster run.
 
 ![Features](https://raw.githubusercontent.com/ItMeCasey/VoidFactoryIdle/main/branding/banners/h_features.png)
 
 ![Features](https://raw.githubusercontent.com/ItMeCasey/VoidFactoryIdle/main/branding/banners/features.png)
 
-- **Everything is its own.** Every item, block, machine, sound, menu screen and font is made for this game. There are no vanilla recipes, loot or items.
-- **Six nodes** that regrow what you harvest: stone, sand, iron, copper, crystal and ember.
-- **Four machines:** Crusher, Washer, Smelter and Infuser, each with its own recipes and progress.
-- **Logistics:** Conveyor Belts, a Splitter, a Merger, an Auto Harvester and Monument Ports, all moving real items between blocks.
-- **A Trade Terminal** that sells everything it receives, at your sell multiplier.
-- **A shop of Coins** for machines, belts, nodes, platform tiles and the four sections of the monument: Foundation, Pillars, Conduit Rings and Core.
-- **Void Collapse:** when the monument stands, a Void Harvester appears. Collapse the void to reset the run for Astral Shards, then spend them on permanent upgrades.
-- **Big numbers done right.** Coins and Shards are exact 64 bit values, shown as 1.23M and so on.
-- **Its own interface:** a main menu and wallpaper, hotbar, inventory without a crafting grid, buttons and a pixel font.
+- **Idle by design.** Nodes harvest on their own timer and pass what they make to the belt, machine, terminal or monument port next to them. There is no hand mining and no crafting.
+- **Eleven nodes in six tiers:** stone, sand, iron, copper, carbon, tin, crystal, silver, ember, void and aether.
+- **Nine machines with 38 recipes:** Crusher, Washer, Smelter, Infuser, Alloy Furnace, Press, Assembler, Void Reactor and Centrifuge, which splits dust into a product and a byproduct. Every machine has its own model with moving parts: rollers, a paddle, a bellows, a crystal and ring, a stirrer, a piston, a robot arm, reactor rings and a drum.
+- **Real logistics.** Belts are low and continuous, turn corners, join into lines and feed splitters and mergers, each with its own shape and an animated surface.
+- **Long chains.** Ore becomes dust, clean dust, plates, alloys, gears, beams, circuits, data chips and cores. Rare Earth and Aether lead to the Singularity Core.
+- **A research tree** of 22 upgrades in three branches (Industry, Automation, Economy) with real choices: some nodes exclude each other. Research unlocks machines and adds speed, belt, sell and Shard bonuses.
+- **Four skills, levels 1 to 50:** Harvesting, Refining, Logistics and Trading level up while you are away and make nodes faster, machines quicker, belts bigger and sales better.
+- **Item Mastery.** The more of an item you sell, the more each one pays.
+- **A monument and a Void Collapse.** Four sections with growing quotas; collapse for Astral Shards and permanent upgrades.
+- **Its own interface.** A name-only New Game screen, main menu, hotbar, inventory without a crafting grid, shop with icons, prices and tooltips, a pixel font and a clean checkered laboratory platform.
 
 ![How it plays](https://raw.githubusercontent.com/ItMeCasey/VoidFactoryIdle/main/branding/banners/h_how.png)
 
-1. **Harvest** a node by hand and sell what you get at the Trade Terminal.
-2. **Buy** platform tiles, machines and belts with the Coins.
-3. **Automate:** a node feeds a Crusher, a belt carries the result to the Terminal, and the Coins come in while you build the next line.
-4. **Fill the monument:** buy a section, then route the items it asks for into the Monument Ports. When the quota is delivered the ghost blocks turn solid.
-5. **Collapse the void** once the whole monument stands. You keep Astral Shards and your permanent upgrades; everything else starts over, and the quotas grow.
+1. **Start** a new game: type a name and you are on the platform.
+2. **Watch the first coins** come in from the node beside the terminal.
+3. **Buy** more nodes, belts and machines in the Trade Terminal and build a line.
+4. **Research** at the Research Lab: feed it lenses, dusts and finished parts for Research Points.
+5. **Fill the monument:** buy a section and route its items into Monument Ports until the ghost blocks turn solid.
+6. **Collapse the void** when the whole monument stands. Shards, upgrades, skills and research stay; the quotas grow.
 
 Falling off the platform brings you back and costs a small share of your Coins.
 
 ![For players](https://raw.githubusercontent.com/ItMeCasey/VoidFactoryIdle/main/branding/banners/h_players.png)
 
-- **Permanent upgrades** bought with Astral Shards: faster belts, a higher sell multiplier, a Wireless Relay that sells machine output with no belts at all, and Harder Monument for bigger quotas.
-- The HUD shows your Coins with income per second, your Shards, and the progress of the monument section you are building.
-- Worlds use the **Void Factory** world type, picked on the Create World screen.
-- Nothing needs setting up: a new world is ready to play.
+![In the game](https://raw.githubusercontent.com/ItMeCasey/VoidFactoryIdle/main/branding/banners/ingame.png)
+
+- The HUD shows your Coins with income per second, Astral Shards, Research Points, your four skills and your most-sold items.
+- Worlds use the **Void Factory** world type; New Game only asks for a name.
+- Permanent upgrades bought with Astral Shards: faster belts, a higher sell multiplier, a Wireless Relay that sells output with no belts, and a harder monument.
+
+![Research and skills](https://raw.githubusercontent.com/ItMeCasey/VoidFactoryIdle/main/branding/banners/ingame2.png)
 
 ![For modders](https://raw.githubusercontent.com/ItMeCasey/VoidFactoryIdle/main/branding/banners/h_modders.png)
 
 The game is written as [ModJS](https://www.curseforge.com/minecraft/mc-mods/modjs) scripts, so you can read, change or extend all of it.
 
-- **Data:** items, blocks, machine recipes, nodes, monument quotas, the shop and upgrades are JSON files. Override one in your script folder.
-- **Script API:** the `VoidFactory` global reads and changes Coins, Shards, purchases, progress and upgrades as exact values passed as text.
-- **Events:** `VoidFactoryEvents.sold`, `purchased`, `sectionCompleted` and `collapsed` tell your scripts what the run just did.
+- **Data:** items, blocks, machine recipes, nodes, the monument, the shop, upgrades, skills and research are JSON files. Override one in your script folder.
+- **Script API:** the `VoidFactory` global reads and changes Coins, Shards, purchases, progress, upgrades and permanent counters (Research Points, skill experience) as exact values passed as text.
+- **Events:** `VoidFactoryEvents.sold`, `purchased`, `sectionCompleted`, `collapsed`, `levelUp`, `researched` and `masteryUp`.
+- **Models:** every belt and machine model is a normal block model JSON; the moving parts are listed in `machine_parts.json`.
 
 ![FAQ](https://raw.githubusercontent.com/ItMeCasey/VoidFactoryIdle/main/branding/banners/h_faq.png)
 
@@ -50,5 +56,7 @@ The game is written as [ModJS](https://www.curseforge.com/minecraft/mc-mods/modj
 **Can I craft?** No. There is no crafting at all; the shop and the machines make everything.
 
 **Does it work in multiplayer?** One run is shared by everyone in a world.
+
+**Does it keep running while I am away?** Machines, belts and nodes work whenever their chunks are loaded.
 
 **What is the license?** MIT. Source and issues are on [GitHub](https://github.com/ItMeCasey/VoidFactoryIdle).
