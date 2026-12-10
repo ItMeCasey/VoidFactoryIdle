@@ -9,6 +9,7 @@
   const logistics = require('lib/logistics');
   const shop = require('lib/shop');
   const skills = require('lib/skills');
+  const research = require('lib/research');
   const collapse = require('lib/collapse');
   const upgrades = require('data/upgrades.json').upgrades;
   const NAMESPACE = 'voidfactoryidle';
@@ -69,6 +70,7 @@
      ['splitter', 'Splitter', 'splitter', 'Sends the items it gets out to its left and right in turn.'],
      ['merger', 'Merger', 'merger', 'Joins two belts into one.'],
      ['monument_port', 'Port', 'monument_port', 'Takes the items a bought, unfinished monument section still needs.'],
+     ['research_lab', 'Research Lab', 'research_lab', 'Turns lenses, crystal dust, circuits and more into Research Points. Research unlocks machines and bonuses.'],
      nodeCell('ember', 'Ember', 'Ember Dust', 'very slowly'),
      nodeCell('void', 'Void', 'Void Shards', 'very slowly')],
     [['crusher', 'Crusher', 'crusher', 'Crushes raw materials into dust.'],
@@ -109,6 +111,25 @@
     terminalEntries.forEach(e => { if (!placed[e.id]) console.log('Void Factory: the terminal layout has no button for ' + e.id); });
   }
 
+  // The Research Lab: three columns (industry, automation, economy) of research buttons, and one slot for the items it turns into Research
+  // Points. A button label is icon|name|cost|flag|tooltip like the terminal's, with flag 2 for Research Points.
+  const LAB = { colW: 132, rowH: 13, gap: 3, left: 8, top: 18, rows: 8, height: 240 };
+  LAB.width = LAB.left * 2 + 3 * LAB.colW + 2 * LAB.gap;
+  LAB.slotX = Math.floor((LAB.width - 176) / 2) + 8 + 4 * 18;
+  LAB.slotY = LAB.top + LAB.rows * LAB.rowH + 4;
+
+  function labScreen(screen) {
+    screen.size(LAB.width, LAB.height);
+    screen.background(0x181426);
+    screen.text('Research Lab', { x: 8, y: 6, left: true, color: 0xE8ECF2 });
+    research.branches.forEach((branch, c) => {
+      research.nodes.filter(n => n.branch === branch).forEach((n, r) => {
+        const label = [NAMESPACE + ':' + n.icon, n.name, String(n.cost), '2', n.tip].join('|');
+        screen.button(label, { id: n.id, x: LAB.left + c * (LAB.colW + LAB.gap), y: LAB.top + r * LAB.rowH, width: LAB.colW, height: LAB.rowH - 1 });
+      });
+    });
+  }
+
   function machineScreen(name, inputs) {
     return function (screen) {
       screen.background(0x181426);
@@ -147,6 +168,13 @@
             dirs.toPlayer(player, ok ? 'buy' : 'deny', 0.8);
           })
           .screen(terminalScreen);
+      } else if (block.kind === 'lab') {
+        b.hardness(3).resistance(6)
+          .inventory({ slots: [{ x: LAB.slotX, y: LAB.slotY, accepts: research.sourceIds() }], stackLimit: 64 })
+          .stagger(true)
+          .onTick(10, safe('research_lab', be => research.labTick(be, VoidFactory)))
+          .onButton((id, be, player) => { dirs.toPlayer(player, research.buy(id, VoidFactory) ? 'buy' : 'deny', 0.8); })
+          .screen(labScreen);
       } else if (machines.inputCount && block.kind === 'machine') {
         b.hardness(3).resistance(6)
           .inventory({ slots: machines.slots(path), stackLimit: 64, values: ['progress', 'max'] })

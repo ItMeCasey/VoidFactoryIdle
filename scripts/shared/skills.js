@@ -4,6 +4,7 @@
 // A module (lib/): loaded with require('lib/skills').
 const data = require('data/skills.json');
 const events = require('lib/events');
+const research = require('lib/research');
 
 exports.data = data;
 exports.names = Object.keys(data.skills);
@@ -33,7 +34,7 @@ exports.progress = function (kernel, skill) {
 
 // adds experience; fires VoidFactoryEvents.levelUp for every level gained
 exports.addXp = function (kernel, skill, amount) {
-  const gained = Math.floor(amount);
+  const gained = Math.floor(amount * (1 + research.sum(kernel, 'xpBp') / 10000));   // Apprenticeship adds to every skill
   if (!kernel || !kernel.addCounter || !(gained > 0)) return 0;
   const before = exports.level(kernel, skill);
   kernel.addCounter(counterId(skill), String(gained));
@@ -42,17 +43,17 @@ exports.addXp = function (kernel, skill, amount) {
   return gained;
 };
 
-// ---- effects of the levels (level 1 gives no bonus) ----
+// ---- effects of the levels (level 1 gives no bonus) and of the research (lib/research.js) ----
 function bonusLevels(kernel, skill) { return exports.level(kernel, skill) - 1; }
 
 // the share of a node's regrow time that is left: 1 at level 1, never below the floor
 exports.regenFactor = function (kernel) {
   const d = data.skills.harvesting;
-  return Math.max(d.regenFloorBp / 10000, 1 - bonusLevels(kernel, 'harvesting') * d.regenReductionBpPerLevel / 10000);
+  return Math.max(d.regenFloorBp / 10000, 1 - (bonusLevels(kernel, 'harvesting') * d.regenReductionBpPerLevel + research.sum(kernel, 'regenBp')) / 10000);
 };
 exports.doubleChance = function (kernel) { return bonusLevels(kernel, 'harvesting') * data.skills.harvesting.doubleChanceBpPerLevel / 10000; };
-exports.machineSpeed = function (kernel) { return 1 + bonusLevels(kernel, 'refining') * data.skills.refining.speedBpPerLevel / 10000; };
-exports.extraBatch = function (kernel) { return Math.floor(bonusLevels(kernel, 'logistics') / data.skills.logistics.extraBatchEveryLevels); };
+exports.machineSpeed = function (kernel) { return Math.max(0.1, 1 + (bonusLevels(kernel, 'refining') * data.skills.refining.speedBpPerLevel + research.sum(kernel, 'machineSpeedBp')) / 10000); };
+exports.extraBatch = function (kernel) { return Math.floor(bonusLevels(kernel, 'logistics') / data.skills.logistics.extraBatchEveryLevels) + research.sum(kernel, 'beltBatch'); };
 exports.sellBp = function (kernel) { return bonusLevels(kernel, 'trading') * data.skills.trading.sellBpPerLevel; };
 
 // ---- experience sources ----

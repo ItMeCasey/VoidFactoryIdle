@@ -250,7 +250,8 @@
       "gives": {
         "id": "voidfactoryidle:alloy_furnace",
         "count": 1
-      }
+      },
+      "requiresResearch": "ind_alloys"
     },
     {
       "id": "press",
@@ -261,7 +262,8 @@
       "gives": {
         "id": "voidfactoryidle:press",
         "count": 1
-      }
+      },
+      "requiresResearch": "ind_press"
     },
     {
       "id": "assembler",
@@ -272,7 +274,8 @@
       "gives": {
         "id": "voidfactoryidle:assembler",
         "count": 1
-      }
+      },
+      "requiresResearch": "ind_assembly"
     },
     {
       "id": "void_reactor",
@@ -282,6 +285,18 @@
       "repeatable": true,
       "gives": {
         "id": "voidfactoryidle:void_reactor",
+        "count": 1
+      },
+      "requiresResearch": "ind_void"
+    },
+    {
+      "id": "research_lab",
+      "name": "Research Lab",
+      "cost": 1500,
+      "kind": "item",
+      "repeatable": true,
+      "gives": {
+        "id": "voidfactoryidle:research_lab",
         "count": 1
       }
     }

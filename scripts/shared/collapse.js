@@ -6,6 +6,7 @@ const monument = require('data/monument.json');
 const logistics = require('lib/logistics');
 const events = require('lib/events');
 const skills = require('lib/skills');
+const research = require('lib/research');
 
 // shards a collapse would give for these earnings: (earned / divisor) ^ exponent, rounded down, at least 1 once the run is finished
 exports.shardsFor = function (totalEarned) {
@@ -29,10 +30,10 @@ exports.costOf = function (id, kernel) {
   return next === 0 ? null : String(upgrades[id].shardCost[next - 1]);
 };
 
-// applies what the levels mean to the kernel: the sell multiplier is the Sell Multiplier upgrade plus the Trading skill
+// applies what the levels mean to the kernel: the sell multiplier is the Sell Multiplier upgrade plus the Trading skill plus sell research
 exports.applyUpgrades = function (kernel) {
   const lvl = kernel.upgradeLevel('sell_multiplier');
-  kernel.setSellMultiplierBp(10000 + lvl * upgrades.sell_multiplier.bonusBpPerLevel + skills.sellBp(kernel));
+  kernel.setSellMultiplierBp(10000 + lvl * upgrades.sell_multiplier.bonusBpPerLevel + skills.sellBp(kernel) + research.sum(kernel, 'sellBp'));
 };
 
 exports.buyUpgrade = function (id, kernel) {
@@ -49,7 +50,7 @@ exports.buyUpgrade = function (id, kernel) {
 exports.collapse = function (kernel) {
   if (!exports.finished(kernel)) return -1;
   const earned = kernel.totalEarned();
-  const shards = exports.shardsFor(earned);
+  const shards = Math.floor(exports.shardsFor(earned) * (1 + research.sum(kernel, 'shardBp') / 10000));
   kernel.collapse(String(shards));
   exports.applyUpgrades(kernel);
   events.emit('collapsed', { shards: shards, earned: String(earned) });

@@ -358,6 +358,18 @@
         "top": "voidfactoryidle:block/machine_top",
         "bottom": "voidfactoryidle:block/machine_casing"
       }
+    },
+    {
+      "id": "voidfactoryidle:research_lab",
+      "name": "Research Lab",
+      "kind": "lab",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/research_lab_front",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/machine_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      }
     }
   ]
 }

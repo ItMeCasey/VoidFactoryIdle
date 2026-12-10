@@ -10,6 +10,7 @@
   const collapse = require('lib/collapse');
   const events = require('lib/events');
   const skills = require('lib/skills');
+  const research = require('lib/research');
   const monument = require('data/monument.json');
   const nodesData = require('data/nodes.json').nodes;
   const items = require('data/items.json').items;
@@ -51,6 +52,7 @@
       upgradeLevel: id => k.up[id] || 0,
       counter: id => String(k.ctr[id] || 0),
       addCounter: (id, amount) => { k.ctr[id] = (k.ctr[id] || 0) + Number(amount); return true; },
+      trySpendCounter: (id, amount) => { if ((k.ctr[id] || 0) < Number(amount)) return false; k.ctr[id] -= Number(amount); return true; },
       sellItem: (id, c) => { const v = id.indexOf('plate') >= 0 ? 45 : id.indexOf('unknown') >= 0 ? 0 : 3; if (v === 0) return '0'; k.sold.push(id + 'x' + c); return String(v * c); },
       monumentProgress: key => String(k.progress[key] || 0),
       addMonumentProgress: (key, amount) => { k.progress[key] = (k.progress[key] || 0) + Number(amount); return true; },
@@ -136,6 +138,53 @@
     const sx_fast = fakeBe({ slots: machines.slots('crusher') }); sx_fast.setItem(0, NS + 'rubble', 8);
     let sx_ticksTaken = 0; while (sx_ticksTaken < 100 && sx_fast.getCount(1) === 0) { machines.tick(sx_fast, 'crusher', 5, skills.machineSpeed(sx_sp), sx_sp); sx_ticksTaken++; }
     check('skills: a Refining speed bonus finishes a recipe in fewer steps (' + sx_ticksTaken + ')', sx_ticksTaken < 8 && sx_ticksTaken >= 5);
+    // ---- research ----
+    const rs = fakeKernel();
+    const researched = [];
+    VoidFactoryEvents.researched(e => researched.push(e.id));
+    check('research: nothing is owned at the start and the first nodes can be reached', !research.owned(rs, 'ind_alloys') && research.blocker('ind_alloys', rs) === 'poor'
+      && research.blocker('ind_press', rs) === 'locked' && research.blocker('nope', rs) === 'unknown');
+    rs.ctr.rp = 25;
+    check('research: with enough RP a node with no requirement can be bought', research.blocker('ind_alloys', rs) === null);
+    check('research: buying spends the RP, marks the research as owned and fires researched', research.buy('ind_alloys', rs) && rs.ctr.rp === 5
+      && research.owned(rs, 'ind_alloys') && researched.join() === 'ind_alloys');
+    check('research: a node cannot be bought twice or without its requirement', !research.buy('ind_alloys', rs) && research.blocker('ind_alloys', rs) === 'owned'
+      && research.blocker('ind_press', rs) === 'poor' && research.blocker('ind_assembly', rs) === 'locked');
+    const ex = fakeKernel(); ex.ctr.rp = 2000;
+    research.buy('eco_trade1', ex);
+    check('research: choosing one of two exclusive nodes blocks the other', research.buy('eco_bulk', ex) && research.blocker('eco_craft', ex) === 'excluded' && !research.buy('eco_craft', ex));
+    check('research: effects add up over the owned research (sell +5% and +20%, speed -10%)', research.sum(ex, 'sellBp') === 2500 && research.sum(ex, 'machineSpeedBp') === -1000);
+    const ef = fakeKernel(); ef.ctr.rp = 5000;
+    ['auto_oc1', 'auto_oc2', 'auto_belt1', 'auto_regen1', 'auto_study', 'eco_expand1'].forEach(id => research.buy(id, ef));
+    research.resetCache();
+    check('research: speed, belts, regrowth and experience bonuses reach the skills module', Math.abs(skills.machineSpeed(ef) - 1.4) < 1e-9 && skills.extraBatch(ef) === 1
+      && Math.abs(skills.regenFactor(ef) - 0.9) < 1e-9);
+    skills.addXp(ef, 'trading', 100);
+    check('research: Apprenticeship adds 20% experience', ef.ctr.xp_trading === 120);
+    check('research: the shop keeps an entry locked until its research is finished', !shop.unlocked(shop.byId('alloy_furnace'), fakeKernel()) && shop.unlocked(shop.byId('alloy_furnace'), rs)
+      && !shop.canBuy(shop.byId('press'), rs) && !shop.buy('press', null, fakeKernel(), null));
+    const buyer = fakeKernel(); buyer.coins = 1000000; buyer.ctr.rp = 100; research.buy('ind_alloys', buyer);
+    const hostCalls = [];
+    check('research: an unlocked shop entry can be bought', shop.buy('alloy_furnace', {}, buyer, { give: (p, id, c) => hostCalls.push(id + 'x' + c) }) && hostCalls[0] === NS + 'alloy_furnacex1');
+    const tile = shop.byId('platform_tile');
+    const plain = Number(shop.priceOf(tile, fakeKernel()));
+    check('research: Cheaper Tiles takes 10% off the platform price (' + shop.priceOf(tile, ef) + ' of ' + plain + ')', Number(shop.priceOf(tile, ef)) === Math.floor(plain * 0.9));
+    const sellK = fakeKernel(); sellK.ctr.rp = 100; research.buy('eco_trade1', sellK); collapse.applyUpgrades(sellK);
+    check('research: sell research adds to the sell multiplier', sellK.mult === 10500);
+    const shardK = fakeKernel(); shardK.ctr.rp = 5000; research.buy('eco_trade1', shardK); research.buy('eco_trade2', shardK); research.buy('eco_shards1', shardK);
+    monument.sections.forEach(sec => { shardK.bought['monument_' + sec.id] = 1; sec.quota.forEach(q => { shardK.progress[sec.id + '/' + q.id] = q.count; }); });
+    shardK.earned = '25000000';
+    check('research: Void Insight raises the Astral Shards of a collapse (5 to 5.5, rounded down)', collapse.collapse(shardK) === 5 && shardK.shards === 5);
+    const lab = fakeBe({ slots: [{ accepts: research.sourceIds() }], blockId: NS + 'research_lab' });
+    const labK = fakeKernel();
+    lab.setItem(0, NS + 'lens', 6);
+    check('research: the lab turns items into RP, a few per step', research.labTick(lab, labK) === 4 && labK.ctr.rp === 4 && lab.getCount(0) === 2
+      && research.labTick(lab, labK) === 2 && labK.ctr.rp === 6 && research.labTick(lab, labK) === 0);
+    lab.setItem(0, NS + 'data_chip', 1);
+    check('research: a data chip is worth more than a lens', research.labTick(lab, labK) === 80 && labK.ctr.rp === 86);
+    check('research: items with no research value are refused by the lab slot and give nothing', lab.insert(NS + 'rubble', 3) === 3 && research.sourceValue(NS + 'rubble') === 0);
+    check('research: every branch has a first node anyone can start with', research.branches.every(b => research.nodes.some(n => n.branch === b && !(n.requires || []).length)));
+
     // ---- events ----
     check('events: VoidFactoryEvents is a global for every script', typeof VoidFactoryEvents === 'object' && typeof VoidFactoryEvents.sold === 'function'
       && global.VoidFactoryEvents === VoidFactoryEvents);

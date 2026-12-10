@@ -3,10 +3,11 @@
 //   VoidFactoryEvents.purchased(e => ...)         e.id, e.cost (text), e.count (how many were bought in all)
 //   VoidFactoryEvents.sectionCompleted(e => ...)  e.id (the monument section that just turned solid)
 //   VoidFactoryEvents.collapsed(e => ...)         e.shards (awarded), e.earned (text, the run's lifetime Coins)
+//   VoidFactoryEvents.researched(e => ...)        e.id, e.name, e.cost (RP) of the research just finished
 //   VoidFactoryEvents.levelUp(e => ...)           e.skill (harvesting, refining, logistics or trading), e.level (the level just reached)
 // The game scripts emit them where the run changes; a handler that throws is logged and the game carries on. Handlers are cleared when
 // the game's server script reloads, so a reload never registers one twice. A module (lib/): loaded with require('lib/events').
-const NAMES = ['sold', 'purchased', 'sectionCompleted', 'collapsed', 'levelUp'];
+const NAMES = ['sold', 'purchased', 'sectionCompleted', 'collapsed', 'levelUp', 'researched'];
 const store = global.vfEventHandlers = global.vfEventHandlers || {};
 NAMES.forEach(n => { if (!store[n]) store[n] = []; });
 

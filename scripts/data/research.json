@@ -1,0 +1,278 @@
+{
+  "labBatch": 4,
+  "branches": [
+    "industry",
+    "automation",
+    "economy"
+  ],
+  "sources": {
+    "voidfactoryidle:lens": 1,
+    "voidfactoryidle:crystal_dust": 2,
+    "voidfactoryidle:ember_crystal": 8,
+    "voidfactoryidle:circuit": 30,
+    "voidfactoryidle:machine_core": 40,
+    "voidfactoryidle:data_chip": 80,
+    "voidfactoryidle:void_core": 120
+  },
+  "nodes": [
+    {
+      "id": "ind_alloys",
+      "name": "Alloying",
+      "branch": "industry",
+      "cost": 20,
+      "icon": "alloy_furnace",
+      "tip": "Unlocks the Alloy Furnace in the shop.",
+      "unlocks": "alloy_furnace"
+    },
+    {
+      "id": "ind_press",
+      "name": "Pressing",
+      "branch": "industry",
+      "cost": 60,
+      "icon": "press",
+      "tip": "Unlocks the Press in the shop.",
+      "requires": [
+        "ind_alloys"
+      ],
+      "unlocks": "press"
+    },
+    {
+      "id": "ind_assembly",
+      "name": "Assembly",
+      "branch": "industry",
+      "cost": 150,
+      "icon": "assembler",
+      "tip": "Unlocks the Assembler in the shop.",
+      "requires": [
+        "ind_press"
+      ],
+      "unlocks": "assembler"
+    },
+    {
+      "id": "ind_void",
+      "name": "Void Works",
+      "branch": "industry",
+      "cost": 600,
+      "icon": "void_reactor",
+      "tip": "Unlocks the Void Reactor in the shop.",
+      "requires": [
+        "ind_assembly"
+      ],
+      "unlocks": "void_reactor"
+    },
+    {
+      "id": "auto_oc1",
+      "name": "Overclock I",
+      "branch": "automation",
+      "cost": 30,
+      "icon": "crusher",
+      "tip": "Machines run 15% faster.",
+      "effects": {
+        "machineSpeedBp": 1500
+      }
+    },
+    {
+      "id": "auto_oc2",
+      "name": "Overclock II",
+      "branch": "automation",
+      "cost": 120,
+      "icon": "smelter",
+      "tip": "Machines run 25% faster.",
+      "requires": [
+        "auto_oc1"
+      ],
+      "effects": {
+        "machineSpeedBp": 2500
+      }
+    },
+    {
+      "id": "auto_oc3",
+      "name": "Overclock III",
+      "branch": "automation",
+      "cost": 450,
+      "icon": "infuser",
+      "tip": "Machines run 35% faster.",
+      "requires": [
+        "auto_oc2"
+      ],
+      "effects": {
+        "machineSpeedBp": 3500
+      }
+    },
+    {
+      "id": "auto_belt1",
+      "name": "Wider Belts",
+      "branch": "automation",
+      "cost": 40,
+      "icon": "conveyor_belt",
+      "tip": "Belts carry one more item per step.",
+      "effects": {
+        "beltBatch": 1
+      }
+    },
+    {
+      "id": "auto_belt2",
+      "name": "Pneumatic Belts",
+      "branch": "automation",
+      "cost": 220,
+      "icon": "splitter",
+      "tip": "Belts carry another item per step.",
+      "requires": [
+        "auto_belt1"
+      ],
+      "effects": {
+        "beltBatch": 1
+      }
+    },
+    {
+      "id": "auto_regen1",
+      "name": "Fertile Nodes",
+      "branch": "automation",
+      "cost": 25,
+      "icon": "iron_node",
+      "tip": "Nodes regrow 10% faster.",
+      "effects": {
+        "regenBp": 1000
+      }
+    },
+    {
+      "id": "auto_regen2",
+      "name": "Deep Veins",
+      "branch": "automation",
+      "cost": 160,
+      "icon": "silver_node",
+      "tip": "Nodes regrow another 15% faster.",
+      "requires": [
+        "auto_regen1"
+      ],
+      "effects": {
+        "regenBp": 1500
+      }
+    },
+    {
+      "id": "auto_study",
+      "name": "Apprenticeship",
+      "branch": "automation",
+      "cost": 90,
+      "icon": "lens",
+      "tip": "All skills gain 20% more experience.",
+      "effects": {
+        "xpBp": 2000
+      }
+    },
+    {
+      "id": "eco_trade1",
+      "name": "Market Access",
+      "branch": "economy",
+      "cost": 20,
+      "icon": "trade_terminal",
+      "tip": "Everything sells for 5% more.",
+      "effects": {
+        "sellBp": 500
+      }
+    },
+    {
+      "id": "eco_trade2",
+      "name": "Trade Routes",
+      "branch": "economy",
+      "cost": 100,
+      "icon": "trade_terminal",
+      "tip": "Everything sells for another 10% more.",
+      "requires": [
+        "eco_trade1"
+      ],
+      "effects": {
+        "sellBp": 1000
+      }
+    },
+    {
+      "id": "eco_trade3",
+      "name": "Trade Empire",
+      "branch": "economy",
+      "cost": 350,
+      "icon": "trade_terminal",
+      "tip": "Everything sells for another 15% more.",
+      "requires": [
+        "eco_trade2"
+      ],
+      "effects": {
+        "sellBp": 1500
+      }
+    },
+    {
+      "id": "eco_expand1",
+      "name": "Cheaper Tiles",
+      "branch": "economy",
+      "cost": 35,
+      "icon": "platform_tile",
+      "tip": "Platform tiles cost 10% less.",
+      "effects": {
+        "expansionDiscountBp": 1000
+      }
+    },
+    {
+      "id": "eco_expand2",
+      "name": "Mass Platforms",
+      "branch": "economy",
+      "cost": 180,
+      "icon": "platform_tile",
+      "tip": "Platform tiles cost another 15% less.",
+      "requires": [
+        "eco_expand1"
+      ],
+      "effects": {
+        "expansionDiscountBp": 1500
+      }
+    },
+    {
+      "id": "eco_shards1",
+      "name": "Void Insight",
+      "branch": "economy",
+      "cost": 250,
+      "icon": "void_shard",
+      "tip": "A Void Collapse gives 10% more Astral Shards.",
+      "requires": [
+        "eco_trade2"
+      ],
+      "effects": {
+        "shardBp": 1000
+      }
+    },
+    {
+      "id": "eco_bulk",
+      "name": "Bulk Contracts",
+      "branch": "economy",
+      "cost": 300,
+      "icon": "steel_beam",
+      "tip": "Sell 20% more, machines run 10% slower. Excludes Master Craft.",
+      "requires": [
+        "eco_trade1"
+      ],
+      "exclusive": [
+        "eco_craft"
+      ],
+      "effects": {
+        "sellBp": 2000,
+        "machineSpeedBp": -1000
+      }
+    },
+    {
+      "id": "eco_craft",
+      "name": "Master Craft",
+      "branch": "economy",
+      "cost": 300,
+      "icon": "machine_core",
+      "tip": "Machines run 25% faster, everything sells for 10% less. Excludes Bulk Contracts.",
+      "requires": [
+        "eco_trade1"
+      ],
+      "exclusive": [
+        "eco_bulk"
+      ],
+      "effects": {
+        "machineSpeedBp": 2500,
+        "sellBp": -1000
+      }
+    }
+  ]
+}

@@ -17,6 +17,8 @@
   global.VoidFactoryEvents = events.api;
   // a Trading level changes the sell multiplier
   events.api.levelUp(e => { if (e.skill === 'trading') collapse.applyUpgrades(VoidFactory); });
+  // finished research can add to the sell multiplier too
+  events.api.researched(() => collapse.applyUpgrades(VoidFactory));
 
   const NS = 'voidfactoryidle:';
   const FLOOR_Y = 63;

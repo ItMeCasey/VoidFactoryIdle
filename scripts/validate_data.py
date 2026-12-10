@@ -247,6 +247,58 @@ for sec in monument.get("sections", []):
         if q.get("id") not in obtainable:
             bad(f"monument.json[{sec.get('id')}]", f"quota item {q.get('id')} cannot be made or harvested")
 
+# research.json: a tree that is consistent with the shop, the items and itself
+research = load("research.json")
+EFFECT_KEYS = {"machineSpeedBp", "sellBp", "beltBatch", "regenBp", "expansionDiscountBp", "shardBp", "xpBp"}
+rnodes = research.get("nodes", [])
+rids = [n.get("id") for n in rnodes]
+if len(set(rids)) != len(rids):
+    bad("research.json", "node ids must be unique")
+block_names = {b.get("id", "").split(":")[-1] for b in blocks}
+for n in rnodes:
+    where = f"research.json[{n.get('id')}]"
+    positive_int(where + ".cost", n.get("cost"), 1)
+    if n.get("branch") not in research.get("branches", []):
+        bad(where, f"branch {n.get('branch')!r} is not one of the branches")
+    for ref in n.get("requires", []) + n.get("exclusive", []):
+        if ref not in rids:
+            bad(where, f"refers to unknown research {ref}")
+    for other in n.get("exclusive", []):
+        match = next((m for m in rnodes if m.get("id") == other), None)
+        if match is not None and n.get("id") not in match.get("exclusive", []):
+            bad(where, f"excludes {other}, which does not exclude it back")
+    for key in n.get("effects", {}):
+        if key not in EFFECT_KEYS:
+            bad(where, f"unknown effect {key}")
+    if not n.get("effects") and not n.get("unlocks"):
+        bad(where, "does nothing: it needs effects or something to unlock")
+    if n.get("icon") not in block_names and NS + n.get("icon", "") not in item_ids:
+        bad(where, f"icon {n.get('icon')!r} is not a block or an item")
+    if n.get("unlocks"):
+        entry = next((e for e in shop if e.get("id") == n["unlocks"]), None)
+        if entry is None or entry.get("requiresResearch") != n["id"]:
+            bad(where, f"unlocks {n['unlocks']}, which the shop does not gate behind it")
+for e in shop:
+    if e.get("requiresResearch") and e["requiresResearch"] not in rids:
+        bad(f"shop.json[{e.get('id')}]", "requiresResearch names unknown research")
+for item in research.get("sources", {}):
+    if item not in item_ids:
+        bad("research.json.sources", f"{item} is not an item")
+for branch in research.get("branches", []):
+    count = sum(1 for n in rnodes if n.get("branch") == branch)
+    if count > 8:
+        bad("research.json", f"branch {branch} has {count} nodes; the lab screen fits 8")
+# no cycles: walk each node's requirements
+def reach(node_id, seen=()):
+    if node_id in seen:
+        bad("research.json", f"requirement cycle through {node_id}")
+        return
+    match = next((m for m in rnodes if m.get("id") == node_id), None)
+    for r in (match or {}).get("requires", []):
+        reach(r, seen + (node_id,))
+for n in rnodes:
+    reach(n.get("id"))
+
 if problems:
     print("\n".join(problems))
     print(f"{len(problems)} problem(s)")
