@@ -1,6 +1,6 @@
 # Void Factory: Idle, build plan
 
-Status: approved to start (2026-12-09). Phase 0 static results are in `docs/probes.md`; they add a ModJS change list to section 2.
+Status: built (2026-12-09), see PROJECT_STATUS.md. The plan below is the original design; phases 0 to 8 are done and verified headless, phase 9 (custom UI shell) and the real-client checks are not.
 
 ## 1. Ground rules
 

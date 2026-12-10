@@ -1,27 +1,40 @@
 # Void Factory: Idle
 
 A 3D skyblock and Factorio-style idle game for Minecraft 26.2 on NeoForge. You start on a small platform in an empty void with no
-crafting at all. Harvest regenerating nodes, sell items for Coins, buy platform tiles and machines, route belts, and rebuild a ruined
-monument. Reaching the end lets you collapse the void for Astral Shards and start again with permanent upgrades.
+crafting at all. Harvest regenerating nodes by hand, sell items for Coins at the Trade Terminal, buy machines, belts and platform
+tiles, and feed the Monument Input Ports to turn the ghost monument solid. Finish it and collapse the void for Astral Shards and
+permanent upgrades.
 
-This is an early scaffold. What exists today:
+Everything you meet is ours: no vanilla recipes, loot or content (the data validator enforces the namespace).
 
-- **Run state** (`VoidFactorySavedData`): Coins, Astral Shards, shop purchases and Monument progress, stored once per world.
-- **Sell values**: a NeoForge data map `voidfactoryidle:sell_values` on the item registry, so datapacks can price any item.
-- **Trade Terminal**: right-click for the shop and sell screen; hoppers and conveyors that insert into it sell what they bring.
-- **ModJS**: a read-only `VoidFactory` global when ModJS is installed (see `docs/design.md`).
+## How it is built
 
-See `PROJECT_STATUS.md` for what is done and what is next.
-
-## Layout
+The game is [ModJS](https://github.com/ItMeCasey/ModJS) scripts. A small Java mod keeps what scripts cannot.
 
 ```
-common/             shared code with no Minecraft types where possible, and unit tests
-version-26.2/       Minecraft 26.2 code (blocks, menus, screens, saved data)
-neoforge-26.2/      the NeoForge build and entry point
+scripts/startup_scripts/   items, blocks (with their behavior), world type, creative tab
+scripts/server_scripts/    world, nodes, expansion, monument, collapse, fall penalty, HUD numbers, self test
+scripts/client_scripts/    the HUD
+scripts/shared/            logic modules used by both (machines, belts, ports, shop, expansion, collapse)
+scripts/data/              items, machines, nodes, monument blueprint, shop, upgrades, settings (JSON)
+scripts/assets/            block textures, ghost textures, synthesized sounds
+common/ version-26.2/      the Java kernel: Coins, Shards, purchases, progress as 64 bit values, and the VoidFactory script global
+neoforge-26.2/             the NeoForge build; the scripts ship inside the jar and ModJS loads them as a script pack
 ```
 
-Build: `cd neoforge-26.2 && ./gradlew build`.
+Needs ModJS with script packs, slot rules and `be.getFacing()` (ModJS main has the first; the others are on its branch
+`vf-slots-facing`, not merged yet). See `PROJECT_STATUS.md`.
+
+## Working on it
+
+```
+python scripts/validate_data.py        check the JSON data (zero vanilla, references, monument blueprint, shop)
+python scripts/sync_data.py            copy data and shared modules next to each script folder
+bash scripts/dev_server_check.sh       run the headless dev server with the self test; prints SELFTEST DONE failures=0
+cd neoforge-26.2 && ./gradlew build    build the jar and run the unit tests
+```
+
+The dev server runs on port 8850 and needs `neoforge-26.2/run/eula.txt` (git-ignored) and a ModJS jar in `neoforge-26.2/devlibs/`.
 
 ## License
 
