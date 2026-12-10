@@ -13,7 +13,7 @@
   },
   "manual": {
     "cooldownTicks": 4,
-    "nodeShare": 0.3,
+    "nodeShare": 0.5,
     "machineTicks": 20
   }
 }

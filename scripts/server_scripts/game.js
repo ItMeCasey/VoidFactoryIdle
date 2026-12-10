@@ -148,7 +148,11 @@
   function manualClick(event, push) {
     const be = Utils.blockEntity(event.dimension, event.x, event.y, event.z);
     if (!be) return;
-    if (push(be)) dirs.world('click', event.x, event.y, event.z, 0.8);
+    if (push(be)) {
+      dirs.world('click', event.x, event.y, event.z, 0.8);
+      // a small burst over the block so a click can be seen as well as heard
+      try { Utils.spawnParticles(event.dimension, 'minecraft:crit', event.x + 0.5, event.y + 1.1, event.z + 0.5, 8, 0.25, 0.1, 0.25, 0.15, false); } catch (e) { /* no particles */ }
+    }
   }
   Object.keys(nodes).forEach(id => {
     BlockEvents.rightClicked(NS + id, event => {
