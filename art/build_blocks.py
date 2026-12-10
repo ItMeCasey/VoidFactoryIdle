@@ -34,6 +34,9 @@ copy("draft2/tile_12.png", "auto_harvester_front")
 copy("draft2/tile_13.png", "monument_port_front")
 copy("draft2/tile_14.png", "crusher_front")
 copy("draft2/tile_15.png", "smelter_front")
+copy("draft3/tile_2.png", "washer_front")
+copy("draft3/tile_6.png", "infuser_front")
+copy("draft3/tile_10.png", "monument_conduit_ring")
 
 # platform tile: draft panel seams plus a teal circuit trace
 im = Image.open(HERE / "draft2/tile_0.png").convert("RGBA")

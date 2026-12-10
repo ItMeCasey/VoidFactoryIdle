@@ -35,7 +35,7 @@ Spend: PixelLab credits for textures (planned, none used yet)
 ## ModJS-first plan phases (see PLAN.md)
 - [~] Phase 0: nine ModJS capability probes: static pass done (docs/probes.md), runtime checks pending (w:3)
 - [ ] Phase 9: custom UI shell: own hotbar, inventory, font, GUI textures, sounds (w:5)
-- [~] Block textures: candidate set v1 of 22 faces (art/blocks, 16px, one palette); washer and infuser fronts, ghost blocks, items and GUI textures still to do (w:4)
+- [ ] Textures: first generated and coded set rejected by Casey 2026-12-09 (shapes too generic); redo hand-drawn, modeled on the shapes and shading of real Minecraft items and blocks (w:4)
 
 ## Scripting (ModJS only; no recipe viewers and no KubeJS, per Casey 2026-12-09)
 - [x] ModJS VoidFactory global with read and write calls, amounts as strings (w:3)
