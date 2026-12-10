@@ -25,9 +25,56 @@ function push(be, slot, d, batch) {
 }
 exports.push = push;
 
+// ---- belt shapes: a belt turns corners and joins a line by changing into one of its variant blocks (conveyor_belt, _f, _b, _bf, _cl, _cr) ----
+function pathOf(id) { return String(id).split(':')[1] || ''; }
+function isBelt(id) { return pathOf(id).indexOf('conveyor_belt') === 0; }
+// whether the neighbor n sends its items toward the direction `toward` (the way from n to the block being looked at)
+function feeds(n, toward) {
+  if (!n) return false;
+  const id = n.getBlockId(), f = dirs.facing(n);
+  if (isBelt(id) || pathOf(id) === 'merger') return f === toward;
+  if (pathOf(id) === 'splitter') return dirs.left(f) === toward || dirs.right(f) === toward;
+  return false;
+}
+function accepts(n, myFacing) {
+  if (!n) return false;
+  const id = n.getBlockId();
+  if (pathOf(id) === 'splitter') return true;
+  return (isBelt(id) || pathOf(id) === 'merger') && dirs.facing(n) !== dirs.opposite(myFacing);   // not a belt facing straight at this one
+}
+
+// the block this belt should be: a curve when it is fed from one side and not from behind, otherwise straight, with no roller at an end
+// that joins another belt (b: fed from behind, f: feeds a belt in front)
+exports.beltShape = function (be) {
+  const f = dirs.facing(be);
+  const backFeeds = feeds(dirs.neighbor(be, dirs.opposite(f)), f);
+  const leftFeeds = feeds(dirs.neighbor(be, dirs.left(f)), dirs.right(f));
+  const rightFeeds = feeds(dirs.neighbor(be, dirs.right(f)), dirs.left(f));
+  if (!backFeeds && leftFeeds && !rightFeeds) return 'conveyor_belt_cl';
+  if (!backFeeds && rightFeeds && !leftFeeds) return 'conveyor_belt_cr';
+  const suffix = (backFeeds ? 'b' : '') + (accepts(dirs.neighbor(be, f), f) ? 'f' : '');
+  return 'conveyor_belt' + (suffix ? '_' + suffix : '');
+};
+
+// swaps the block for the shape it should be, keeping the item it carries; returns true when it changed
+exports.reshape = function (be) {
+  if (typeof Utils === 'undefined' || typeof be.getDimension !== 'function') return false;
+  const want = 'voidfactoryidle:' + exports.beltShape(be);
+  if (be.getBlockId() === want) return false;
+  const item = be.getItemId(0), count = be.getCount(0);
+  const dim = be.getDimension(), x = be.getX(), y = be.getY(), z = be.getZ();
+  Utils.runCommand('execute in ' + dim + ' run setblock ' + x + ' ' + y + ' ' + z + ' ' + want + '[facing=' + dirs.facing(be) + ']');
+  if (count > 0) {
+    const fresh = Utils.blockEntity(dim, x, y, z);
+    if (fresh) fresh.setItem(0, item, count);
+  }
+  return true;
+};
+
 exports.beltTick = function (be, kernel) {
   const moved = push(be, 0, dirs.facing(be), exports.batch(kernel));
   if (moved > 0) skills.moved(kernel, moved);
+  if (isBelt(be.getBlockId())) exports.reshape(be);
   return moved;
 };
 

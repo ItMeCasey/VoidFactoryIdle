@@ -58,6 +58,11 @@ Spend: PixelLab credits for the first rejected texture drafts (30 generations); 
 - [x] Tier 6: Aether Node, Aether chain, Singularity Core in the monument core; Centrifuge with two output slots and byproducts; 2 research nodes (w:4)
 - [x] Item mastery: levels from items sold, extra pay per level, HUD list, announcements, tested (w:3)
 
+## Belts and look
+- [x] Belt models built in Blockbench: low profile belt with rails and rollers, connected lines (no roller where belts join), left and right curves with a cut outer corner, T splitter, cross merger; animated belt surface; belts change their own shape from their neighbors, 13 tests (w:4)
+- [x] Platform tile: clean checkered laboratory floor (w:1)
+- [ ] Unique Blockbench models with moving parts for every machine (w:5)
+
 ## ModJS dependencies
 - [x] Hooks merged and pushed to ModJS main (script packs, block entity neighbors, tick stagger, block look, fill, forceLoad, tab removal) (w:3)
 - [x] Slot rules, be.getFacing and title screen button sprites merged and pushed to ModJS main (w:2)

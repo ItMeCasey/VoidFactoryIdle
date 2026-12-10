@@ -153,6 +153,8 @@
     blocks.forEach(block => {
       const path = block.id.split(':')[1];
       const b = event.create(path).displayName(block.name).tab(NAMESPACE + ':main').model(block.model).textures(block.textures);
+      if (block.variantOf) b.noItem().drops(block.variantOf);   // a belt's other shapes are not items: they drop the plain belt
+      if (block.shape) b.shape(block.shape);   // a box of the block's size, in 16ths: [[x1, y1, z1, x2, y2, z2]]
       if (block.noOcclusion) b.noOcclusion();
       if (block.noCollision) b.noCollision();
       if (block.renderType) b.renderType(block.renderType);
@@ -190,7 +192,7 @@
           .stagger(true)
           .onTick(5, safe(path, be => machines.tick(be, path, 5, skills.machineSpeed(VoidFactory), VoidFactory)))
           .screen(machineScreen(block.name, machines.inputCount(path)));
-      } else if (path === 'conveyor_belt' || path === 'merger') {
+      } else if (path.indexOf('conveyor_belt') === 0 || path === 'merger') {
         b.hardness(1).resistance(3).inventory({ slots: [{ x: 80, y: 35 }], stackLimit: 8 }).stagger(true)
           .onTick(8, safe(path, be => logistics.beltTick(be, VoidFactory)));
       } else if (path === 'splitter') {

@@ -33,6 +33,8 @@
     [320, mc => Client.screenshot('vf_world_platform.png')],
     [330, mc => { mc.player.setYRot(270); mc.player.setXRot(25); }],
     [350, mc => Client.screenshot('vf_world_monument.png')],
+    [353, mc => { mc.player.setYRot(8); mc.player.setXRot(13); }],
+    [358, mc => Client.screenshot('vf_belts.png')],
     [360, mc => { mc.player.setYRot(0); mc.player.setXRot(10); }],
     [370, mc => useBlock(mc, 0, 64, -2)],
     [440, mc => Client.screenshot('vf_terminal.png')],

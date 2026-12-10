@@ -105,7 +105,7 @@
     const world = event.world;
     Utils.runAfter(40, () => {
       try {
-        check('data: 46 items and 37 blocks loaded', items.length === 46 && blocks.length === 37);
+        check('data: 46 items and 42 blocks loaded', items.length === 46 && blocks.length === 42);
         check('world: platform floor is ours', world.getBlockId(0, 63, 0) === 'voidfactoryidle:platform_tile'
           && world.getBlockId(2, 63, 2) === 'voidfactoryidle:platform_tile' && world.getBlockId(-2, 63, -2) === 'voidfactoryidle:platform_tile');
         const beside = world.getBlockId(3, 63, 0);
@@ -122,10 +122,10 @@
         const has = id => Registries.ITEM.getOptional(Identifier.parse(id)).isPresent();
         const missing = items.filter(i => !has(i.id)).map(i => i.id);
         check('registry: all 46 items exist (missing: ' + missing.join(', ') + ')', missing.length === 0);
-        const blockMissing = blocks.filter(b => b.kind !== 'ghost' && b.kind !== 'collapse' && !has(b.id)).map(b => b.id);
+        const blockMissing = blocks.filter(b => b.kind !== 'ghost' && b.kind !== 'collapse' && !b.variantOf && !has(b.id)).map(b => b.id);
         check('registry: every block that has an item exists as one (missing: ' + blockMissing.join(', ') + ')', blockMissing.length === 0);
-        const noItem = blocks.filter(b => (b.kind === 'ghost' || b.kind === 'collapse') && has(b.id)).map(b => b.id);
-        check('registry: ghost blocks and the Void Harvester have no item (found: ' + noItem.join(', ') + ')', noItem.length === 0);
+        const noItem = blocks.filter(b => (b.kind === 'ghost' || b.kind === 'collapse' || b.variantOf) && has(b.id)).map(b => b.id);
+        check('registry: ghost blocks, the Void Harvester and the belt shapes have no item (found: ' + noItem.join(', ') + ')', noItem.length === 0);
         try {
           const all = Utils.server.getRecipeManager().getRecipes();
           const ids = [];

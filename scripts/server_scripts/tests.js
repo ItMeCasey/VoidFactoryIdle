@@ -103,6 +103,35 @@
       alloySlots[0].accepts.indexOf(NS + 'copper_plate') >= 0 && alloySlots[1].accepts.indexOf(NS + 'tin_plate') >= 0
       && alloySlots[1].accepts.indexOf(NS + 'carbon_dust') >= 0 && alloySlots[1].accepts.indexOf(NS + 'iron_plate') < 0);
 
+    // ---- belt shapes: curves and connected lines ----
+    function beltAt(facing, id) { return fakeBe({ slots: [{}], blockId: NS + (id || 'conveyor_belt'), facing: facing }); }
+    const shapeMe = beltAt('north');
+    check('belt shape: a lone belt keeps rollers at both ends', logistics.beltShape(shapeMe) === 'conveyor_belt');
+    const behind = beltAt('north'); linkTo(shapeMe, 'south', behind);
+    check('belt shape: a belt feeding it from behind removes the back roller', logistics.beltShape(shapeMe) === 'conveyor_belt_b');
+    const ahead = beltAt('north'); linkTo(shapeMe, 'north', ahead);
+    check('belt shape: a line of three belts is continuous, with no roller either end', logistics.beltShape(shapeMe) === 'conveyor_belt_bf');
+    const lineEnd = beltAt('north'); linkTo(lineEnd, 'north', beltAt('north'));
+    check('belt shape: the head of a line has no front roller but keeps the back one', logistics.beltShape(lineEnd) === 'conveyor_belt_f');
+    const headOn = beltAt('north'); linkTo(headOn, 'north', beltAt('south'));
+    check('belt shape: a belt facing straight at it is not a connection', logistics.beltShape(headOn) === 'conveyor_belt');
+    const fromLeft = beltAt('north'); linkTo(fromLeft, 'west', beltAt('east'));
+    check('belt shape: fed from the left side (and not from behind) it becomes a left curve', logistics.beltShape(fromLeft) === 'conveyor_belt_cl');
+    const fromRight = beltAt('north'); linkTo(fromRight, 'east', beltAt('west'));
+    check('belt shape: fed from the right side it becomes a right curve', logistics.beltShape(fromRight) === 'conveyor_belt_cr');
+    const eastFacing = beltAt('east'); linkTo(eastFacing, 'north', beltAt('south'));
+    check('belt shape: the curve follows the way the belt faces (facing east, fed from the north side, is a left curve)', logistics.beltShape(eastFacing) === 'conveyor_belt_cl');
+    const straightIn = beltAt('north'); linkTo(straightIn, 'south', beltAt('north')); linkTo(straightIn, 'west', beltAt('east'));
+    check('belt shape: a belt also fed from behind stays straight, the side belt only merges', logistics.beltShape(straightIn) === 'conveyor_belt_b');
+    const bothSides = beltAt('north'); linkTo(bothSides, 'west', beltAt('east')); linkTo(bothSides, 'east', beltAt('west'));
+    check('belt shape: fed from both sides and not from behind it stays straight', logistics.beltShape(bothSides) === 'conveyor_belt');
+    const notBelt = beltAt('north'); linkTo(notBelt, 'west', fakeBe({ slots: [{}], blockId: NS + 'crusher', facing: 'east' }));
+    check('belt shape: a machine beside it is not a belt feeding it', logistics.beltShape(notBelt) === 'conveyor_belt');
+    const split = beltAt('north'); linkTo(split, 'west', fakeBe({ slots: [{}], blockId: NS + 'splitter', facing: 'north' }));
+    check('belt shape: a splitter beside it, outputting to the side, feeds it (a curve)', logistics.beltShape(split) === 'conveyor_belt_cl' || logistics.beltShape(split) === 'conveyor_belt_cr');
+    const intoMerger = beltAt('north'); linkTo(intoMerger, 'north', fakeBe({ slots: [{}], blockId: NS + 'merger', facing: 'north' }));
+    check('belt shape: a belt leading into a merger has no front roller', logistics.beltShape(intoMerger) === 'conveyor_belt_f');
+
     // ---- skills ----
     check('skills: level 1 at no experience, level 2 at its threshold, the cap at 50', skills.levelForXp(0) === 1 && skills.levelForXp(skills.threshold(2) - 1) === 1
       && skills.levelForXp(skills.threshold(2)) === 2 && skills.levelForXp(skills.threshold(50)) === 50 && skills.levelForXp(1e12) === 50);

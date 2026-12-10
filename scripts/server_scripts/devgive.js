@@ -20,6 +20,13 @@
     event.runCommand('setblock 2 64 1 voidfactoryidle:assembler');
     event.runCommand('setblock 0 64 1 voidfactoryidle:research_lab');
     event.runCommand('setblock 2 64 0 voidfactoryidle:centrifuge');
-    ['rubble:80', 'iron_dust:40', 'silver_dust:30'].forEach(x => VoidFactory.addCounter('sold_' + x.split(':')[0], String(Number(x.split(':')[1]) * 10)));   // some Mastery to show
+    // belts in the open past the south edge of the platform, to look at them: a line that turns right and runs south, a line that turns
+    // left and runs north, a splitter with its outputs, and a merger with its inputs. Every belt is placed as the plain belt; the belts
+    // change their own shape from what is next to them.
+    const belt = (x, z, facing, id) => event.runCommand('setblock ' + x + ' 64 ' + z + ' voidfactoryidle:' + (id || 'conveyor_belt') + '[facing=' + facing + ']');
+    [[-2, 5, 'east'], [-1, 5, 'east'], [0, 5, 'east'], [1, 5, 'south'], [1, 6, 'south'], [1, 7, 'south']].forEach(c => belt(c[0], c[1], c[2]));
+    [[-2, 11, 'east'], [-1, 11, 'east'], [0, 11, 'east'], [1, 11, 'north'], [1, 10, 'north'], [1, 9, 'north']].forEach(c => belt(c[0], c[1], c[2]));
+    belt(3, 5, 'east'); belt(4, 5, 'east', 'splitter'); belt(4, 4, 'north'); belt(4, 6, 'south');
+    belt(3, 11, 'east'); belt(4, 11, 'east', 'merger'); belt(4, 10, 'south'); belt(4, 12, 'north'); belt(5, 11, 'east');
   });
 })();

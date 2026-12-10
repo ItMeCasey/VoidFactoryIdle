@@ -149,5 +149,17 @@
     const name = p.getName().getString();
     VoidFactory.penalize(settings.fallPenaltyPercent);
     Utils.runCommand('tp ' + name + ' 0 ' + (FLOOR_Y + 1) + ' 0');
+    // the fall so far must not kill the player on arrival: slow falling cancels the damage and the fall distance
+    Utils.runCommand('effect give ' + name + ' minecraft:slow_falling 3 0 true');
+  });
+
+  // a player who joins before the platform stands (a new world) or in the void (an old save) starts on the platform, without a penalty
+  PlayerEvents.loggedIn(event => {
+    const p = event.player;
+    if (p.getY() < FLOOR_Y - 2) {
+      const name = p.getName().getString();
+      Utils.runCommand('tp ' + name + ' 0 ' + (FLOOR_Y + 1) + ' 0');
+      Utils.runCommand('effect give ' + name + ' minecraft:slow_falling 3 0 true');
+    }
   });
 })();

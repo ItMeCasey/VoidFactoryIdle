@@ -133,7 +133,18 @@
         "side": "voidfactoryidle:block/machine_casing",
         "top": "voidfactoryidle:block/conveyor_belt_top",
         "bottom": "voidfactoryidle:block/machine_casing"
-      }
+      },
+      "noOcclusion": true,
+      "shape": [
+        [
+          0,
+          0,
+          0,
+          16,
+          6,
+          16
+        ]
+      ]
     },
     {
       "id": "voidfactoryidle:splitter",
@@ -145,7 +156,18 @@
         "side": "voidfactoryidle:block/machine_casing",
         "top": "voidfactoryidle:block/splitter_top",
         "bottom": "voidfactoryidle:block/machine_casing"
-      }
+      },
+      "noOcclusion": true,
+      "shape": [
+        [
+          0,
+          0,
+          0,
+          16,
+          6,
+          16
+        ]
+      ]
     },
     {
       "id": "voidfactoryidle:merger",
@@ -157,7 +179,18 @@
         "side": "voidfactoryidle:block/machine_casing",
         "top": "voidfactoryidle:block/merger_top",
         "bottom": "voidfactoryidle:block/machine_casing"
-      }
+      },
+      "noOcclusion": true,
+      "shape": [
+        [
+          0,
+          0,
+          0,
+          16,
+          6,
+          16
+        ]
+      ]
     },
     {
       "id": "voidfactoryidle:monument_port",
@@ -391,6 +424,126 @@
         "top": "voidfactoryidle:block/machine_top",
         "bottom": "voidfactoryidle:block/machine_casing"
       }
+    },
+    {
+      "id": "voidfactoryidle:conveyor_belt_f",
+      "name": "Conveyor Belt",
+      "kind": "logistics",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/machine_casing",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/conveyor_belt_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      },
+      "noOcclusion": true,
+      "shape": [
+        [
+          0,
+          0,
+          0,
+          16,
+          6,
+          16
+        ]
+      ],
+      "variantOf": "voidfactoryidle:conveyor_belt"
+    },
+    {
+      "id": "voidfactoryidle:conveyor_belt_b",
+      "name": "Conveyor Belt",
+      "kind": "logistics",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/machine_casing",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/conveyor_belt_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      },
+      "noOcclusion": true,
+      "shape": [
+        [
+          0,
+          0,
+          0,
+          16,
+          6,
+          16
+        ]
+      ],
+      "variantOf": "voidfactoryidle:conveyor_belt"
+    },
+    {
+      "id": "voidfactoryidle:conveyor_belt_bf",
+      "name": "Conveyor Belt",
+      "kind": "logistics",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/machine_casing",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/conveyor_belt_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      },
+      "noOcclusion": true,
+      "shape": [
+        [
+          0,
+          0,
+          0,
+          16,
+          6,
+          16
+        ]
+      ],
+      "variantOf": "voidfactoryidle:conveyor_belt"
+    },
+    {
+      "id": "voidfactoryidle:conveyor_belt_cl",
+      "name": "Conveyor Belt",
+      "kind": "logistics",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/machine_casing",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/conveyor_belt_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      },
+      "noOcclusion": true,
+      "shape": [
+        [
+          0,
+          0,
+          0,
+          16,
+          6,
+          16
+        ]
+      ],
+      "variantOf": "voidfactoryidle:conveyor_belt"
+    },
+    {
+      "id": "voidfactoryidle:conveyor_belt_cr",
+      "name": "Conveyor Belt",
+      "kind": "logistics",
+      "model": "orientable",
+      "textures": {
+        "front": "voidfactoryidle:block/machine_casing",
+        "side": "voidfactoryidle:block/machine_casing",
+        "top": "voidfactoryidle:block/conveyor_belt_top",
+        "bottom": "voidfactoryidle:block/machine_casing"
+      },
+      "noOcclusion": true,
+      "shape": [
+        [
+          0,
+          0,
+          0,
+          16,
+          6,
+          16
+        ]
+      ],
+      "variantOf": "voidfactoryidle:conveyor_belt"
     }
   ]
 }
