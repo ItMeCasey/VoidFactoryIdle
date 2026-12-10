@@ -1,6 +1,6 @@
 # Void Factory: Idle, build plan
 
-Status: draft for Casey's review (2026-12-09). Nothing in this plan is built yet except what `PROJECT_STATUS.md` marks done.
+Status: approved to start (2026-12-09). Phase 0 static results are in `docs/probes.md`; they add a ModJS change list to section 2.
 
 ## 1. Ground rules
 

@@ -31,7 +31,7 @@ Spend: PixelLab credits for textures (planned, none used yet)
 - [ ] Void Collapse prestige and Astral Shard upgrades (w:4)
 
 ## ModJS-first plan phases (see PLAN.md)
-- [ ] Phase 0: nine ModJS capability probes (w:3)
+- [~] Phase 0: nine ModJS capability probes: static pass done (docs/probes.md), runtime checks pending (w:3)
 - [ ] Phase 9: custom UI shell: own hotbar, inventory, font, GUI textures, sounds (w:5)
 - [ ] All art from scratch with PixelLab, one palette (w:4)
 
