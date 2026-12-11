@@ -141,10 +141,10 @@ def washer_paddle():
 
 # ---- Smelter: a furnace with a glowing door, a chimney and a bellows that pumps ----
 def smelter_body():
-    els = boxes("mach_dark", [("base", [0, 0, 0], [16, 2, 16]), ("chimney", [9.5, 11, 9.5], [13.5, 16, 13.5]), ("door_frame_l", [3, 3, 0], [4, 9, 1.5]),
+    els = boxes("mach_dark", [("base", [0, 0, 0], [16, 2, 16]), ("chimney", [9.5, 11, 9.5], [13.5, 15.4, 13.5]), ("door_frame_l", [3, 3, 0], [4, 9, 1.5]),
              ("door_frame_r", [12, 3, 0], [13, 9, 1.5]), ("door_frame_t", [3, 8, 0], [13, 9, 1.5]), ("door_frame_b", [3, 3, 0], [13, 4, 1.5]),
              ("bellows_housing", [14, 3, 4], [16, 8, 12])])
-    els += boxes("mach_steel", [("body", [1, 2, 1], [14, 11, 15]), ("chimney_lip", [9, 15, 9], [14, 16, 14]), ("top", [0, 11, 0], [15, 12, 16]),
+    els += boxes("mach_steel", [("body", [1, 2, 1], [14, 11, 15]), ("lip_n", [9, 15, 9], [14, 16, 9.8]), ("lip_s", [9, 15, 13.2], [14, 16, 14]), ("lip_w", [9, 15, 9.8], [9.8, 16, 13.2]), ("lip_e", [13.2, 15, 9.8], [14, 16, 13.2]), ("top", [0, 11, 0], [15, 12, 16]),
              ("pipe", [5, 11, 12], [8, 13, 14]), ("pipe_up", [5, 13, 12], [7, 16, 14])])
     els += [cube("door_glow", [4, 4, 0.2], [12, 8, 1.2], "mach_amber"), cube("vent_l", [2, 6, -0.4], [3, 9, 0.2], "mach_dark"),
             cube("stripe", [1, 2, 0], [14, 3, 1], "mach_hazard"), cube("lamp", [5, 9.8, -0.4], [7, 10.8, 0.2], "mach_teal")]
@@ -312,10 +312,28 @@ MODELS = {
 }
 
 
+def separate(elements, lift=0.04):
+    """Stops z-fighting: when a later cube has a face in the same plane as an earlier cube's face, facing the same way and overlapping it, the
+    later cube's face moves out a hair (so stripes, lips and rims sit just proud of the wall they are drawn on)."""
+    axes = ((1, 2), (0, 2), (0, 1))
+    for j in range(len(elements)):
+        for i in range(j):
+            a, b = elements[i], elements[j]
+            for ax, (u, v) in enumerate(axes):
+                for side in ("from", "to"):
+                    if abs(a[side][ax] - b[side][ax]) > 1e-6:
+                        continue
+                    ou = min(a["to"][u], b["to"][u]) - max(a["from"][u], b["from"][u])
+                    ov = min(a["to"][v], b["to"][v]) - max(a["from"][v], b["from"][v])
+                    if ou > 0.01 and ov > 0.01:
+                        b[side][ax] += lift if side == "to" else -lift
+    return elements
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, build in MODELS.items():
-        (OUT / f"{name}.json").write_text(json.dumps(model(build()), indent=2) + "\n", encoding="utf-8")
+        (OUT / f"{name}.json").write_text(json.dumps(model(separate(build())), indent=2) + "\n", encoding="utf-8")
     print("wrote", len(MODELS), "machine models")
 
 
