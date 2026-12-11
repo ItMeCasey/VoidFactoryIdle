@@ -24,16 +24,16 @@ close_all() {
 close_all
 mkdir -p "$RUN/modjs"
 rm -f "$RUN"/screenshots/vf_*.png
-case "$MODE" in probe) echo '{"probe": true}' > "$RUN/modjs/dev_client.json";; menu) echo '{"menu": true}' > "$RUN/modjs/dev_client.json";; newgame) echo '{"newgame": true}' > "$RUN/modjs/dev_client.json";; *) echo '{}' > "$RUN/modjs/dev_client.json";; esac
+case "$MODE" in guide) echo '{"guide": true}' > "$RUN/modjs/dev_client.json";; smelter) echo '{"probe": true, "smelter": true}' > "$RUN/modjs/dev_client.json";; probe) echo '{"probe": true}' > "$RUN/modjs/dev_client.json";; menu) echo '{"menu": true}' > "$RUN/modjs/dev_client.json";; newgame) echo '{"newgame": true}' > "$RUN/modjs/dev_client.json";; *) echo '{}' > "$RUN/modjs/dev_client.json";; esac
 rm -rf "$RUN/saves/Test Factory"*
 END=$((SECONDS + MAX))
 cd "$ROOT/neoforge-26.2" || exit 1
-if [ "$MODE" = "world" ] || [ "$MODE" = "probe" ]; then
+if [ "$MODE" = "world" ] || [ "$MODE" = "probe" ] || [ "$MODE" = "smelter" ] || [ "$MODE" = "guide" ]; then
   rm -rf "$RUN/world"
   echo '{}' > "$RUN/modjs/dev_give.json"
   bash $HOME/.claude/tools/gradle-slot.sh ./gradlew runServer --no-daemon > "$RUN/dev-server.log" 2>&1 &
   until grep -aq 'Done (' "$RUN/dev-server.log" 2>/dev/null; do [ $SECONDS -ge $END ] && { echo "server did not start"; close_all; exit 1; }; sleep 4; done
-  EXTRA="-PvfQuickPlay=127.0.0.1:8850"; DONE="VF-SHOTS world done"; [ "$MODE" = "probe" ] && DONE="VF-PROBE done"
+  EXTRA="-PvfQuickPlay=127.0.0.1:8850"; DONE="VF-SHOTS world done"; { [ "$MODE" = "probe" ] || [ "$MODE" = "smelter" ]; } && DONE="VF-PROBE done"; [ "$MODE" = "guide" ] && DONE="VF-SHOTS guide done"
 elif [ "$MODE" = "newgame" ]; then
   EXTRA=""; DONE="VF-SHOTS newgame done"
 else

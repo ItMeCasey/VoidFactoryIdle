@@ -69,6 +69,24 @@
           check('a belt at the side of a machine takes its output (belt holds ' + sideBelt.getCount(0) + ' ' + sideBelt.getItemId(0) + '; crusher in ' + sideCrusher.getCount(0) + ', out ' + sideCrusher.getCount(1) + ', progress ' + sideCrusher.getValue('progress') + '/' + sideCrusher.getValue('max') + ', belt block ' + sideBelt.getBlockId() + ' faces ' + sideBelt.getFacing() + ')', sideBelt.getCount(0) > 0);
         } catch (e) { check('side belt check threw: ' + e, false); }
       });
+      // belts in and out of the washer and the smelter, as with the crusher: a belt at the side feeds them, a belt behind takes the product
+      [['washer', 38, 'iron_dust', 'clean_iron_dust'], ['smelter', 44, 'clean_iron_dust', 'iron_plate']].forEach(row => {
+        const mx = row[1];
+        world.setBlock(mx, Y, 26, NS + row[0] + '[facing=north]');
+        world.setBlock(mx - 1, Y, 26, NS + 'conveyor_belt[facing=east]');
+        world.setBlock(mx, Y, 27, NS + 'conveyor_belt[facing=south]');
+        const feeder = Utils.blockEntity(DIM, mx - 1, Y, 26);
+        const left = feeder.insert(NS + row[2], 4);
+        Utils.runAfter(400, () => {
+          try {
+            const mach = Utils.blockEntity(DIM, mx, Y, 26);
+            const out = Utils.blockEntity(DIM, mx, Y, 27);
+            check('belts: a belt at the side feeds the ' + row[0] + ' and a belt behind it takes ' + row[3] + ' (left over ' + left + '; belt behind holds ' + out.getCount(0) + ' ' + out.getItemId(0)
+              + '; machine in ' + mach.getCount(0) + ' ' + mach.getItemId(0) + ', out ' + mach.getCount(1) + ' ' + mach.getItemId(1) + ', progress ' + mach.getValue('progress') + '/' + mach.getValue('max') + ')',
+              out.getCount(0) > 0 && out.getItemId(0) === NS + row[3]);
+          } catch (e) { check(row[0] + ' belt check threw: ' + e, false); }
+        });
+      });
       // idle play: the starter Stone Node touches the starter terminal, so Coins arrive with nobody doing anything (the crusher line needs longer)
       const earned0 = Number(VoidFactory.totalEarned());
       Utils.runAfter(35, () => check('idle: the starter node sold into the terminal on its own (earned ' + earned0 + ' to ' + VoidFactory.totalEarned() + ')',
@@ -139,7 +157,7 @@
     const world = event.world;
     Utils.runAfter(40, () => {
       try {
-        check('data: 46 items and 61 blocks loaded', items.length === 46 && blocks.length === 61);
+        check('data: 46 items and 65 blocks loaded', items.length === 46 && blocks.length === 65);
         check('world: platform floor is ours', world.getBlockId(0, 63, 0) === 'voidfactoryidle:platform_tile'
           && world.getBlockId(2, 63, 2) === 'voidfactoryidle:platform_tile' && world.getBlockId(-2, 63, -2) === 'voidfactoryidle:platform_tile');
         const beside = world.getBlockId(3, 63, 0);

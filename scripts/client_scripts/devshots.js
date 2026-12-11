@@ -83,6 +83,51 @@
     [1400, mc => console.log('VF-SHOTS world done')]
   ];
   // the probe: what a survival player gets when holding the attack button on a machine (VF-PROBE lines in the log)
+  const P = (...x) => console.log('VF-PROBE ' + x.join(' '));
+  function menuDump(mc, label) {
+    const menu = mc.player.containerMenu;
+    const n = menu.slots.size();
+    const rows = [];
+    for (let i = 0; i < n; i++) { const st = menu.slots.get(i).getItem(); if (!st.isEmpty()) rows.push(i + ':' + st.getItem() + 'x' + st.getCount()); }
+    P(label, 'slots=' + n, rows.slice(0, 14).join(' '));
+  }
+  // every page of the guide, one frame each (the pages are numbered from 0 in the order of scripts/make_guide.py)
+  const guideShots = [];
+  [0, 1, 2, 3, 6, 8, 13, 14, 15, 17, 18, 19].forEach((page, i) => {
+    guideShots.push([100 + i * 20, mc => VoidFactoryClient.openGuide(page)]);
+    guideShots.push([112 + i * 20, mc => Client.screenshot('vf_guide_' + page + '.png')]);
+  });
+  guideShots.push([100 + 12 * 20 + 12, mc => console.log('VF-SHOTS guide done')]);
+  const smelterProbe = [
+    [100, mc => useBlock(mc, -6, 64, -6)],
+    [140, mc => menuDump(mc, 'smelter open')],
+    [150, mc => {
+      const menu = mc.player.containerMenu;
+      for (let i = 0; i < menu.slots.size(); i++) {
+        const st = menu.slots.get(i).getItem();
+        if (!st.isEmpty() && ('' + st.getItem()).indexOf('stone_dust') >= 0) {
+          mc.gameMode.handleInventoryMouseClick(menu.containerId, i, 0, J('net.minecraft.world.inventory.ClickType').QUICK_MOVE, mc.player);
+          P('shift-clicked slot ' + i + ' (stone dust)');
+          return;
+        }
+      }
+      P('no stone dust found');
+    }],
+    [170, mc => menuDump(mc, 'after shift-click stone dust')],
+    [180, mc => {
+      const menu = mc.player.containerMenu;
+      for (let i = 0; i < menu.slots.size(); i++) {
+        const st = menu.slots.get(i).getItem();
+        if (!st.isEmpty() && ('' + st.getItem()).indexOf('sand_pile') >= 0) {
+          mc.gameMode.handleInventoryMouseClick(menu.containerId, i, 0, J('net.minecraft.world.inventory.ClickType').QUICK_MOVE, mc.player);
+          P('shift-clicked slot ' + i + ' (sand pile)');
+          return;
+        }
+      }
+    }],
+    [200, mc => menuDump(mc, 'after shift-click sand')],
+    [210, mc => P('done')]
+  ];
   const probe = [
     [100, mc => {
       const ab = mc.player.getAbilities();
@@ -132,7 +177,7 @@
       const inWorld = mc.level !== null && mc.player !== null;
       if (!inWorld && !menuMode && !newGameMode) return;   // still connecting
       const t = inWorld ? ++worldTicks : ++menuTicks;
-      const list = inWorld ? (probeMode ? probe : newGameMode ? newWorld : world) : (newGameMode ? newGame : menu);
+      const list = inWorld ? (flags.guide ? guideShots : probeMode ? (flags.smelter ? smelterProbe : probe) : newGameMode ? newWorld : world) : (newGameMode ? newGame : menu);
       list.forEach(step => { if (step[0] === t) step[1](mc); });
     } catch (e) {
       console.log('VF-SHOTS error at ' + (worldTicks || menuTicks) + ': ' + e);

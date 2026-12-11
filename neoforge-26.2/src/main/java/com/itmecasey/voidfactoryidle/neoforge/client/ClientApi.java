@@ -41,6 +41,12 @@ public final class ClientApi {
     }
 
     /** Loads the world played most recently; with no world to continue, opens the new game screen. */
+    /** Opens the Guide on the given page (0 is the first). */
+    public void openGuide(int page) {
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        mc.gui.setScreen(new GuideScreen(mc.gui.screen(), page));
+    }
+
     public void continueGame() {
         Minecraft mc = Minecraft.getInstance();
         Screen back = mc.gui.screen();

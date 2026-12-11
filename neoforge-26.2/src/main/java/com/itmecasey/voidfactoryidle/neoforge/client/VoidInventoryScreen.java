@@ -28,6 +28,9 @@ final class VoidInventoryScreen extends AbstractContainerScreen<InventoryMenu> {
         super.init();
         // center the shown part of the 176 x 166 menu area, not the whole of it
         this.topPos = (this.height - (PANEL_BOTTOM - PANEL_TOP)) / 2 - PANEL_TOP;
+        // the Guide opens from here
+        addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal("Guide"), button -> this.minecraft.gui.setScreen(new GuideScreen(this)))
+                .bounds(this.leftPos + PANEL_WIDTH - 46, this.topPos + PANEL_TOP + 2, 40, 12).build());
     }
 
     private static boolean shown(Slot slot) {

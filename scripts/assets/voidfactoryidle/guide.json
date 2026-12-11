@@ -1,0 +1,2078 @@
+{
+ "pages": [
+  {
+   "id": "overview",
+   "title": "How the game works",
+   "icon": "voidfactoryidle:trade_terminal",
+   "rows": [
+    {
+     "t": "head",
+     "text": "The loop"
+    },
+    {
+     "t": "text",
+     "text": "Nodes harvest by themselves and hand what they make to the block next to them: a belt, a machine, the Trade Terminal or a Monument Input Port."
+    },
+    {
+     "t": "text",
+     "text": "Machines turn items into better items. Everything that goes into the Trade Terminal is sold for Coins."
+    },
+    {
+     "t": "text",
+     "text": "Coins buy more nodes, machines, belts and platform tiles in the terminal's shop."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "The goal"
+    },
+    {
+     "t": "text",
+     "text": "Finish the Monument by delivering the items each of its four sections asks for. Then a Void Collapse resets the run and pays Astral Shards, which buy permanent upgrades."
+    },
+    {
+     "t": "text",
+     "text": "Research, skills and item mastery are kept through a collapse, so every run starts stronger."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Pages in this guide"
+    },
+    {
+     "t": "text",
+     "text": "Controls, belts and ports, every node, every machine with its recipes, the Research Lab, skills, mastery and selling, the Monument, Void Collapse and upgrades, the shop and every item."
+    }
+   ]
+  },
+  {
+   "id": "controls",
+   "title": "Controls",
+   "icon": "voidfactoryidle:conveyor_belt",
+   "rows": [
+    {
+     "t": "head",
+     "text": "Pushing the factory by hand"
+    },
+    {
+     "t": "text",
+     "text": "Right-click a node with an empty hand: its next harvest comes 50% closer."
+    },
+    {
+     "t": "text",
+     "text": "Crouch and right-click a machine that is working: its recipe jumps ahead 1 second. A plain right-click opens the machine instead."
+    },
+    {
+     "t": "text",
+     "text": "Each block takes one push every 0.2 seconds."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Picking blocks up"
+    },
+    {
+     "t": "text",
+     "text": "Hold left-click on a node, machine, belt, splitter, merger, Trade Terminal, Research Lab or Monument Input Port for about two seconds and it drops as an item. Platform tiles and the Monument cannot be picked up."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Screens"
+    },
+    {
+     "t": "text",
+     "text": "Right-click the Trade Terminal to open the shop. It sells everything in its slots at once."
+    },
+    {
+     "t": "text",
+     "text": "Right-click a machine to see its slots and progress. You can put items in by hand and take the product out."
+    },
+    {
+     "t": "text",
+     "text": "Right-click the Research Lab to spend Research Points. Open this guide from the inventory screen."
+    }
+   ]
+  },
+  {
+   "id": "logistics",
+   "title": "Belts and ports",
+   "icon": "voidfactoryidle:splitter",
+   "rows": [
+    {
+     "t": "head",
+     "text": "Which way things flow"
+    },
+    {
+     "t": "text",
+     "text": "A block faces the way its front points, toward the player who placed it. A machine's front has its door, window or lamp."
+    },
+    {
+     "t": "text",
+     "text": "Machines and ports take items from any side: belts, nodes and other machines hand items over."
+    },
+    {
+     "t": "text",
+     "text": "A machine puts its product out of its back, the side opposite its front. Whatever is directly behind it takes the product first: a belt, a port, the Trade Terminal or another machine."
+    },
+    {
+     "t": "text",
+     "text": "If nothing behind it takes the product, any belt at its sides or front takes it, unless that belt points into the machine."
+    },
+    {
+     "t": "text",
+     "text": "A node hands its harvest to the first block beside it that takes it."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Belts"
+    },
+    {
+     "t": "text",
+     "text": "A belt carries items one block in the direction it points. A belt fed from its side turns into a curve by itself, and belts in a line connect."
+    },
+    {
+     "t": "item",
+     "icon": "conveyor_belt",
+     "text": "Conveyor Belt: carries items forward."
+    },
+    {
+     "t": "item",
+     "icon": "splitter",
+     "text": "Splitter: takes items from behind and alternates between its left and right output. When one side is full it uses the other."
+    },
+    {
+     "t": "item",
+     "icon": "merger",
+     "text": "Merger: joins items from its left, right and back into one exit in front."
+    },
+    {
+     "t": "item",
+     "icon": "monument_port",
+     "text": "Monument Input Port: items delivered here count toward the open Monument section."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Moving more"
+    },
+    {
+     "t": "text",
+     "text": "Each belt step moves more items with the Wider Belts and Air Belts research, one extra item per 10 Logistics levels, and the Belt Speed upgrade."
+    },
+    {
+     "t": "text",
+     "text": "With the Wireless Relay upgrade, output that nothing takes is sold on the spot."
+    }
+   ]
+  },
+  {
+   "id": "nodes",
+   "title": "Nodes",
+   "icon": "voidfactoryidle:stone_node",
+   "rows": [
+    {
+     "t": "text",
+     "text": "A node harvests by itself. A harvest picks one item from its table, and the node then regrows. Harvesting skill levels shorten the regrow and add a chance of a double yield."
+    },
+    {
+     "t": "item",
+     "icon": "stone_node",
+     "text": "Stone Node (tier 1, regrows in 2 s): Rubble"
+    },
+    {
+     "t": "item",
+     "icon": "sand_node",
+     "text": "Sand Node (tier 1, regrows in 2.5 s): Sand Pile"
+    },
+    {
+     "t": "item",
+     "icon": "iron_node",
+     "text": "Iron Node (tier 2, regrows in 4 s): Iron Chunk"
+    },
+    {
+     "t": "item",
+     "icon": "copper_node",
+     "text": "Copper Node (tier 2, regrows in 4 s): Copper Chunk"
+    },
+    {
+     "t": "item",
+     "icon": "crystal_node",
+     "text": "Crystal Node (tier 3, regrows in 8 s): Crystal Shard"
+    },
+    {
+     "t": "item",
+     "icon": "ember_node",
+     "text": "Ember Node (tier 4, regrows in 15 s): Ember Dust"
+    },
+    {
+     "t": "item",
+     "icon": "carbon_node",
+     "text": "Carbon Node (tier 2, regrows in 4 s): Carbon Lump"
+    },
+    {
+     "t": "item",
+     "icon": "tin_node",
+     "text": "Tin Node (tier 3, regrows in 6 s): Tin Chunk"
+    },
+    {
+     "t": "item",
+     "icon": "silver_node",
+     "text": "Silver Node (tier 4, regrows in 11 s): Silver Chunk"
+    },
+    {
+     "t": "item",
+     "icon": "void_node",
+     "text": "Void Node (tier 5, regrows in 20 s): Void Shard"
+    },
+    {
+     "t": "item",
+     "icon": "aether_node",
+     "text": "Aether Node (tier 6, regrows in 35 s): Aether Mote"
+    }
+   ]
+  },
+  {
+   "id": "crusher",
+   "title": "Crusher",
+   "icon": "voidfactoryidle:crusher",
+   "rows": [
+    {
+     "t": "text",
+     "text": "Breaks raw items into dust."
+    },
+    {
+     "t": "text",
+     "text": "Costs 250 Coins in the shop."
+    },
+    {
+     "t": "text",
+     "text": "Machines run faster with Refining levels and the Overclock research. Inputs go in from any side; the product leaves out of the back."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Recipes"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:rubble",
+       "count": 2,
+       "name": "Rubble"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:stone_dust",
+       "count": 1,
+       "name": "Stone Dust"
+      }
+     ],
+     "secs": "2 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:iron_chunk",
+       "count": 1,
+       "name": "Iron Chunk"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:iron_dust",
+       "count": 1,
+       "name": "Iron Dust"
+      }
+     ],
+     "secs": "3 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:copper_chunk",
+       "count": 1,
+       "name": "Copper Chunk"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:copper_dust",
+       "count": 1,
+       "name": "Copper Dust"
+      }
+     ],
+     "secs": "3 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:crystal_shard",
+       "count": 1,
+       "name": "Crystal Shard"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:crystal_dust",
+       "count": 1,
+       "name": "Crystal Dust"
+      }
+     ],
+     "secs": "4 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:carbon_lump",
+       "count": 1,
+       "name": "Carbon Lump"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:carbon_dust",
+       "count": 1,
+       "name": "Carbon Dust"
+      }
+     ],
+     "secs": "2.5 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:tin_chunk",
+       "count": 1,
+       "name": "Tin Chunk"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:tin_dust",
+       "count": 1,
+       "name": "Tin Dust"
+      }
+     ],
+     "secs": "3.5 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:silver_chunk",
+       "count": 1,
+       "name": "Silver Chunk"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:silver_dust",
+       "count": 1,
+       "name": "Silver Dust"
+      }
+     ],
+     "secs": "4.5 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:void_shard",
+       "count": 1,
+       "name": "Void Shard"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:void_dust",
+       "count": 1,
+       "name": "Void Dust"
+      }
+     ],
+     "secs": "6 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:aether_mote",
+       "count": 1,
+       "name": "Aether Mote"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:aether_dust",
+       "count": 1,
+       "name": "Aether Dust"
+      }
+     ],
+     "secs": "7.5 s"
+    }
+   ]
+  },
+  {
+   "id": "washer",
+   "title": "Washer",
+   "icon": "voidfactoryidle:washer",
+   "rows": [
+    {
+     "t": "text",
+     "text": "Cleans dust. Only clean dust can be smelted into plates."
+    },
+    {
+     "t": "text",
+     "text": "Costs 1,200 Coins in the shop. Needs Monument: Foundation bought first."
+    },
+    {
+     "t": "text",
+     "text": "Machines run faster with Refining levels and the Overclock research. Inputs go in from any side; the product leaves out of the back."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Recipes"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:iron_dust",
+       "count": 1,
+       "name": "Iron Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:clean_iron_dust",
+       "count": 1,
+       "name": "Clean Iron Dust"
+      }
+     ],
+     "secs": "2.5 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:copper_dust",
+       "count": 1,
+       "name": "Copper Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:clean_copper_dust",
+       "count": 1,
+       "name": "Clean Copper Dust"
+      }
+     ],
+     "secs": "2.5 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:tin_dust",
+       "count": 1,
+       "name": "Tin Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:clean_tin_dust",
+       "count": 1,
+       "name": "Clean Tin Dust"
+      }
+     ],
+     "secs": "3 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:silver_dust",
+       "count": 1,
+       "name": "Silver Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:clean_silver_dust",
+       "count": 1,
+       "name": "Clean Silver Dust"
+      }
+     ],
+     "secs": "3.5 s"
+    }
+   ]
+  },
+  {
+   "id": "smelter",
+   "title": "Smelter",
+   "icon": "voidfactoryidle:smelter",
+   "rows": [
+    {
+     "t": "text",
+     "text": "Smelts clean dust into plates, stone dust into refined stone, sand into lenses and slag back into refined stone."
+    },
+    {
+     "t": "text",
+     "text": "Costs 400 Coins in the shop."
+    },
+    {
+     "t": "text",
+     "text": "Machines run faster with Refining levels and the Overclock research. Inputs go in from any side; the product leaves out of the back."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Recipes"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:stone_dust",
+       "count": 2,
+       "name": "Stone Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:refined_stone",
+       "count": 1,
+       "name": "Refined Stone"
+      }
+     ],
+     "secs": "3 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:clean_iron_dust",
+       "count": 1,
+       "name": "Clean Iron Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:iron_plate",
+       "count": 1,
+       "name": "Iron Plate"
+      }
+     ],
+     "secs": "4 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:clean_copper_dust",
+       "count": 1,
+       "name": "Clean Copper Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:copper_plate",
+       "count": 1,
+       "name": "Copper Plate"
+      }
+     ],
+     "secs": "4 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:sand_pile",
+       "count": 2,
+       "name": "Sand Pile"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:lens",
+       "count": 1,
+       "name": "Lens"
+      }
+     ],
+     "secs": "3.5 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:clean_tin_dust",
+       "count": 1,
+       "name": "Clean Tin Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:tin_plate",
+       "count": 1,
+       "name": "Tin Plate"
+      }
+     ],
+     "secs": "4.5 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:clean_silver_dust",
+       "count": 1,
+       "name": "Clean Silver Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:silver_plate",
+       "count": 1,
+       "name": "Silver Plate"
+      }
+     ],
+     "secs": "5 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:slag",
+       "count": 4,
+       "name": "Slag"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:refined_stone",
+       "count": 2,
+       "name": "Refined Stone"
+      }
+     ],
+     "secs": "4 s"
+    }
+   ]
+  },
+  {
+   "id": "infuser",
+   "title": "Infuser",
+   "icon": "voidfactoryidle:infuser",
+   "rows": [
+    {
+     "t": "text",
+     "text": "Combines crystal and ember into crystals and alloys."
+    },
+    {
+     "t": "text",
+     "text": "Costs 8,000 Coins in the shop. Needs Monument: Pillars bought first."
+    },
+    {
+     "t": "text",
+     "text": "Machines run faster with Refining levels and the Overclock research. Inputs go in from any side; the product leaves out of the back."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Recipes"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:crystal_dust",
+       "count": 2,
+       "name": "Crystal Dust"
+      },
+      {
+       "id": "voidfactoryidle:ember_dust",
+       "count": 1,
+       "name": "Ember Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:ember_crystal",
+       "count": 1,
+       "name": "Ember Crystal"
+      }
+     ],
+     "secs": "6 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:iron_plate",
+       "count": 2,
+       "name": "Iron Plate"
+      },
+      {
+       "id": "voidfactoryidle:ember_dust",
+       "count": 2,
+       "name": "Ember Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:ember_alloy",
+       "count": 1,
+       "name": "Ember Alloy"
+      }
+     ],
+     "secs": "8 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:aether_dust",
+       "count": 2,
+       "name": "Aether Dust"
+      },
+      {
+       "id": "voidfactoryidle:rare_earth",
+       "count": 1,
+       "name": "Rare Earth"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:aether_crystal",
+       "count": 1,
+       "name": "Aether Crystal"
+      }
+     ],
+     "secs": "12 s"
+    }
+   ]
+  },
+  {
+   "id": "alloy_furnace",
+   "title": "Alloy Furnace",
+   "icon": "voidfactoryidle:alloy_furnace",
+   "rows": [
+    {
+     "t": "text",
+     "text": "Melts two plates together into an alloy."
+    },
+    {
+     "t": "text",
+     "text": "Costs 6,000 Coins in the shop. Needs the Alloying research."
+    },
+    {
+     "t": "text",
+     "text": "Machines run faster with Refining levels and the Overclock research. Inputs go in from any side; the product leaves out of the back."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Recipes"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:copper_plate",
+       "count": 2,
+       "name": "Copper Plate"
+      },
+      {
+       "id": "voidfactoryidle:tin_plate",
+       "count": 1,
+       "name": "Tin Plate"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:bronze_ingot",
+       "count": 2,
+       "name": "Bronze Ingot"
+      }
+     ],
+     "secs": "7 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:iron_plate",
+       "count": 2,
+       "name": "Iron Plate"
+      },
+      {
+       "id": "voidfactoryidle:carbon_dust",
+       "count": 1,
+       "name": "Carbon Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:steel_plate",
+       "count": 2,
+       "name": "Steel Plate"
+      }
+     ],
+     "secs": "7.5 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:silver_plate",
+       "count": 1,
+       "name": "Silver Plate"
+      },
+      {
+       "id": "voidfactoryidle:copper_plate",
+       "count": 1,
+       "name": "Copper Plate"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:electrum_plate",
+       "count": 1,
+       "name": "Electrum Plate"
+      }
+     ],
+     "secs": "8 s"
+    }
+   ]
+  },
+  {
+   "id": "press",
+   "title": "Press",
+   "icon": "voidfactoryidle:press",
+   "rows": [
+    {
+     "t": "text",
+     "text": "Presses plates and ingots into gears, sheets and beams."
+    },
+    {
+     "t": "text",
+     "text": "Costs 9,000 Coins in the shop. Needs the Pressing research."
+    },
+    {
+     "t": "text",
+     "text": "Machines run faster with Refining levels and the Overclock research. Inputs go in from any side; the product leaves out of the back."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Recipes"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:iron_plate",
+       "count": 2,
+       "name": "Iron Plate"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:iron_gear",
+       "count": 1,
+       "name": "Iron Gear"
+      }
+     ],
+     "secs": "3 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:bronze_ingot",
+       "count": 1,
+       "name": "Bronze Ingot"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:bronze_sheet",
+       "count": 1,
+       "name": "Bronze Sheet"
+      }
+     ],
+     "secs": "2.5 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:steel_plate",
+       "count": 1,
+       "name": "Steel Plate"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:steel_beam",
+       "count": 1,
+       "name": "Steel Beam"
+      }
+     ],
+     "secs": "4 s"
+    }
+   ]
+  },
+  {
+   "id": "assembler",
+   "title": "Assembler",
+   "icon": "voidfactoryidle:assembler",
+   "rows": [
+    {
+     "t": "text",
+     "text": "Builds parts from three inputs: machine cores, circuits and data chips."
+    },
+    {
+     "t": "text",
+     "text": "Costs 30,000 Coins in the shop. Needs the Assembly research."
+    },
+    {
+     "t": "text",
+     "text": "Machines run faster with Refining levels and the Overclock research. Inputs go in from any side; the product leaves out of the back."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Recipes"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:iron_gear",
+       "count": 1,
+       "name": "Iron Gear"
+      },
+      {
+       "id": "voidfactoryidle:steel_beam",
+       "count": 1,
+       "name": "Steel Beam"
+      },
+      {
+       "id": "voidfactoryidle:lens",
+       "count": 1,
+       "name": "Lens"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:machine_core",
+       "count": 1,
+       "name": "Machine Core"
+      }
+     ],
+     "secs": "10 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:electrum_plate",
+       "count": 1,
+       "name": "Electrum Plate"
+      },
+      {
+       "id": "voidfactoryidle:lens",
+       "count": 1,
+       "name": "Lens"
+      },
+      {
+       "id": "voidfactoryidle:carbon_dust",
+       "count": 1,
+       "name": "Carbon Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:circuit",
+       "count": 1,
+       "name": "Circuit"
+      }
+     ],
+     "secs": "9 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:circuit",
+       "count": 1,
+       "name": "Circuit"
+      },
+      {
+       "id": "voidfactoryidle:silver_plate",
+       "count": 1,
+       "name": "Silver Plate"
+      },
+      {
+       "id": "voidfactoryidle:lens",
+       "count": 1,
+       "name": "Lens"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:data_chip",
+       "count": 1,
+       "name": "Data Chip"
+      }
+     ],
+     "secs": "11 s"
+    }
+   ]
+  },
+  {
+   "id": "void_reactor",
+   "title": "Void Reactor",
+   "icon": "voidfactoryidle:void_reactor",
+   "rows": [
+    {
+     "t": "text",
+     "text": "Turns void and ember products into void cores and singularity cores."
+    },
+    {
+     "t": "text",
+     "text": "Costs 150,000 Coins in the shop. Needs the Void Works research."
+    },
+    {
+     "t": "text",
+     "text": "Machines run faster with Refining levels and the Overclock research. Inputs go in from any side; the product leaves out of the back."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Recipes"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:void_dust",
+       "count": 2,
+       "name": "Void Dust"
+      },
+      {
+       "id": "voidfactoryidle:ember_alloy",
+       "count": 1,
+       "name": "Ember Alloy"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:void_core",
+       "count": 1,
+       "name": "Void Core"
+      }
+     ],
+     "secs": "15 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:aether_crystal",
+       "count": 1,
+       "name": "Aether Crystal"
+      },
+      {
+       "id": "voidfactoryidle:void_core",
+       "count": 1,
+       "name": "Void Core"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:singularity_core",
+       "count": 1,
+       "name": "Singularity Core"
+      }
+     ],
+     "secs": "20 s"
+    }
+   ]
+  },
+  {
+   "id": "centrifuge",
+   "title": "Centrifuge",
+   "icon": "voidfactoryidle:centrifuge",
+   "rows": [
+    {
+     "t": "text",
+     "text": "Splits dust into a product and a byproduct."
+    },
+    {
+     "t": "text",
+     "text": "Costs 18,000 Coins in the shop. Needs the Centrifugation research."
+    },
+    {
+     "t": "text",
+     "text": "Machines run faster with Refining levels and the Overclock research. Inputs go in from any side; the product leaves out of the back."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Recipes"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:iron_dust",
+       "count": 1,
+       "name": "Iron Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:clean_iron_dust",
+       "count": 1,
+       "name": "Clean Iron Dust"
+      },
+      {
+       "id": "voidfactoryidle:slag",
+       "count": 1,
+       "name": "Slag"
+      }
+     ],
+     "secs": "4 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:copper_dust",
+       "count": 1,
+       "name": "Copper Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:clean_copper_dust",
+       "count": 1,
+       "name": "Clean Copper Dust"
+      },
+      {
+       "id": "voidfactoryidle:slag",
+       "count": 1,
+       "name": "Slag"
+      }
+     ],
+     "secs": "4 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:tin_dust",
+       "count": 1,
+       "name": "Tin Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:clean_tin_dust",
+       "count": 1,
+       "name": "Clean Tin Dust"
+      },
+      {
+       "id": "voidfactoryidle:slag",
+       "count": 1,
+       "name": "Slag"
+      }
+     ],
+     "secs": "5 s"
+    },
+    {
+     "t": "recipe",
+     "in": [
+      {
+       "id": "voidfactoryidle:silver_dust",
+       "count": 2,
+       "name": "Silver Dust"
+      }
+     ],
+     "out": [
+      {
+       "id": "voidfactoryidle:clean_silver_dust",
+       "count": 2,
+       "name": "Clean Silver Dust"
+      },
+      {
+       "id": "voidfactoryidle:rare_earth",
+       "count": 1,
+       "name": "Rare Earth"
+      }
+     ],
+     "secs": "10 s"
+    }
+   ]
+  },
+  {
+   "id": "research",
+   "title": "Research Lab",
+   "icon": "voidfactoryidle:research_lab",
+   "rows": [
+    {
+     "t": "text",
+     "text": "The Research Lab turns items into Research Points (RP), 4 items at a time. Research is kept through a Void Collapse."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Points per item"
+    },
+    {
+     "t": "item",
+     "icon": "lens",
+     "text": "Lens: 1 RP"
+    },
+    {
+     "t": "item",
+     "icon": "crystal_dust",
+     "text": "Crystal Dust: 2 RP"
+    },
+    {
+     "t": "item",
+     "icon": "ember_crystal",
+     "text": "Ember Crystal: 8 RP"
+    },
+    {
+     "t": "item",
+     "icon": "circuit",
+     "text": "Circuit: 30 RP"
+    },
+    {
+     "t": "item",
+     "icon": "machine_core",
+     "text": "Machine Core: 40 RP"
+    },
+    {
+     "t": "item",
+     "icon": "data_chip",
+     "text": "Data Chip: 80 RP"
+    },
+    {
+     "t": "item",
+     "icon": "void_core",
+     "text": "Void Core: 120 RP"
+    },
+    {
+     "t": "item",
+     "icon": "rare_earth",
+     "text": "Rare Earth: 4 RP"
+    },
+    {
+     "t": "item",
+     "icon": "aether_crystal",
+     "text": "Aether Crystal: 150 RP"
+    },
+    {
+     "t": "item",
+     "icon": "singularity_core",
+     "text": "Singularity Core: 400 RP"
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Industry: unlocks machines"
+    },
+    {
+     "t": "item",
+     "icon": "alloy_furnace",
+     "text": "Alloying (20 RP): Unlocks the Alloy Furnace in the shop."
+    },
+    {
+     "t": "item",
+     "icon": "press",
+     "text": "Pressing (60 RP): Unlocks the Press in the shop. Needs Alloying."
+    },
+    {
+     "t": "item",
+     "icon": "assembler",
+     "text": "Assembly (150 RP): Unlocks the Assembler in the shop. Needs Pressing."
+    },
+    {
+     "t": "item",
+     "icon": "void_reactor",
+     "text": "Void Works (600 RP): Unlocks the Void Reactor in the shop. Needs Assembly."
+    },
+    {
+     "t": "item",
+     "icon": "centrifuge",
+     "text": "Centrifugation (200 RP): Unlocks the Centrifuge in the shop. It splits dust into a product and a byproduct. Needs Assembly."
+    },
+    {
+     "t": "item",
+     "icon": "aether_node",
+     "text": "Aether Tuning (900 RP): Unlocks the Aether Node in the shop. Needs Void Works, Centrifugation."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Automation: speed and belts"
+    },
+    {
+     "t": "item",
+     "icon": "crusher",
+     "text": "Overclock I (30 RP): Machines run 15% faster."
+    },
+    {
+     "t": "item",
+     "icon": "smelter",
+     "text": "Overclock II (120 RP): Machines run 25% faster. Needs Overclock I."
+    },
+    {
+     "t": "item",
+     "icon": "infuser",
+     "text": "Overclock III (450 RP): Machines run 35% faster. Needs Overclock II."
+    },
+    {
+     "t": "item",
+     "icon": "conveyor_belt",
+     "text": "Wider Belts (40 RP): Belts carry one more item per step."
+    },
+    {
+     "t": "item",
+     "icon": "splitter",
+     "text": "Air Belts (220 RP): Belts carry another item per step. Needs Wider Belts."
+    },
+    {
+     "t": "item",
+     "icon": "iron_node",
+     "text": "Fertile Nodes (25 RP): Nodes regrow 10% faster."
+    },
+    {
+     "t": "item",
+     "icon": "silver_node",
+     "text": "Deep Veins (160 RP): Nodes regrow another 15% faster. Needs Fertile Nodes."
+    },
+    {
+     "t": "item",
+     "icon": "lens",
+     "text": "Apprenticeship (90 RP): All skills gain 20% more experience."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Economy: selling, tiles, shards"
+    },
+    {
+     "t": "item",
+     "icon": "trade_terminal",
+     "text": "Market Access (20 RP): Everything sells for 5% more."
+    },
+    {
+     "t": "item",
+     "icon": "trade_terminal",
+     "text": "Trade Routes (100 RP): Everything sells for another 10% more. Needs Market Access."
+    },
+    {
+     "t": "item",
+     "icon": "trade_terminal",
+     "text": "Trade Empire (350 RP): Everything sells for another 15% more. Needs Trade Routes."
+    },
+    {
+     "t": "item",
+     "icon": "platform_tile",
+     "text": "Cheaper Tiles (35 RP): Platform tiles cost 10% less."
+    },
+    {
+     "t": "item",
+     "icon": "platform_tile",
+     "text": "Mass Tiles (180 RP): Platform tiles cost another 15% less. Needs Cheaper Tiles."
+    },
+    {
+     "t": "item",
+     "icon": "void_shard",
+     "text": "Void Insight (250 RP): A Void Collapse gives 10% more Astral Shards. Needs Trade Routes."
+    },
+    {
+     "t": "item",
+     "icon": "steel_beam",
+     "text": "Bulk Deals (300 RP): Sell 20% more, machines run 10% slower. Excludes Master Craft. Needs Market Access. Excludes Master Craft."
+    },
+    {
+     "t": "item",
+     "icon": "machine_core",
+     "text": "Master Craft (300 RP): Machines run 25% faster, everything sells for 10% less. Excludes Bulk Deals. Needs Market Access. Excludes Bulk Deals."
+    }
+   ]
+  },
+  {
+   "id": "skills",
+   "title": "Skills",
+   "icon": "voidfactoryidle:lens",
+   "rows": [
+    {
+     "t": "text",
+     "text": "Four skills run from level 1 to 50. They gain experience while the factory runs, even while you are away from it, and they are kept through a Void Collapse. Total experience for level n is 60 x (n - 1) ^ 2.2."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Harvesting"
+    },
+    {
+     "t": "text",
+     "text": "Experience: 4 per harvested item, times the node's tier. Each level shortens node regrow by 1.5% (down to 30% of the base time) and adds 0.6% chance of a double yield."
+    },
+    {
+     "t": "head",
+     "text": "Refining"
+    },
+    {
+     "t": "text",
+     "text": "Experience: 2 per finished recipe plus 1 per 20 ticks of its work time. Each level makes machines 1.5% faster."
+    },
+    {
+     "t": "head",
+     "text": "Logistics"
+    },
+    {
+     "t": "text",
+     "text": "Experience: 1 per item a belt moves. Every 10 levels belts carry one more item per step."
+    },
+    {
+     "t": "head",
+     "text": "Trading"
+    },
+    {
+     "t": "text",
+     "text": "Experience: 1 per 10 Coins earned. Each level adds 0.5% to everything you sell."
+    }
+   ]
+  },
+  {
+   "id": "mastery",
+   "title": "Mastery and selling",
+   "icon": "voidfactoryidle:trade_terminal",
+   "rows": [
+    {
+     "t": "head",
+     "text": "Selling"
+    },
+    {
+     "t": "text",
+     "text": "The Trade Terminal sells every item in its slots for the item's value (see the Items page). The price is multiplied by the Trading skill, Economy research, the Sell Multiplier upgrade and the item's mastery."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Item mastery"
+    },
+    {
+     "t": "text",
+     "text": "Every item has its own mastery. Level n needs 25 x n x n of that item sold, up to level 20. Each level pays 0.5% more for that item. Mastery is kept through a Void Collapse; the four most sold items show on the screen."
+    }
+   ]
+  },
+  {
+   "id": "monument",
+   "title": "Monument",
+   "icon": "voidfactoryidle:monument_core",
+   "rows": [
+    {
+     "t": "text",
+     "text": "The ghost Monument stands east of the platform. Buy a section in the shop, then deliver its items to a Monument Input Port. When every item of a section is complete, the section turns solid and may unlock a machine."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Foundation (unlocks the Washer)"
+    },
+    {
+     "t": "item",
+     "icon": "refined_stone",
+     "text": "5,000 Refined Stone"
+    },
+    {
+     "t": "item",
+     "icon": "iron_plate",
+     "text": "2,500 Iron Plate"
+    },
+    {
+     "t": "head",
+     "text": "Pillars (unlocks the Infuser)"
+    },
+    {
+     "t": "item",
+     "icon": "refined_stone",
+     "text": "20,000 Refined Stone"
+    },
+    {
+     "t": "item",
+     "icon": "iron_plate",
+     "text": "10,000 Iron Plate"
+    },
+    {
+     "t": "item",
+     "icon": "copper_plate",
+     "text": "6,000 Copper Plate"
+    },
+    {
+     "t": "item",
+     "icon": "bronze_sheet",
+     "text": "3,000 Bronze Sheet"
+    },
+    {
+     "t": "head",
+     "text": "Conduit Rings"
+    },
+    {
+     "t": "item",
+     "icon": "lens",
+     "text": "8,000 Lens"
+    },
+    {
+     "t": "item",
+     "icon": "copper_plate",
+     "text": "20,000 Copper Plate"
+    },
+    {
+     "t": "item",
+     "icon": "ember_crystal",
+     "text": "1,500 Ember Crystal"
+    },
+    {
+     "t": "item",
+     "icon": "steel_beam",
+     "text": "4,000 Steel Beam"
+    },
+    {
+     "t": "head",
+     "text": "Core"
+    },
+    {
+     "t": "item",
+     "icon": "ember_alloy",
+     "text": "3,000 Ember Alloy"
+    },
+    {
+     "t": "item",
+     "icon": "ember_crystal",
+     "text": "6,000 Ember Crystal"
+    },
+    {
+     "t": "item",
+     "icon": "lens",
+     "text": "20,000 Lens"
+    },
+    {
+     "t": "item",
+     "icon": "machine_core",
+     "text": "1,500 Machine Core"
+    },
+    {
+     "t": "item",
+     "icon": "void_core",
+     "text": "300 Void Core"
+    },
+    {
+     "t": "item",
+     "icon": "singularity_core",
+     "text": "40 Singularity Core"
+    }
+   ]
+  },
+  {
+   "id": "collapse",
+   "title": "Void Collapse and upgrades",
+   "icon": "voidfactoryidle:void_shard",
+   "rows": [
+    {
+     "t": "text",
+     "text": "When every Monument section is complete, right-click the Void Harvester that appears in the middle of the platform. The run resets and you receive Astral Shards: the square root of (total Coins earned / 1,000,000), rounded down, at least 1. The Void Insight research adds 10%."
+    },
+    {
+     "t": "text",
+     "text": "Reset: Coins, purchases, built platform tiles, machines, nodes and the Monument. Kept: Astral Shards and their upgrades, research, skills and item mastery."
+    },
+    {
+     "t": "gap"
+    },
+    {
+     "t": "head",
+     "text": "Astral Shard upgrades"
+    },
+    {
+     "t": "text",
+     "text": "Belt Speed (up to level 10): Belts carry more items per step. Costs 1, 2, 3, 5, 8, 13, 21, 34, 55, 89 Shards."
+    },
+    {
+     "t": "text",
+     "text": "Sell Multiplier (up to level 10): Everything sells for 100% more per level. Costs 1, 2, 4, 8, 16, 32, 64, 128, 256, 512 Shards."
+    },
+    {
+     "t": "text",
+     "text": "Wireless Relay (up to level 1): Output that nothing takes is sold on the spot. Costs 25 Shards."
+    },
+    {
+     "t": "text",
+     "text": "Harder Monument (up to level 5): Monument quotas grow, so a run pays more. Costs 10, 20, 40, 80, 160 Shards."
+    }
+   ]
+  },
+  {
+   "id": "shop",
+   "title": "Shop",
+   "icon": "voidfactoryidle:platform_tile",
+   "rows": [
+    {
+     "t": "text",
+     "text": "What the Trade Terminal sells, with its price in Coins. Entries with a requirement are locked until it is met."
+    },
+    {
+     "t": "item",
+     "icon": "platform_tile",
+     "text": "Platform Tile: 100 Coins, rising with every tile you add"
+    },
+    {
+     "t": "item",
+     "icon": "conveyor_belt",
+     "text": "Conveyor Belt (8): 40 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "splitter",
+     "text": "Splitter: 60 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "merger",
+     "text": "Merger: 60 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "crusher",
+     "text": "Crusher: 250 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "smelter",
+     "text": "Smelter: 400 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "sand_node",
+     "text": "Sand Node: 150 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "stone_node",
+     "text": "Stone Node: 50 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "iron_node",
+     "text": "Iron Node: 600 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "copper_node",
+     "text": "Copper Node: 600 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "monument_foundation",
+     "text": "Monument: Foundation: 500 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "monument_port",
+     "text": "Monument Input Port: 100 Coins, needs Monument: Foundation"
+    },
+    {
+     "t": "item",
+     "icon": "washer",
+     "text": "Washer: 1,200 Coins, needs Monument: Foundation"
+    },
+    {
+     "t": "item",
+     "icon": "monument_foundation",
+     "text": "Monument: Pillars: 5,000 Coins, needs Monument: Foundation"
+    },
+    {
+     "t": "item",
+     "icon": "infuser",
+     "text": "Infuser: 8,000 Coins, needs Monument: Pillars"
+    },
+    {
+     "t": "item",
+     "icon": "crystal_node",
+     "text": "Crystal Node: 3,000 Coins, needs Monument: Foundation"
+    },
+    {
+     "t": "item",
+     "icon": "monument_foundation",
+     "text": "Monument: Conduit Rings: 25,000 Coins, needs Monument: Pillars"
+    },
+    {
+     "t": "item",
+     "icon": "ember_node",
+     "text": "Ember Node: 12,000 Coins, needs Monument: Pillars"
+    },
+    {
+     "t": "item",
+     "icon": "monument_foundation",
+     "text": "Monument: Core: 100,000 Coins, needs Monument: Conduit Rings"
+    },
+    {
+     "t": "item",
+     "icon": "carbon_node",
+     "text": "Carbon Node: 800 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "tin_node",
+     "text": "Tin Node: 4,000 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "silver_node",
+     "text": "Silver Node: 25,000 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "void_node",
+     "text": "Void Node: 120,000 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "alloy_furnace",
+     "text": "Alloy Furnace: 6,000 Coins, needs Alloying"
+    },
+    {
+     "t": "item",
+     "icon": "press",
+     "text": "Press: 9,000 Coins, needs Pressing"
+    },
+    {
+     "t": "item",
+     "icon": "assembler",
+     "text": "Assembler: 30,000 Coins, needs Assembly"
+    },
+    {
+     "t": "item",
+     "icon": "void_reactor",
+     "text": "Void Reactor: 150,000 Coins, needs Void Works"
+    },
+    {
+     "t": "item",
+     "icon": "research_lab",
+     "text": "Research Lab: 1,500 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "centrifuge",
+     "text": "Centrifuge: 18,000 Coins, needs Centrifugation"
+    },
+    {
+     "t": "item",
+     "icon": "aether_node",
+     "text": "Aether Node: 400,000 Coins, needs Aether Tuning"
+    }
+   ]
+  },
+  {
+   "id": "items",
+   "title": "Items",
+   "icon": "voidfactoryidle:iron_plate",
+   "rows": [
+    {
+     "t": "text",
+     "text": "Every item and what it sells for, before any bonus."
+    },
+    {
+     "t": "item",
+     "icon": "rubble",
+     "text": "Rubble: 1 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "iron_chunk",
+     "text": "Iron Chunk: 4 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "copper_chunk",
+     "text": "Copper Chunk: 3 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "crystal_shard",
+     "text": "Crystal Shard: 10 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "sand_pile",
+     "text": "Sand Pile: 2 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "ember_dust",
+     "text": "Ember Dust: 25 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "stone_dust",
+     "text": "Stone Dust: 3 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "iron_dust",
+     "text": "Iron Dust: 9 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "copper_dust",
+     "text": "Copper Dust: 7 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "crystal_dust",
+     "text": "Crystal Dust: 22 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "clean_iron_dust",
+     "text": "Clean Iron Dust: 20 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "clean_copper_dust",
+     "text": "Clean Copper Dust: 16 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "refined_stone",
+     "text": "Refined Stone: 8 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "iron_plate",
+     "text": "Iron Plate: 45 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "copper_plate",
+     "text": "Copper Plate: 36 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "lens",
+     "text": "Lens: 14 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "ember_crystal",
+     "text": "Ember Crystal: 120 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "ember_alloy",
+     "text": "Ember Alloy: 260 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "carbon_lump",
+     "text": "Carbon Lump: 5 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "carbon_dust",
+     "text": "Carbon Dust: 12 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "tin_chunk",
+     "text": "Tin Chunk: 14 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "tin_dust",
+     "text": "Tin Dust: 31 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "clean_tin_dust",
+     "text": "Clean Tin Dust: 68 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "tin_plate",
+     "text": "Tin Plate: 150 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "silver_chunk",
+     "text": "Silver Chunk: 40 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "silver_dust",
+     "text": "Silver Dust: 88 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "clean_silver_dust",
+     "text": "Clean Silver Dust: 190 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "silver_plate",
+     "text": "Silver Plate: 420 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "void_shard",
+     "text": "Void Shard: 120 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "void_dust",
+     "text": "Void Dust: 270 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "bronze_ingot",
+     "text": "Bronze Ingot: 130 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "steel_plate",
+     "text": "Steel Plate: 60 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "electrum_plate",
+     "text": "Electrum Plate: 560 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "iron_gear",
+     "text": "Iron Gear: 110 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "bronze_sheet",
+     "text": "Bronze Sheet: 160 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "steel_beam",
+     "text": "Steel Beam: 80 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "machine_core",
+     "text": "Machine Core: 520 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "circuit",
+     "text": "Circuit: 900 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "data_chip",
+     "text": "Data Chip: 2,100 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "void_core",
+     "text": "Void Core: 1,800 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "aether_mote",
+     "text": "Aether Mote: 300 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "aether_dust",
+     "text": "Aether Dust: 680 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "slag",
+     "text": "Slag: 2 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "rare_earth",
+     "text": "Rare Earth: 90 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "aether_crystal",
+     "text": "Aether Crystal: 1,700 Coins"
+    },
+    {
+     "t": "item",
+     "icon": "singularity_core",
+     "text": "Singularity Core: 12,000 Coins"
+    }
+   ]
+  }
+ ]
+}
