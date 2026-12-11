@@ -46,7 +46,7 @@ public final class MachineRenderer implements BlockEntityRenderer<BlockEntity, M
     private static volatile Map<String, List<Spec>> specs;
 
     /** How one part moves: a spin around an axis, a slide along it, or a swing back and forth around it. */
-    record Spec(Block part, String mode, int axis, float speed, float idleSpeed, float amplitude, float phase, float px, float py, float pz) {}
+    record Spec(Block part, String mode, int axis, float speed, float idleSpeed, float amplitude, float phase, float px, float py, float pz, float from, float to) {}
 
     /** What the renderer remembers about one machine between frames: its parts' phases and how far up to speed it is. */
     private static final class Motion {
@@ -60,6 +60,7 @@ public final class MachineRenderer implements BlockEntityRenderer<BlockEntity, M
         List<Spec> parts = List.of();
         float[] phases = new float[0];
         float facingDegrees;
+        double time;
     }
 
     private static final Map<Long, Motion> MOTION = new HashMap<>();
@@ -85,10 +86,15 @@ public final class MachineRenderer implements BlockEntityRenderer<BlockEntity, M
                     JsonObject o = element.getAsJsonObject();
                     Block part = BuiltInRegistries.BLOCK.getValue(Identifier.parse(o.get("part").getAsString()));
                     String axis = o.has("axis") ? o.get("axis").getAsString() : "y";
-                    list.add(new Spec(part, o.has("mode") ? o.get("mode").getAsString() : "spin", "x".equals(axis) ? 0 : "z".equals(axis) ? 2 : 1,
-                            o.has("speed") ? o.get("speed").getAsFloat() : 20F, o.has("idle") ? o.get("idle").getAsFloat() : 0F,
-                            o.has("amplitude") ? o.get("amplitude").getAsFloat() : 0F, o.has("phase") ? o.get("phase").getAsFloat() : 0F,
-                            pivot(o, 0), pivot(o, 1), pivot(o, 2)));
+                    // "count" copies of a part, "step" apart (pixels along a run, degrees around an arc): the slats of a belt
+                    int count = o.has("count") ? o.get("count").getAsInt() : 1;
+                    float step = o.has("step") ? o.get("step").getAsFloat() : 0F;
+                    for (int k = 0; k < count; k++) {
+                        list.add(new Spec(part, o.has("mode") ? o.get("mode").getAsString() : "spin", "x".equals(axis) ? 0 : "z".equals(axis) ? 2 : 1,
+                                o.has("speed") ? o.get("speed").getAsFloat() : 20F, o.has("idle") ? o.get("idle").getAsFloat() : 0F,
+                                o.has("amplitude") ? o.get("amplitude").getAsFloat() : 0F, (o.has("phase") ? o.get("phase").getAsFloat() : 0F) + k * step,
+                                pivot(o, 0), pivot(o, 1), pivot(o, 2), o.has("from") ? o.get("from").getAsFloat() : 0F, o.has("to") ? o.get("to").getAsFloat() : 16F));
+                    }
                 }
                 map.put(machine.getKey(), list);
             }
@@ -135,6 +141,7 @@ public final class MachineRenderer implements BlockEntityRenderer<BlockEntity, M
         state.facingDegrees = (facing.toYRot() + 180F) % 360F;   // the turn the block state gives a model built facing north
 
         double time = level.getGameTime() + partialTicks;
+        state.time = time;
         Motion motion = MOTION.computeIfAbsent(entity.getBlockPos().asLong(), k -> new Motion());
         if (motion.phases.length != parts.size()) {
             motion.phases = new float[parts.size()];
@@ -174,6 +181,32 @@ public final class MachineRenderer implements BlockEntityRenderer<BlockEntity, M
             poseStack.translate(0.5, 0.5, 0.5);
             poseStack.mulPose(Axis.YP.rotationDegrees(-state.facingDegrees));
             poseStack.translate(-0.5, -0.5, -0.5);
+            if ("run".equals(spec.mode()) || "arc".equals(spec.mode())) {
+                // belt slats: positions come from the world clock, so belts side by side stay in step and never depend on what the renderer remembered
+                if ("run".equals(spec.mode())) {
+                    float length = spec.to() - spec.from();
+                    double along = spec.from() + Math.floorMod((long) Math.floor((spec.phase() + spec.speed() * state.time) * 1024.0), (long) (length * 1024.0)) / 1024.0;
+                    double offset = (along - 8.0) / 16.0;
+                    if (spec.axis() == 0) {
+                        poseStack.translate(offset, 0, 0);
+                        poseStack.translate(0.5, 0, 0.5);
+                        poseStack.mulPose(Axis.YP.rotationDegrees(90F));
+                        poseStack.translate(-0.5, 0, -0.5);
+                    } else {
+                        poseStack.translate(0, 0, offset);
+                    }
+                } else {
+                    double range = spec.amplitude();
+                    double moved = Math.floorMod((long) Math.floor((spec.phase() + Math.abs(spec.speed()) * state.time) * 1024.0), (long) (range * 1024.0)) / 1024.0;
+                    double angle = spec.from() + (spec.speed() >= 0 ? moved : -moved);
+                    poseStack.translate(spec.px(), spec.py(), spec.pz());
+                    poseStack.mulPose(Axis.YP.rotationDegrees((float) angle));
+                    poseStack.translate(-spec.px(), -spec.py(), -spec.pz());
+                }
+                collector.submitMovingBlock(poseStack, state.blocks.get(i), 0);
+                poseStack.popPose();
+                continue;
+            }
             poseStack.translate(spec.px(), spec.py(), spec.pz());   // the motion happens around the part's own pivot
             Axis axis = spec.axis() == 0 ? Axis.XP : spec.axis() == 2 ? Axis.ZP : Axis.YP;
             switch (spec.mode()) {

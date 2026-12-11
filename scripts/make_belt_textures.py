@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Draws the conveyor belt textures (the model itself is built in Blockbench, art/conveyor_belt.bbmodel):
 
-  conveyor_belt_top.png (+ .mcmeta)   the moving belt surface: 4 frames of 16x16 stacked in one strip, treads and amber chevrons that
-                                      scroll toward the top of the picture (the way the block faces); loops after 16 pixels
+  conveyor_belt_plain.png             the belt surface (static); the movement is real: slats drawn by MachineRenderer travel along it
+  belt_slat.png                       the texture of those slats
   belt_frame.png                      steel frame and rails
   belt_roller.png                     the rollers at both ends
   splitter_top.png, merger_top.png    kept as they are (static junction symbols)
@@ -114,27 +114,45 @@ def roller():
     return im
 
 
+def plain():
+    """The belt surface under the moving slats: dark rubber with faint lane lines (it does not move; the slats are real moving parts)."""
+    im = Image.new("RGBA", (16, 16), RUBBER + (255,))
+    px = im.load()
+    for y in range(16):
+        for x in range(16):
+            if x in (0, 15):
+                px[x, y] = TREAD + (255,)
+            elif (x + y) % 8 == 0:
+                px[x, y] = (32, 37, 52, 255)
+    return im
+
+
+def slat():
+    """One slat of the belt (a thin steel bar with an amber top stripe), drawn by MachineRenderer as a moving part."""
+    im = Image.new("RGBA", (16, 16), TREAD_HI + (255,))
+    px = im.load()
+    for y in range(16):
+        for x in range(16):
+            if y in (6, 7, 8, 9):
+                px[x, y] = AMBER + (255,) if y in (7, 8) else AMBER_D + (255,)
+            elif y in (0, 15):
+                px[x, y] = TREAD + (255,)
+    return im
+
+
 def main():
     ART.mkdir(exist_ok=True)
-    strip = Image.new("RGBA", (16, 64))
-    for k in range(4):
-        strip.paste(surface_frame(4 * k), (0, 16 * k))
-    strip.save(DIR / "conveyor_belt_top.png")
-    (DIR / "conveyor_belt_top.png.mcmeta").write_text(json.dumps({"animation": {"frametime": 3, "interpolate": False}}, indent=2) + "\n", encoding="utf-8")
-    surface_frame(0).save(ART / "belt_surface_f0.png")
-    for name, mirror in (("conveyor_belt_curve_l", False), ("conveyor_belt_curve_r", True)):
-        curve = Image.new("RGBA", (16, 64))
-        for k in range(4):
-            f = curve_frame(k)
-            curve.paste(f.transpose(Image.FLIP_LEFT_RIGHT) if mirror else f, (0, 16 * k))
-        curve.save(DIR / f"{name}.png")
-        (DIR / f"{name}.png.mcmeta").write_text(json.dumps({"animation": {"frametime": 3, "interpolate": False}}, indent=2) + "\n", encoding="utf-8")
-    curve_frame(0).save(ART / "belt_curve_f0.png")
+    for old in ("conveyor_belt_top.png", "conveyor_belt_top.png.mcmeta", "conveyor_belt_curve_l.png", "conveyor_belt_curve_l.png.mcmeta",
+                "conveyor_belt_curve_r.png", "conveyor_belt_curve_r.png.mcmeta"):
+        (DIR / old).unlink(missing_ok=True)   # the texture animation is gone: the belts move through real parts now
+    plain().save(DIR / "conveyor_belt_plain.png")
+    slat().save(DIR / "belt_slat.png")
+    plain().save(ART / "belt_surface.png")
     frame().save(DIR / "belt_frame.png")
     roller().save(DIR / "belt_roller.png")
     frame().save(ART / "belt_frame.png")
     roller().save(ART / "belt_roller.png")
-    print("wrote the belt textures: an animated 16x64 strip, the frame and the roller")
+    print("wrote the belt textures: the plain surface, the slat, the frame and the roller")
 
 
 if __name__ == "__main__":

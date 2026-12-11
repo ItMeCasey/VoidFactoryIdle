@@ -11,8 +11,8 @@ its outer corner cut away); this script writes the same cubes for every variant 
   splitter                     T shape: input from behind, an output arm on each side
   merger                       cross shape: input arms left, right and behind, one exit in front
 
-Every model is for a block facing north (output toward -z); the block state rotates it. Belt surfaces use animated textures whose
-chevrons move toward the output. Run: python scripts/make_belt_models.py
+Every model is for a block facing north (output toward -z); the block state rotates it. Belt surfaces are one plain texture; the movement is real (slat parts drawn by MachineRenderer, see
+machine_parts.json). Run: python scripts/make_belt_models.py
 """
 import json
 import math
@@ -133,21 +133,44 @@ def merger():
     ]
 
 
+# ---- the moving slats (parts, drawn over the belts by MachineRenderer): thin bars centered in the block, built facing north ----
+def slat_model(elements):
+    return {
+        "credit": "Made with Blockbench; written by scripts/make_belt_models.py",
+        "parent": "minecraft:block/block",
+        "textures": {"particle": NS + "belt_slat", "0": NS + "belt_slat"},
+        "elements": elements,
+    }
+
+
+def slat_box(x1, x2, z1, z2, name="slat"):
+    el = box(name, [x1, 5, z1], [x2, 5.8, z2], "#0")
+    return el
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    parts = {
+        "belt_slat_12": slat_model([slat_box(2.5, 13.5, 7.4, 8.6)]),
+        "belt_slat_6": slat_model([slat_box(5.5, 10.5, 7.4, 8.6)]),
+        "belt_slat_curve_l": slat_model([slat_box(1.5, 12.5, 0, 1.2)]),
+        "belt_slat_curve_r": slat_model([slat_box(3.5, 14.5, 0, 1.2)]),
+    }
+    for name, data in parts.items():
+        (OUT / f"{name}.json").write_text(json.dumps(data, indent=2) + chr(10), encoding="utf-8")
     files = {
-        "conveyor_belt": model("conveyor_belt_top", straight(True, True)),
-        "conveyor_belt_f": model("conveyor_belt_top", straight(False, True)),
-        "conveyor_belt_b": model("conveyor_belt_top", straight(True, False)),
-        "conveyor_belt_bf": model("conveyor_belt_top", straight(False, False)),
-        "conveyor_belt_cl": model("conveyor_belt_curve_l", curve_left()),
-        "conveyor_belt_cr": model("conveyor_belt_curve_r", mirrored(curve_left())),
-        "splitter": model("conveyor_belt_top", splitter()),
-        "merger": model("conveyor_belt_top", merger()),
+        "conveyor_belt": model("conveyor_belt_plain", straight(True, True)),
+        "conveyor_belt_f": model("conveyor_belt_plain", straight(False, True)),
+        "conveyor_belt_b": model("conveyor_belt_plain", straight(True, False)),
+        "conveyor_belt_bf": model("conveyor_belt_plain", straight(False, False)),
+        "conveyor_belt_cl": model("conveyor_belt_plain", curve_left()),
+        "conveyor_belt_cr": model("conveyor_belt_plain", mirrored(curve_left())),
+        "splitter": model("conveyor_belt_plain", splitter()),
+        "merger": model("conveyor_belt_plain", merger()),
     }
     for name, data in files.items():
         (OUT / f"{name}.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-    print("wrote", len(files), "belt models")
+    print("wrote", len(files), "belt models and", len(parts), "slat parts")
 
 
 if __name__ == "__main__":

@@ -136,7 +136,7 @@
       "textures": {
         "front": "voidfactoryidle:block/machine_casing",
         "side": "voidfactoryidle:block/machine_casing",
-        "top": "voidfactoryidle:block/conveyor_belt_top",
+        "top": "voidfactoryidle:block/conveyor_belt_plain",
         "bottom": "voidfactoryidle:block/machine_casing"
       },
       "noOcclusion": true,
@@ -445,7 +445,7 @@
       "textures": {
         "front": "voidfactoryidle:block/machine_casing",
         "side": "voidfactoryidle:block/machine_casing",
-        "top": "voidfactoryidle:block/conveyor_belt_top",
+        "top": "voidfactoryidle:block/conveyor_belt_plain",
         "bottom": "voidfactoryidle:block/machine_casing"
       },
       "noOcclusion": true,
@@ -469,7 +469,7 @@
       "textures": {
         "front": "voidfactoryidle:block/machine_casing",
         "side": "voidfactoryidle:block/machine_casing",
-        "top": "voidfactoryidle:block/conveyor_belt_top",
+        "top": "voidfactoryidle:block/conveyor_belt_plain",
         "bottom": "voidfactoryidle:block/machine_casing"
       },
       "noOcclusion": true,
@@ -493,7 +493,7 @@
       "textures": {
         "front": "voidfactoryidle:block/machine_casing",
         "side": "voidfactoryidle:block/machine_casing",
-        "top": "voidfactoryidle:block/conveyor_belt_top",
+        "top": "voidfactoryidle:block/conveyor_belt_plain",
         "bottom": "voidfactoryidle:block/machine_casing"
       },
       "noOcclusion": true,
@@ -517,7 +517,7 @@
       "textures": {
         "front": "voidfactoryidle:block/machine_casing",
         "side": "voidfactoryidle:block/machine_casing",
-        "top": "voidfactoryidle:block/conveyor_belt_top",
+        "top": "voidfactoryidle:block/conveyor_belt_plain",
         "bottom": "voidfactoryidle:block/machine_casing"
       },
       "noOcclusion": true,
@@ -541,7 +541,7 @@
       "textures": {
         "front": "voidfactoryidle:block/machine_casing",
         "side": "voidfactoryidle:block/machine_casing",
-        "top": "voidfactoryidle:block/conveyor_belt_top",
+        "top": "voidfactoryidle:block/conveyor_belt_plain",
         "bottom": "voidfactoryidle:block/machine_casing"
       },
       "noOcclusion": true,
@@ -726,6 +726,42 @@
       "model": "cube_all",
       "textures": {
         "all": "voidfactoryidle:block/mach_steel"
+      }
+    },
+    {
+      "id": "voidfactoryidle:belt_slat_12",
+      "name": "Belt Slat 12",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/belt_slat"
+      }
+    },
+    {
+      "id": "voidfactoryidle:belt_slat_6",
+      "name": "Belt Slat 6",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/belt_slat"
+      }
+    },
+    {
+      "id": "voidfactoryidle:belt_slat_curve_l",
+      "name": "Belt Slat Curve L",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/belt_slat"
+      }
+    },
+    {
+      "id": "voidfactoryidle:belt_slat_curve_r",
+      "name": "Belt Slat Curve R",
+      "kind": "part",
+      "model": "cube_all",
+      "textures": {
+        "all": "voidfactoryidle:block/belt_slat"
       }
     }
   ]

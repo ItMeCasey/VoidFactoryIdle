@@ -218,5 +218,161 @@
       "speed": 40,
       "idle": 40
     }
+  ],
+  "conveyor_belt": [
+    {
+      "part": "voidfactoryidle:belt_slat_12",
+      "mode": "run",
+      "axis": "z",
+      "from": 0,
+      "to": 16,
+      "speed": -1.0,
+      "count": 4,
+      "step": 4
+    }
+  ],
+  "conveyor_belt_f": [
+    {
+      "part": "voidfactoryidle:belt_slat_12",
+      "mode": "run",
+      "axis": "z",
+      "from": 0,
+      "to": 16,
+      "speed": -1.0,
+      "count": 4,
+      "step": 4
+    }
+  ],
+  "conveyor_belt_b": [
+    {
+      "part": "voidfactoryidle:belt_slat_12",
+      "mode": "run",
+      "axis": "z",
+      "from": 0,
+      "to": 16,
+      "speed": -1.0,
+      "count": 4,
+      "step": 4
+    }
+  ],
+  "conveyor_belt_bf": [
+    {
+      "part": "voidfactoryidle:belt_slat_12",
+      "mode": "run",
+      "axis": "z",
+      "from": 0,
+      "to": 16,
+      "speed": -1.0,
+      "count": 4,
+      "step": 4
+    }
+  ],
+  "conveyor_belt_cl": [
+    {
+      "part": "voidfactoryidle:belt_slat_curve_l",
+      "mode": "arc",
+      "axis": "y",
+      "pivot": [
+        0,
+        5,
+        0
+      ],
+      "from": -90,
+      "amplitude": 90,
+      "speed": 3.5,
+      "count": 3,
+      "step": 30
+    }
+  ],
+  "conveyor_belt_cr": [
+    {
+      "part": "voidfactoryidle:belt_slat_curve_r",
+      "mode": "arc",
+      "axis": "y",
+      "pivot": [
+        16,
+        5,
+        0
+      ],
+      "from": 90,
+      "amplitude": 90,
+      "speed": -3.5,
+      "count": 3,
+      "step": 30
+    }
+  ],
+  "splitter": [
+    {
+      "part": "voidfactoryidle:belt_slat_6",
+      "mode": "run",
+      "axis": "z",
+      "from": 8,
+      "to": 16,
+      "speed": -1.0,
+      "count": 2,
+      "step": 4
+    },
+    {
+      "part": "voidfactoryidle:belt_slat_6",
+      "mode": "run",
+      "axis": "x",
+      "from": 0,
+      "to": 5,
+      "speed": -1.0,
+      "count": 2,
+      "step": 2.5
+    },
+    {
+      "part": "voidfactoryidle:belt_slat_6",
+      "mode": "run",
+      "axis": "x",
+      "from": 11,
+      "to": 16,
+      "speed": 1.0,
+      "count": 2,
+      "step": 2.5
+    }
+  ],
+  "merger": [
+    {
+      "part": "voidfactoryidle:belt_slat_6",
+      "mode": "run",
+      "axis": "z",
+      "from": 8,
+      "to": 16,
+      "speed": -1.0,
+      "count": 2,
+      "step": 4
+    },
+    {
+      "part": "voidfactoryidle:belt_slat_6",
+      "mode": "run",
+      "axis": "z",
+      "from": 0,
+      "to": 5,
+      "speed": -1.0,
+      "count": 2,
+      "step": 2.5
+    },
+    {
+      "part": "voidfactoryidle:belt_slat_6",
+      "mode": "run",
+      "axis": "x",
+      "from": 0,
+      "to": 5,
+      "speed": 1.0,
+      "count": 2,
+      "step": 2.5
+    },
+    {
+      "part": "voidfactoryidle:belt_slat_6",
+      "mode": "run",
+      "axis": "x",
+      "from": 11,
+      "to": 16,
+      "speed": -1.0,
+      "count": 2,
+      "step": 2.5
+    }
   ]
 }

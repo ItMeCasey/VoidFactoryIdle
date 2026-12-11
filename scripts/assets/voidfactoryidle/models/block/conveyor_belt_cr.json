@@ -3,7 +3,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "voidfactoryidle:block/belt_frame",
-    "0": "voidfactoryidle:block/conveyor_belt_curve_r",
+    "0": "voidfactoryidle:block/conveyor_belt_plain",
     "1": "voidfactoryidle:block/belt_frame",
     "2": "voidfactoryidle:block/belt_roller"
   },

@@ -36,6 +36,7 @@
     [350, mc => Client.screenshot('vf_world_monument.png')],
     [353, mc => { mc.player.setYRot(8); mc.player.setXRot(13); }],
     [358, mc => Client.screenshot('vf_belts.png')],
+    [364, mc => Client.screenshot('vf_belts_b.png')],   // a few ticks later: the slats have moved
     // the machine showroom: three views along the row (the machines are working, so the parts are in motion)
     [361, mc => { mc.player.setYRot(115); mc.player.setXRot(8); }],
     [368, mc => Client.screenshot('vf_machines_left.png')],
