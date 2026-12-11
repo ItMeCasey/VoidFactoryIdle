@@ -5,7 +5,7 @@
 (function () {
   if (!JsonIO.exists('dev_client.json')) return;
   const flags = JsonIO.read('dev_client.json') || {};
-  const menuMode = !!flags.menu;   // a plain client start, no world: shoot the menus
+  const menuMode = !!flags.menu || !!flags.guide;   // a plain client start, no world: shoot the menus
   const newGameMode = !!flags.newgame;   // a plain client start: open New Game, create a world through it, shoot what it makes
   const probeMode = !!flags.probe;   // join the dev server and report whether a player can break a machine
   const J = name => Java.loadClass(name);
@@ -83,7 +83,7 @@
     [1400, mc => console.log('VF-SHOTS world done')]
   ];
   // the probe: what a survival player gets when holding the attack button on a machine (VF-PROBE lines in the log)
-  const P = (...x) => console.log('VF-PROBE ' + x.join(' '));
+  function P() { console.log('VF-PROBE ' + Array.prototype.join.call(arguments, ' ')); }   // no rest parameters: Rhino 1.7.15
   function menuDump(mc, label) {
     const menu = mc.player.containerMenu;
     const n = menu.slots.size();
@@ -177,7 +177,7 @@
       const inWorld = mc.level !== null && mc.player !== null;
       if (!inWorld && !menuMode && !newGameMode) return;   // still connecting
       const t = inWorld ? ++worldTicks : ++menuTicks;
-      const list = inWorld ? (flags.guide ? guideShots : probeMode ? (flags.smelter ? smelterProbe : probe) : newGameMode ? newWorld : world) : (newGameMode ? newGame : menu);
+      const list = inWorld ? (flags.guide ? guideShots : probeMode ? (flags.smelter ? smelterProbe : probe) : newGameMode ? newWorld : world) : (newGameMode ? newGame : flags.guide ? guideShots : menu);
       list.forEach(step => { if (step[0] === t) step[1](mc); });
     } catch (e) {
       console.log('VF-SHOTS error at ' + (worldTicks || menuTicks) + ': ' + e);
