@@ -59,12 +59,27 @@ exports.eject = function (be, outSlot, kernel) {
   const count = be.getCount(outSlot);
   if (count <= 0) return 0;
   const id = be.getItemId(outSlot);
-  const next = dirs.neighbor(be, dirs.opposite(dirs.facing(be)));
-  if (next) {
+  // the back first (whatever is there: a belt, a port, the terminal, another machine), then any belt at the sides or the front that does not
+  // point at this machine (a belt that feeds the machine must not take its output back)
+  const back = dirs.opposite(dirs.facing(be));
+  const order = [back, dirs.left(dirs.facing(be)), dirs.right(dirs.facing(be)), dirs.facing(be)];
+  // forEach, not a for loop with continue: Rhino 1.7.15 stops such a loop after its first pass
+  let sent = 0;
+  order.forEach(d => {
+    if (sent > 0) return;
+    const next = dirs.neighbor(be, d);
+    if (!next) return;
+    if (d !== back) {
+      if (!/conveyor_belt|splitter|merger/.test(String(next.getBlockId()))) return;
+      if (String(next.getFacing()) === dirs.opposite(d)) return;
+    }
     const left = next.insert(id, count);
-    if (left < count) be.shrink(outSlot, count - left);
-    return count - left;
-  }
+    if (left < count) {
+      be.shrink(outSlot, count - left);
+      sent = count - left;
+    }
+  });
+  if (sent > 0) return sent;
   if (kernel && kernel.upgradeLevel('wireless_relay') > 0) {
     skills.sell(kernel, id, count);
     be.shrink(outSlot, count);

@@ -58,6 +58,17 @@
           check('manual speed up threw: ' + e, false);
         }
       });
+      // a machine hands its output to a belt beside it, not only to the block behind it
+      world.setBlock(30, Y, 20, NS + 'crusher[facing=north]');
+      world.setBlock(31, Y, 20, NS + 'conveyor_belt[facing=east]');
+      const sideCrusher = Utils.blockEntity(DIM, 30, Y, 20);
+      sideCrusher.insert(NS + 'rubble', 5);
+      Utils.runAfter(240, () => {
+        try {
+          const sideBelt = Utils.blockEntity(DIM, 31, Y, 20);
+          check('a belt at the side of a machine takes its output (belt holds ' + sideBelt.getCount(0) + ' ' + sideBelt.getItemId(0) + '; crusher in ' + sideCrusher.getCount(0) + ', out ' + sideCrusher.getCount(1) + ', progress ' + sideCrusher.getValue('progress') + '/' + sideCrusher.getValue('max') + ', belt block ' + sideBelt.getBlockId() + ' faces ' + sideBelt.getFacing() + ')', sideBelt.getCount(0) > 0);
+        } catch (e) { check('side belt check threw: ' + e, false); }
+      });
       // idle play: the starter Stone Node touches the starter terminal, so Coins arrive with nobody doing anything (the crusher line needs longer)
       const earned0 = Number(VoidFactory.totalEarned());
       Utils.runAfter(35, () => check('idle: the starter node sold into the terminal on its own (earned ' + earned0 + ' to ' + VoidFactory.totalEarned() + ')',
