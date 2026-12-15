@@ -10,7 +10,7 @@ rm -rf "$ROOT/neoforge-26.2/run/world"   # every run starts from a fresh void wo
 mkdir -p "$ROOT/neoforge-26.2/run/modjs"
 echo '{"selftest": true}' > "$ROOT/neoforge-26.2/run/modjs/dev.json"
 cd "$ROOT/neoforge-26.2" || exit 1
-bash /c/Users/casey/.claude/tools/gradle-slot.sh ./gradlew runServer --no-daemon > "$LOG" 2>&1 &
+bash $HOME/.claude/tools/gradle-slot.sh ./gradlew runServer --no-daemon > "$LOG" 2>&1 &
 RUN_PID=$!
 END=$((SECONDS + MAX))
 while [ $SECONDS -lt $END ]; do

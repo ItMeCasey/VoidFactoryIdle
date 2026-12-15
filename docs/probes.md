@@ -1,6 +1,6 @@
 # Phase 0: ModJS capability probes
 
-Date: 2026-12-09. Method: **static**, read from the ModJS source (version in `C:\Users\casey\Desktop\Minecraft Projects\ModJS`,
+Date: 2026-12-09. Method: **static**, read from the ModJS source (version in `H:\Minecraft Projects\ModJS`,
 26.2 NeoForge) by a read-only agent. Nothing was run, so behavior marked "inferred" or "unverified" needs a runtime check. Paths
 below are relative to the ModJS repo; `common/` is `common/src/main/java/com/itmecasey/modjs/` and `nf/` is
 `neoforge-26.2/src/main/java/com/itmecasey/modjs/`.
@@ -64,7 +64,7 @@ A runtime check needs a dev server run, which needs the Minecraft EULA accepted 
 
 ## ModJS changes made (2026-12-09)
 
-Branch `voidfactory-hooks` of the ModJS repo, worktree `C:\Users\casey\.claude\worktrees\ModJS\voidfactory-hooks`, commit `e9807dc`.
+Branch `voidfactory-hooks` of the ModJS repo, worktree `%USERPROFILE%\.claude\worktrees\ModJS\voidfactory-hooks`, commit `e9807dc`.
 Not merged, not pushed, no version bump. The NeoForge 26.2 build compiles and all 322 ModJS unit tests pass (9 are new). Nothing was run
 in a game.
 

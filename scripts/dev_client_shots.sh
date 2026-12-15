@@ -14,7 +14,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 RUN="$ROOT/neoforge-26.2/run"
 WIN_ROOT="$(cygpath -w "$ROOT")"
 close_all() {
-  powershell -NoProfile -File C:/Users/casey/.claude/tools/launch-isolated.ps1 -Kill -WorkDir "$WIN_ROOT\neoforge-26.2" >/dev/null 2>&1
+  powershell -NoProfile -File $(cygpath -m "$HOME")/.claude/tools/launch-isolated.ps1 -Kill -WorkDir "$WIN_ROOT\neoforge-26.2" >/dev/null 2>&1
   sleep 3
   for pid in $(powershell -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { (\$_.Name -eq 'java.exe' -or \$_.Name -eq 'sh.exe') -and \$_.CommandLine -match 'VoidFactoryIdle' } | ForEach-Object { \$_.ProcessId }" 2>/dev/null); do taskkill //PID "$pid" //F >/dev/null 2>&1 && echo "closed $pid"; done
   for pid in $(netstat -ano | grep ':8850 ' | grep LISTEN | awk '{print $5}' | sort -u); do taskkill //PID "$pid" //F >/dev/null 2>&1 && echo "closed port owner $pid"; done
@@ -30,7 +30,7 @@ cd "$ROOT/neoforge-26.2" || exit 1
 if [ "$MODE" = "world" ]; then
   rm -rf "$RUN/world"
   echo '{}' > "$RUN/modjs/dev_give.json"
-  bash /c/Users/casey/.claude/tools/gradle-slot.sh ./gradlew runServer --no-daemon > "$RUN/dev-server.log" 2>&1 &
+  bash $HOME/.claude/tools/gradle-slot.sh ./gradlew runServer --no-daemon > "$RUN/dev-server.log" 2>&1 &
   until grep -aq 'Done (' "$RUN/dev-server.log" 2>/dev/null; do [ $SECONDS -ge $END ] && { echo "server did not start"; close_all; exit 1; }; sleep 4; done
   EXTRA="-PvfQuickPlay=127.0.0.1:8850"; DONE="VF-SHOTS world done"
 elif [ "$MODE" = "newgame" ]; then
@@ -38,8 +38,8 @@ elif [ "$MODE" = "newgame" ]; then
 else
   EXTRA=""; DONE="VF-SHOTS menu done"
 fi
-CMD="\"C:\Program Files\Git\bin\bash.exe\" C:/Users/casey/.claude/tools/gradle-slot.sh ./gradlew runClient --no-daemon -PvfSize=$SIZE $EXTRA"
-powershell -NoProfile -File C:/Users/casey/.claude/tools/launch-isolated.ps1 -Run -WorkDir "$WIN_ROOT\neoforge-26.2" -Command "$CMD" >/dev/null 2>&1
+CMD="\"C:\Program Files\Git\bin\bash.exe\" $(cygpath -m "$HOME")/.claude/tools/gradle-slot.sh ./gradlew runClient --no-daemon -PvfSize=$SIZE $EXTRA"
+powershell -NoProfile -File $(cygpath -m "$HOME")/.claude/tools/launch-isolated.ps1 -Run -WorkDir "$WIN_ROOT\neoforge-26.2" -Command "$CMD" >/dev/null 2>&1
 until sed 's/\x1b\[[0-9;]*m//g' "$RUN/logs/latest.log" 2>/dev/null | grep -aq "$DONE"; do [ $SECONDS -ge $END ] && { echo "client did not finish"; break; }; sleep 4; done
 close_all
 rm -rf "$RUN/saves/Test Factory"*
