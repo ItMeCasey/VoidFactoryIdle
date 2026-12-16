@@ -1,0 +1,15 @@
+{
+  "id": "voidfactoryidle",
+  "name": "Void Factory: Idle",
+  "curseforge": {"project_id": 1865868, "requires": ["modjs"]},
+  "checks": ["python scripts/validate_data.py"],
+  "selftest": {
+    "before": [
+      "mkdir -p devlibs && gh release download v2026.12.6 --repo ItMeCasey/ModJS -p 'modjs-neoforge-mc26.2-*.jar' -D devlibs --clobber",
+      "python ../scripts/sync_data.py"
+    ],
+    "files": {"modjs/dev.json": "{\"selftest\": true}"},
+    "server_properties": {"level-type": "voidfactoryidle\\:void_factory"},
+    "timeout": 900
+  }
+}
