@@ -1,0 +1,35 @@
+folder: VoidFactoryIdle
+name: 'Void Factory: Idle'
+discord: https://discord.gg/gV7nrNPWU3
+summary: 'An idle factory game in Minecraft: build lines, sell what they make, research upgrades and collapse the void.'
+intro: You start on a platform floating in the void with coins already coming in. Buy nodes, belts and machines, build longer chains,
+  finish the monument and collapse it all for a faster next run.
+sections:
+- header: features
+  title: Features
+  text: '- **Eleven nodes and nine machines,** with belts, splitters and mergers between them.
+
+    - **A research tree** with real choices.
+
+    - **Four skills** that level up while you''re away.
+
+    - **Item mastery:** the more you sell of something, the more it pays.
+
+    - **Prestige:** collapse the void for upgrades that carry into the next run.'
+- header: compat
+  title: Compatibility
+  text: '- Requires [ModJS](https://www.curseforge.com/minecraft/mc-mods/modjs)
+
+    - Items, recipes, the shop and research are JSON you can override'
+faq:
+- - Can I craft?
+  - No. The shop and the machines make everything.
+- - Does it work in multiplayer?
+  - Yes. One run is shared by everyone in a world.
+- - Can I use it in my modpack?
+  - Yes.
+series: ItMeCasey
+related:
+- ModJS
+- skyblock-resources
+- PrimaMateria
