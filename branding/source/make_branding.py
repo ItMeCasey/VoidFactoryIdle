@@ -237,15 +237,18 @@ def features(icon):
     return im.convert("RGB")
 
 
-def fit(path, w, h):
+def fit(path, w, h, crop_bottom=0.0):
     shot = Image.open(GALLERY / path).convert("RGBA")
+    if crop_bottom:
+        # Drops the bottom strip, which holds the game and loader version lines on the main menu.
+        shot = shot.crop((0, 0, shot.width, int(shot.height * (1 - crop_bottom))))
     scale = min(w / shot.width, h / shot.height)
     return shot.resize((int(shot.width * scale), int(shot.height * scale)), Image.LANCZOS)
 
 
-def panel(im, name, box, caption):
+def panel(im, name, box, caption, crop_bottom=0.0):
     x, y, w, h = box
-    shot = framed(fit(name, w, h))
+    shot = framed(fit(name, w, h, crop_bottom))
     im.alpha_composite(shot, (x, y))
     im.alpha_composite(pix_text(caption, 3, MUTED), (x, y + shot.height + 12))
 
@@ -268,7 +271,8 @@ def ingame2():
     im.alpha_composite(pix_text("Research, skills and mastery", 5, TEXT, shadow=(0, 0, 0)), (60, 40))
     panel(im, "lab.png", (60, 130, 1100, 620), "The Research Lab: three branches of upgrades")
     panel(im, "newworld.png", (1190, 130, 670, 377), "A new game: skills and income on the HUD")
-    panel(im, "title.png" if (GALLERY / "title.png").exists() else "hud.png", (1190, 560, 670, 377), "The main menu")
+    menu = (GALLERY / "title.png").exists()
+    panel(im, "title.png" if menu else "hud.png", (1190, 560, 670, 377), "The main menu", crop_bottom=0.14 if menu else 0.0)
     return im.convert("RGB")
 
 
