@@ -1,5 +1,7 @@
 # Void Factory: Idle
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/gV7nrNPWU3)
+
 An idle factory game for Minecraft 26.2 on NeoForge. You start on a clean platform in an empty void with no crafting at all. Nodes
 harvest by themselves and pass their items to the belt, machine or terminal next to them; the Trade Terminal sells for Coins; Coins buy
 more nodes, machines, belts and platform. Eleven machines with moving parts and low, turning, joining belts build long chains from ore to
