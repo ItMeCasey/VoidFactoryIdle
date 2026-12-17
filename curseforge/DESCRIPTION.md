@@ -1,5 +1,7 @@
 ![Void Factory: Idle](https://raw.githubusercontent.com/ItMeCasey/VoidFactoryIdle/main/branding/banners/banner.png)
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/gV7nrNPWU3)
+
 **An idle factory game in an empty void. No crafting, no vanilla content: nodes harvest themselves, belts and machines build the chain, and research, skills and mastery make every run stronger.**
 
 You start on a clean platform floating in the void. A node touches the Trade Terminal, so Coins flow from the first second. Spend them on more nodes, machines and belts, wire them into longer and longer chains, and feed the parts to a ghost monument that turns solid. Finish it and collapse the void for Astral Shards that carry over into the next, faster run.
