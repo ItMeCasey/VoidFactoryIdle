@@ -32,3 +32,26 @@ scripts/server_scripts/lib/collapse.js
 scripts/server_scripts/lib/events.js
 scripts/server_scripts/lib/skills.js
 scripts/server_scripts/lib/research.js
+
+# Build, IDE, and runtime outputs
+runs/
+bin/
+*.launch
+*.pyc
+
+# Agent worktrees, scratchpads, temp scripts, and review artifacts
+.claude/
+worktrees/
+local-maven/
+devlibs/
+scratch/
+scratchpad/
+tmp/
+temp/
+*.tmp
+*.bak
+*_tmp.py
+*_scratch.py
+docs/frames/
+frames/
+sound-review/
